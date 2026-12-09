@@ -40,7 +40,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="s-page min-h-dvh font-sans">
+      <body className="s-page min-h-dvh overflow-x-clip font-sans">
         <div aria-hidden dangerouslySetInnerHTML={{ __html: iconSprite }} />
         {children}
       </body>

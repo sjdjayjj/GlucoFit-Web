@@ -64,7 +64,11 @@ const DialogContent = React.forwardRef<
         ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
         : 0;
       const next = {
-        maxHeight: Math.round(visible * 0.9),
+        // 以布局视口为上限，避免移动端缩放时 visualViewport 虚高导致弹窗超出屏幕
+        maxHeight: Math.min(
+          Math.round(visible * 0.85),
+          Math.round(window.innerHeight * 0.85)
+        ),
         bottomOffset: Math.round(offset),
       };
       setViewport((prev) =>
@@ -119,9 +123,9 @@ const DialogContent = React.forwardRef<
         ref={setContentRef}
         style={sheetStyle}
         className={cn(
-          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col gap-4 overflow-y-auto overscroll-contain rounded-t-s-sheet border-s-md border-b-0 border-s-grey-400 bg-s-sheet-body p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
+          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col gap-4 overflow-hidden overscroll-contain rounded-t-s-sheet border-s-md border-b-0 border-s-grey-400 bg-s-sheet-body p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
-          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[88dvh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-s-dialog sm:border-b-s-md sm:bg-s-white sm:p-6 sm:pb-6 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
+          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-s-dialog sm:border-b-s-md sm:bg-s-white sm:p-6 sm:pb-6 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
           className
         )}
         {...props}
@@ -144,7 +148,7 @@ const DialogHeader = ({
   <div
     className={cn(
       // 移动端：标题区吸顶，长表单滚动时标题常驻
-      "sticky top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-s-sheet-body px-5 text-center",
+      "relative top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-s-sheet-body px-5 text-center",
       "[&>h2]:-mx-5 [&>h2]:flex [&>h2]:h-12 [&>h2]:items-center [&>h2]:justify-center [&>h2]:border-b [&>h2]:border-s-grey-200 [&>h2]:px-5 [&>h2]:text-center [&>h2+p]:pb-3",
       "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:bg-s-white sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
       className
@@ -161,7 +165,7 @@ const DialogFooter = ({
   <div
     className={cn(
       // 移动端：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变）
-      "sticky bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-s-dialog-action px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
+      "relative bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] shrink-0 flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-s-dialog-action px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
       "sm:static sm:-mx-6 sm:-mb-6 sm:min-h-[54px] sm:flex-row sm:items-center sm:justify-end sm:rounded-b-s-dialog sm:px-6 sm:pb-3 sm:pt-0",
       className
     )}
@@ -169,6 +173,20 @@ const DialogFooter = ({
   />
 );
 DialogFooter.displayName = "DialogFooter";
+
+const DialogBody = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain",
+      className
+    )}
+    {...props}
+  />
+);
+DialogBody.displayName = "DialogBody";
 
 const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
@@ -208,6 +226,7 @@ export {
   DialogClose,
   DialogContent,
   DialogHeader,
+  DialogBody,
   DialogFooter,
   DialogTitle,
   DialogDescription,

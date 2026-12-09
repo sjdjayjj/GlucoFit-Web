@@ -68,7 +68,7 @@ export function CompositionCharts() {
         <div className="flex items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-s-blue-100 text-s-info-text"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-info-text"
           >
             <SIcon name="chart-line" size={16} />
           </div>
@@ -169,7 +169,7 @@ export function CompositionCharts() {
                     domain={["dataMin - 0.5", "dataMax + 0.5"]}
                     width={narrow ? 28 : 60}
                     tick={{ fontSize: narrow ? 10 : 11, fill: chartTheme.axis }}
-                    tickFormatter={(value: number) => (narrow ? String(Math.round(value)) : String(value))}
+                    tickFormatter={(value: number) => (narrow ? value.toFixed(1) : String(value))}
                     tickLine={false}
                     axisLine={false}
                     tickMargin={4}

@@ -229,8 +229,8 @@ function StatRow({
   accent?: boolean;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-2">
-      <span className="min-w-0 flex-1 truncate text-[11px] text-s-grey-700">{label}</span>
+    <div className="flex items-start justify-between gap-2">
+      <span className="min-w-0 flex-1 break-words text-[11px] leading-snug text-s-grey-700">{label}</span>
       <span
         className={cn(
           "shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums tracking-tight",

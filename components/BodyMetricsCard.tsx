@@ -71,7 +71,7 @@ function DeltaChip({
         improved ? "text-s-blue-600" : "text-s-danger-text"
       )}
     >
-      {delta < 0 ? <SIcon name="trend-down" size={16} /> : <SIcon name="trend-up" size={16} />}
+      {delta < 0 ? <SIcon name="trend-down" size={12} /> : <SIcon name="trend-up" size={12} />}
       较上次 {delta > 0 ? "+" : ""}
       {fmtNum(delta, digits)}
       {unit}
@@ -114,7 +114,7 @@ export function BodyMetricsCard() {
         {latest ? (
           <>
             {/* 核心指标 */}
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
               {PRIMARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (
@@ -149,7 +149,7 @@ export function BodyMetricsCard() {
             <div className="border-t border-s-grey-200 -mx-5 sm:-mx-6" />
 
             {/* 次级体成分指标 */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3">
               {SECONDARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (

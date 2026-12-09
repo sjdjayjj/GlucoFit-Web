@@ -38,8 +38,8 @@ function BudgetBar({
   const over = value > max;
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
-        <span className="flex min-w-0 items-center gap-1.5 font-medium text-s-grey-900">
+      <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5 font-medium text-s-grey-900">
           <SIcon
             name={icon}
             size={16}
@@ -48,11 +48,11 @@ function BudgetBar({
               over && overWarn ? "text-s-danger-text" : "text-s-blue-600"
             )}
           />
-          <span className="truncate">{label}</span>
+          <span className="min-w-[140px] break-words leading-snug">{label}</span>
         </span>
         <span
           className={cn(
-            "shrink-0 tabular-nums",
+            "ml-auto shrink-0 tabular-nums",
             over && overWarn
               ? "font-semibold text-s-danger-text"
               : "text-s-grey-700"
@@ -158,7 +158,7 @@ export function MealPlanner({
             <SIcon name="chef-hat" size={16} />
           </div>
           <div className="min-w-0 space-y-1">
-            <CardTitle className="break-words">今日热量预算 与 AI 控糖三餐推荐</CardTitle>
+            <CardTitle className="break-words">今日热量预算与 AI 控糖三餐推荐</CardTitle>
             <CardDescription className="break-words tabular-nums">
               {budget
                 ? `Katch-McArdle：去脂体重 ${budget.ffmKg.toFixed(1)}kg · BMR ${Math.round(budget.bmr)} · TDEE ${Math.round(budget.tdee)} kcal，赤字 ${TARGET_DEFICIT} kcal`
@@ -188,7 +188,7 @@ export function MealPlanner({
       <CardContent className="space-y-5">
         {/* 热量与碳水双轨面板 */}
         {budget ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <BudgetBar
               label="今日热量预算（含赤字控制）"
               icon="flame"

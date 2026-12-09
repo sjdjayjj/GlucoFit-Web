@@ -45,7 +45,7 @@ export function FloatingActionCapsule({
             className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-s-md border-s-xs border-s-warning-border bg-s-warning-bg text-s-warning-text transition-opacity duration-s-press active:opacity-80"
           >
             <SIcon name="zap" size={16} />
-            <span className="text-[9px] font-bold leading-none">SOS</span>
+            <span className="text-[10px] font-bold leading-none">SOS</span>
           </button>
 
           <ActionButton

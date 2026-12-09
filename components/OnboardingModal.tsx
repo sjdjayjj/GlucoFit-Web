@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -232,6 +233,7 @@ export function OnboardingModal({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         <div className="min-w-0 space-y-4">
           {/* 性别 */}
           <div className="space-y-1.5">
@@ -432,6 +434,7 @@ export function OnboardingModal({
             </div>
           )}
         </div>
+        </DialogBody>
 
         <DialogFooter className="gap-2">
           <Button

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -198,6 +199,7 @@ export function SettingsDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         <div className="space-y-5">
           {/* ============ 代谢初始档案 ============ */}
           <section className="space-y-1.5">
@@ -424,6 +426,7 @@ export function SettingsDialog({
             </p>
           )}
         </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="ghost" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>

@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tailwind 3.3 的逻辑属性圆角（rounded-s-{size}）与自定义 s-* 刻度同名冲突：
+   rounded-s-lg 会同时命中默认 lg(8px) 的左侧圆角，导致卡片左 8px / 右 10px。
+   此处按 token 强制还原为四角一致。 */
+.rounded-s-sm {
+  border-radius: var(--s-r-sm);
+}
+.rounded-s-md {
+  border-radius: var(--s-r-md);
+}
+.rounded-s-lg {
+  border-radius: var(--s-r-lg);
+}
+
 /* ============================================================
    GlucoFit Design System v7 · Smartisan OS
    唯一 token 源：下面的 --s-* 直接对应

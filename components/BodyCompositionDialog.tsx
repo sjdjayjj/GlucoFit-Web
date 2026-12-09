@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -147,6 +148,7 @@ export function BodyCompositionDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         <div className="space-y-3">
           {/* AI 截图识别 */}
           <BodyImageUploader
@@ -234,6 +236,7 @@ export function BodyCompositionDialog({
             </p>
           )}
         </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>

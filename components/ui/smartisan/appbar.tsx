@@ -35,38 +35,37 @@ export const AppBar = React.forwardRef<HTMLElement, AppBarProps>(
   ) => (
     <header
       ref={ref}
-      className={cn(
-        "s-appbar-shadow relative flex h-12 items-center gap-1 bg-s-white px-3.5",
-        className
-      )}
+      className={cn("s-appbar-shadow relative bg-s-white", className)}
       {...props}
     >
-      {showBack ? (
-        <button
-          type="button"
-          aria-label={backLabel}
-          onClick={onBack}
-          className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon active:text-s-grey-800"
-        >
-          <SIcon name="back" size={20} />
-        </button>
-      ) : null}
+      <div className="mx-auto flex h-12 w-full max-w-[1120px] items-center gap-1 px-3 md:px-6">
+        {showBack ? (
+          <button
+            type="button"
+            aria-label={backLabel}
+            onClick={onBack}
+            className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon active:text-s-grey-800"
+          >
+            <SIcon name="back" size={20} />
+          </button>
+        ) : null}
 
-      {leading ? <div className="flex items-center">{leading}</div> : null}
+        {leading ? <div className="flex items-center">{leading}</div> : null}
 
-      <span className="flex-1" />
+        <span className="flex-1" />
 
-      {actions ? (
-        <div className="flex items-center gap-[18px]">{actions}</div>
-      ) : null}
+        {actions ? (
+          <div className="flex items-center gap-1.5 sm:gap-[18px]">{actions}</div>
+        ) : null}
 
-      {title ? (
-        <span className="pointer-events-none absolute left-1/2 top-[calc(50%-0.5px)] max-w-[46%] -translate-x-1/2 -translate-y-1/2 truncate whitespace-nowrap text-base font-bold text-s-grey-800">
-          {title}
-        </span>
-      ) : null}
+        {title ? (
+          <span className="pointer-events-none absolute left-1/2 top-[calc(50%-0.5px)] max-w-[46%] -translate-x-1/2 -translate-y-1/2 truncate whitespace-nowrap text-base font-bold text-s-grey-800">
+            {title}
+          </span>
+        ) : null}
 
-      {children}
+        {children}
+      </div>
     </header>
   )
 );

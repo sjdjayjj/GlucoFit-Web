@@ -236,6 +236,7 @@ export function AIDiagnosisCard() {
         </div>
         <Button
           className="shrink-0"
+          variant="outline"
           onClick={handleManualRefresh}
           disabled={generating || !stats || !configured}
           title={!configured ? "请先在设置中配置 AI 模型" : "重新评估当前代谢状态"}
@@ -258,7 +259,7 @@ export function AIDiagnosisCard() {
         )}
 
         {stats ? (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2">
             <MiniStat label="体重变化" value={fmtDelta(stats.weightDelta)} />
             <MiniStat label="脂肪量变化" value={fmtDelta(stats.fatDelta)} />
             <MiniStat

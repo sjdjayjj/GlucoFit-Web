@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -92,6 +93,7 @@ export function CravingSosDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         {step === "triage" && (
           <div className="space-y-4">
             <div className="rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4 text-sm text-s-grey-800">
@@ -128,7 +130,7 @@ export function CravingSosDialog({
                 <SIcon name="wind" size={16} className="shrink-0 text-s-blue-600" />
                 <span className="font-semibold text-s-grey-900">鉴别结果：</span>
                 <Chip
-                  color="yellow"
+                  color="grey"
                   tabIndex={-1}
                   className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
                 >
@@ -292,6 +294,7 @@ export function CravingSosDialog({
             )}
           </div>
         )}
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

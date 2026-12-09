@@ -176,8 +176,8 @@ export type SIconColoredName =
 
 export interface SIconProps extends React.SVGProps<SVGSVGElement> {
   name: SIconName | SIconColoredName;
-  /** 规范尺寸：16 / 18 / 20 / 22 / 24 / 28；默认 24。 */
-  size?: 16 | 18 | 20 | 22 | 24 | 28;
+  /** 规范尺寸：12 / 14 / 16 / 18 / 20 / 22 / 24 / 28；默认 24。 */
+  size?: 12 | 14 | 16 | 18 | 20 | 22 | 24 | 28;
   /** 使用彩色图标（sprite 里的 si-c-*，自带渐变，不随 color 变色）。 */
   colored?: boolean;
   /** 传入可读标题时不再 aria-hidden。 */

@@ -43,7 +43,7 @@ function ChartSkeleton({ className }: { className?: string }) {
       <div className="animate-pulse p-5 sm:p-6">
         <div className="h-4 w-40 rounded bg-s-grey-100" />
         <div className="mt-2 h-3 w-64 rounded bg-s-grey-100" />
-        <div className="mt-5 h-40 rounded-lg bg-s-grey-200" />
+        <div className="mt-5 h-40 rounded-s-md bg-s-grey-200" />
       </div>
     </Card>
   );
@@ -372,7 +372,7 @@ export default function Home() {
               <CardHeader className="flex-row items-start justify-between space-y-0">
                 <div className="space-y-1.5">
                   <CardTitle className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-s-blue-100 text-s-info-text">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-s-md bg-s-blue-100 text-s-info-text">
                       <SIcon name="utensils" size={16} />
                     </span>
                     今日餐食稳糖追踪
@@ -384,9 +384,9 @@ export default function Home() {
                   </CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="flex flex-1 flex-col gap-3">
+              <CardContent className="flex flex-1 flex-col p-0">
                 {todayMeals.length === 0 ? (
-                  <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[8px] border border-dashed border-s-grey-400 py-10 text-center">
+                  <div className="m-5 flex flex-1 flex-col items-center justify-center gap-3 rounded-s-md border-s-xs border-dashed border-s-grey-400 py-10 text-center">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-s-grey-100">
                       <SIcon name="utensils" size={20} className="text-s-icon" />
                     </span>
@@ -395,14 +395,16 @@ export default function Home() {
                     </p>
                   </div>
                 ) : (
-                  todayMeals.map((log) => (
-                    <MealLogCard
-                      key={log.id}
-                      log={log}
-                      onEdit={handleEditMeal}
-                      onDelete={handleDeleteMeal}
-                    />
-                  ))
+                  <div className="divide-y divide-s-grey-200">
+                    {todayMeals.map((log) => (
+                      <MealLogCard
+                        key={log.id}
+                        log={log}
+                        onEdit={handleEditMeal}
+                        onDelete={handleDeleteMeal}
+                      />
+                    ))}
+                  </div>
                 )}
               </CardContent>
             </Card>

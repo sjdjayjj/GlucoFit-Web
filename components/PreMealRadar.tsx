@@ -97,7 +97,7 @@ export function PreMealRadar() {
           </Button>
           {imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageUrl} alt="菜单" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+            <img src={imageUrl} alt="菜单" className="h-10 w-10 shrink-0 rounded-s-md object-cover" />
           )}
         </div>
       </div>
@@ -213,7 +213,7 @@ function RadarZone({
         {items.map((item, i) => (
           <span
             key={i}
-            className={`rounded-md border px-2 py-1 text-[11px] leading-snug ${itemClass}`}
+            className={`rounded-s-sm border-s-xs px-2 py-1 text-[11px] leading-snug ${itemClass}`}
           >
             {item}
           </span>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -151,6 +152,7 @@ export function ExerciseLogDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         <div className="space-y-4">
           {/* 运动类型 */}
           <div className="space-y-2">
@@ -282,6 +284,7 @@ export function ExerciseLogDialog({
             </p>
           )}
         </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>

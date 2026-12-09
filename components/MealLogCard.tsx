@@ -12,7 +12,6 @@ import {
 } from "@/types";
 import { getScoreTone, type ScoreTone } from "@/lib/scoring";
 import { shortTime } from "@/lib/utils";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Chip, type ChipColor } from "@/components/ui/smartisan/chip";
 
 /** 稳糖分 Chip 配色：达标蓝 / 警示黄 / 异常红 */
@@ -46,6 +45,11 @@ function BehaviorBadge({ ok, okText, badText }: { ok: boolean; okText: string; b
   );
 }
 
+/**
+ * 单餐列表行：嵌在「今日餐食稳糖追踪」外层白卡里，不再自己套白卡。
+ * 主行：左餐名/时间、中摘要两行、右能量反应与编辑删除；
+ * 状态区：行内浅灰展开区，承载稳糖分、行为与抗饿信息。
+ */
 export function MealLogCard({
   log,
   onEdit,
@@ -69,38 +73,52 @@ export function MealLogCard({
   };
 
   return (
-    <Card className="overflow-hidden border-s-grey-200 shadow-none">
-      <CardHeader className="flex-row items-start justify-between gap-2 space-y-0 p-4 pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          {log.imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={log.imageUrl}
-              alt="餐食照片"
-              className="h-10 w-10 shrink-0 rounded-s-md object-cover"
-            />
-          ) : (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600">
-              <SIcon name={mealIcon} size={16} />
-            </div>
-          )}
-          <div className="min-w-0">
-            <CardTitle className="truncate">{MEAL_TYPE_LABEL[log.mealType]}</CardTitle>
-            <div className="text-[11px] tabular-nums text-s-grey-700">
-              {shortTime(log.timestamp)}
-            </div>
+    <div className="min-w-0 px-5 py-4">
+      <div className="flex items-start gap-3">
+        {log.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={log.imageUrl}
+            alt="餐食照片"
+            className="h-9 w-9 shrink-0 rounded-s-md object-cover"
+          />
+        ) : (
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600">
+            <SIcon name={mealIcon} size={16} />
           </div>
+        )}
+
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="truncate text-[15px] font-semibold leading-5 text-s-grey-900">
+              {MEAL_TYPE_LABEL[log.mealType]}
+            </span>
+            <span className="shrink-0 text-[11px] tabular-nums leading-4 text-s-grey-700">
+              {shortTime(log.timestamp)}
+            </span>
+          </div>
+          <p className="mt-1 line-clamp-2 break-words text-[12px] leading-relaxed text-s-grey-700">
+            {log.foodSummary || "未记录食物明细"}
+          </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          <Chip
+            color={ENERGY_CHIP_COLOR[log.energyReaction]}
+            className="pointer-events-none h-6 min-w-0 px-2 text-[11px] font-medium leading-none"
+          >
+            {ENERGY_REACTION_LABEL[log.energyReaction]}
+          </Chip>
+
           {(onEdit || onDelete) && (
-            <>
+            <div className="flex items-center gap-0.5">
               {onEdit && (
                 <button
                   type="button"
                   onClick={() => onEdit(log)}
                   title="编辑"
                   aria-label="编辑该餐记录"
-                  className="flex h-9 w-9 items-center justify-center rounded-s-sm text-s-icon active:bg-s-grey-200"
+                  className="s-press flex h-8 w-8 items-center justify-center rounded-s-sm text-s-icon active:bg-s-grey-200"
                 >
                   <SIcon name="pencil" size={16} />
                 </button>
@@ -110,7 +128,7 @@ export function MealLogCard({
                   <Chip
                     color="red"
                     onClick={handleDeleteClick}
-                    className="h-9 min-w-0 px-3 text-xs"
+                    className="h-8 min-w-0 px-2.5 text-[11px]"
                   >
                     确认删除
                   </Chip>
@@ -120,54 +138,49 @@ export function MealLogCard({
                     onClick={handleDeleteClick}
                     title="删除"
                     aria-label="删除该餐记录"
-                    className="flex h-9 w-9 items-center justify-center rounded-s-sm text-s-icon active:bg-s-chip-red-bg active:text-s-danger-text"
+                    className="s-press flex h-8 w-8 items-center justify-center rounded-s-sm text-s-icon active:bg-s-chip-red-bg active:text-s-danger-text"
                   >
                     <SIcon name="trash" size={16} />
                   </button>
                 ))}
-            </>
+            </div>
           )}
+        </div>
+      </div>
+
+      <div className="mt-2.5 rounded-s-md bg-s-grey-100 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <Chip
             color={SCORE_CHIP_COLOR[tone]}
-            className="pointer-events-none h-9 min-w-0 gap-1 px-2.5 text-xs tabular-nums"
+            className="pointer-events-none h-6 min-w-0 gap-1 px-2 text-[11px] tabular-nums"
           >
             <span className="font-bold">{log.score}</span>
-            <span className="ml-0.5 text-[10px] font-medium">稳糖分</span>
+            <span className="text-[10px] font-medium">稳糖分</span>
           </Chip>
-        </div>
-      </CardHeader>
-
-      <CardContent className="p-4 pt-0">
-        <div className="-mx-4 border-t border-s-grey-200 px-4 pt-3 sm:-mx-6 sm:px-6">
-          <div className="flex flex-wrap gap-1.5">
-            <BehaviorBadge
-              ok={log.followedSequence}
-              okText="顺序达标"
-              badText="顺序未达标"
-            />
-            <BehaviorBadge
-              ok={log.avoidedRefinedCarb}
-              okText="控碳达标"
-              badText="含精制碳水"
-            />
-            <BehaviorBadge
-              ok={log.postMealActivity}
-              okText="餐后轻动"
-              badText="未活动"
-            />
-            <Chip color={ENERGY_CHIP_COLOR[log.energyReaction]} className="h-6 min-w-0 px-2 text-[11px] font-medium leading-none">
-              {ENERGY_REACTION_LABEL[log.energyReaction]}
+          <BehaviorBadge
+            ok={log.followedSequence}
+            okText="顺序达标"
+            badText="顺序未达标"
+          />
+          <BehaviorBadge
+            ok={log.avoidedRefinedCarb}
+            okText="控碳达标"
+            badText="含精制碳水"
+          />
+          <BehaviorBadge
+            ok={log.postMealActivity}
+            okText="餐后轻动"
+            badText="未活动"
+          />
+          {log.satietyDuration && (
+            <Chip color="grey" className="h-6 min-w-0 px-2 text-[11px] font-medium leading-none">
+              抗饿 {SATIETY_DURATION_LABEL[log.satietyDuration]}
             </Chip>
-            {log.satietyDuration && (
-              <Chip color="grey" className="h-6 min-w-0 px-2 text-[11px] font-medium leading-none">
-                抗饿 {SATIETY_DURATION_LABEL[log.satietyDuration]}
-              </Chip>
-            )}
-          </div>
+          )}
         </div>
 
         {log.nutrition && (
-          <div className="-mx-4 mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-s-grey-200 px-4 pt-2.5 text-[11px] tabular-nums text-s-grey-700 sm:-mx-6 sm:px-6">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-s-grey-200 pt-1.5 text-[11px] tabular-nums text-s-grey-700">
             <span className="font-semibold text-s-grey-900">
               {Math.round(log.nutrition.calories)} kcal
             </span>
@@ -176,13 +189,7 @@ export function MealLogCard({
             <span>脂肪 {Math.round(log.nutrition.fatG)}g</span>
           </div>
         )}
-
-        {log.foodSummary && (
-          <p className="-mx-4 mt-3 line-clamp-2 break-words border-t border-s-grey-200 px-4 pt-2.5 text-xs leading-relaxed text-s-grey-700 sm:-mx-6 sm:px-6">
-            {log.foodSummary}
-          </p>
-        )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

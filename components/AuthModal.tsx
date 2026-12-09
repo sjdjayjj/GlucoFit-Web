@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -145,6 +146,7 @@ export function AuthModal({
               </DialogDescription>
             </DialogHeader>
 
+            <DialogBody>
             <div className="min-w-0 space-y-4">
               <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
                 {(
@@ -201,6 +203,7 @@ export function AuthModal({
                 </div>
               )}
             </div>
+            </DialogBody>
 
             <DialogFooter>
               <Button
@@ -232,6 +235,7 @@ export function AuthModal({
               </DialogDescription>
             </DialogHeader>
 
+            <DialogBody>
             <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3 text-[13px] leading-relaxed text-s-grey-700">
               合并规则：按记录 ID 去重，严格按记录更新时间（updatedAt）比较新旧，本地未上行的修改优先保留。
             </div>
@@ -241,6 +245,7 @@ export function AuthModal({
                 {error}
               </div>
             )}
+            </DialogBody>
 
             <DialogFooter>
               <Button

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -345,6 +346,7 @@ export function MealLogDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         {/* v3.0 模式切换：灰底轨道 + 规范蓝选中 */}
         <div className="flex gap-1 rounded-s-md bg-s-grey-100 p-1">
           {(
@@ -656,6 +658,7 @@ export function MealLogDialog({
             </section>
           </div>
         )}
+        </DialogBody>
 
         {mode === "log" && (
           <DialogFooter>
