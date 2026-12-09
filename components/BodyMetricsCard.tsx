@@ -1,16 +1,6 @@
 ﻿"use client";
 
-import {
-  Activity,
-  Bone,
-  Droplets,
-  Dumbbell,
-  Scale,
-  Star,
-  TrendingDown,
-  TrendingUp,
-  Weight,
-} from "lucide-react";
+import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import {
@@ -26,31 +16,31 @@ interface PrimaryMetric {
   key: "weightKg" | "bmi" | "bodyFatRate" | "fatMassKg";
   label: string;
   unit: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: SIconName;
   digits: number;
   lowerIsBetter: boolean;
 }
 
 const PRIMARY_METRICS: PrimaryMetric[] = [
-  { key: "weightKg", label: "体重", unit: "kg", icon: Weight, digits: 1, lowerIsBetter: true },
-  { key: "bmi", label: "BMI", unit: "", icon: Scale, digits: 1, lowerIsBetter: true },
-  { key: "bodyFatRate", label: "体脂率", unit: "%", icon: Activity, digits: 1, lowerIsBetter: true },
-  { key: "fatMassKg", label: "脂肪量", unit: "kg", icon: TrendingDown, digits: 1, lowerIsBetter: true },
+  { key: "weightKg", label: "体重", unit: "kg", icon: "dumbbell", digits: 1, lowerIsBetter: true },
+  { key: "bmi", label: "BMI", unit: "", icon: "scales", digits: 1, lowerIsBetter: true },
+  { key: "bodyFatRate", label: "体脂率", unit: "%", icon: "activity", digits: 1, lowerIsBetter: true },
+  { key: "fatMassKg", label: "脂肪量", unit: "kg", icon: "trend-down", digits: 1, lowerIsBetter: true },
 ];
 
 interface SecondaryMetric {
   key: "waterWeightKg" | "proteinWeightKg" | "boneMassKg" | "bodyScore";
   label: string;
   unit: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: SIconName;
   digits: number;
 }
 
 const SECONDARY_METRICS: SecondaryMetric[] = [
-  { key: "waterWeightKg", label: "体水分量", unit: "kg", icon: Droplets, digits: 1 },
-  { key: "proteinWeightKg", label: "蛋白质量", unit: "kg", icon: Dumbbell, digits: 1 },
-  { key: "boneMassKg", label: "骨盐量", unit: "kg", icon: Bone, digits: 1 },
-  { key: "bodyScore", label: "身体得分", unit: "分", icon: Star, digits: 0 },
+  { key: "waterWeightKg", label: "体水分量", unit: "kg", icon: "drop", digits: 1 },
+  { key: "proteinWeightKg", label: "蛋白质量", unit: "kg", icon: "dumbbell", digits: 1 },
+  { key: "boneMassKg", label: "骨盐量", unit: "kg", icon: "bone", digits: 1 },
+  { key: "bodyScore", label: "身体得分", unit: "分", icon: "star-fill", digits: 0 },
 ];
 
 function DeltaChip({
@@ -67,23 +57,21 @@ function DeltaChip({
   lowerIsBetter?: boolean;
 }) {
   if (previous == null) {
-    return <span className="text-[11px] text-muted-foreground">首次记录</span>;
+    return <span className="text-[11px] text-s-grey-700">首次记录</span>;
   }
   const delta = current - previous;
   if (Math.abs(delta) <= EPSILON) {
-    return <span className="text-[11px] text-muted-foreground">较上次持平</span>;
+    return <span className="text-[11px] text-s-grey-700">较上次持平</span>;
   }
   const improved = lowerIsBetter ? delta < 0 : delta > 0;
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums",
-        improved
-          ? "text-[#54761e] dark:text-[#9cc35c]"
-          : "text-[#c23430] dark:text-[#e5645a]"
+        "inline-flex items-center gap-0.5 whitespace-nowrap text-[11px] font-medium tabular-nums",
+        improved ? "text-s-blue-600" : "text-s-danger-text"
       )}
     >
-      {delta < 0 ? <TrendingDown className="h-3 w-3" /> : <TrendingUp className="h-3 w-3" />}
+      {delta < 0 ? <SIcon name="trend-down" size={16} /> : <SIcon name="trend-up" size={16} />}
       较上次 {delta > 0 ? "+" : ""}
       {fmtNum(delta, digits)}
       {unit}
@@ -104,16 +92,16 @@ export function BodyMetricsCard() {
   return (
     <Card>
       <CardHeader className="flex-row items-start justify-between space-y-0">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
           >
-            <Scale className="h-4 w-4" />
+            <SIcon name="scales" size={20} />
           </div>
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <CardTitle>体脂秤最新状态</CardTitle>
-            <CardDescription>
+            <CardDescription className="line-clamp-2">
               {latest
                 ? `BIA 体成分报告 · ${latest.date}${latest.notes ? ` · ${latest.notes}` : ""}`
                 : "暂无称重记录，点击右下角「录体脂」开始追踪"}
@@ -128,20 +116,19 @@ export function BodyMetricsCard() {
             {/* 核心指标 */}
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {PRIMARY_METRICS.map((m) => {
-                const Icon = m.icon;
                 const value = latest[m.key];
                 return (
                   <div
                     key={m.key}
-                    className="rounded-[8px] border border-border bg-secondary/60 p-3.5"
+                    className="min-w-0 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-3.5"
                   >
-                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                      <Icon className="h-3.5 w-3.5" />
-                      {m.label}
+                    <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-s-grey-700">
+                      <SIcon name={m.icon} size={16} className="shrink-0 text-s-icon" />
+                      <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-foreground">
+                    <div className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-s-grey-900">
                       {fmtNum(value, m.digits)}
-                      <span className="ml-0.5 text-xs font-medium text-muted-foreground">
+                      <span className="ml-0.5 text-xs font-medium text-s-grey-700">
                         {m.unit}
                       </span>
                     </div>
@@ -159,22 +146,23 @@ export function BodyMetricsCard() {
               })}
             </div>
 
+            <div className="border-t border-s-grey-200 -mx-5 sm:-mx-6" />
+
             {/* 次级体成分指标 */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {SECONDARY_METRICS.map((m) => {
-                const Icon = m.icon;
                 const value = latest[m.key];
                 return (
                   <div
                     key={m.key}
-                    className="flex items-center gap-2.5 rounded-[8px] border border-border p-2.5"
+                    className="flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-2.5"
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                      <Icon className="h-4 w-4" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-grey-200 text-s-blue-600">
+                      <SIcon name={m.icon} size={16} />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[11px] text-muted-foreground">{m.label}</div>
-                      <div className="text-sm font-semibold tabular-nums tracking-tight text-foreground">
+                      <div className="truncate text-[11px] text-s-grey-700">{m.label}</div>
+                      <div className="truncate text-sm font-semibold tabular-nums tracking-tight text-s-grey-900">
                         {value != null ? `${fmtNum(value, m.digits)} ${m.unit}` : "—"}
                       </div>
                     </div>
@@ -190,13 +178,13 @@ export function BodyMetricsCard() {
                   <div
                     key={insight.id}
                     className={cn(
-                      "rounded-[8px] border p-3 text-xs leading-relaxed break-words",
+                      "rounded-s-md border-s-xs p-3 text-xs leading-relaxed break-words",
                       insight.tone === "good" &&
-                        "border-[#d5e5bb] bg-[#eef5e2] text-[#54761e] dark:border-[#3a4a26] dark:bg-[#2a3320] dark:text-[#9cc35c]",
+                        "border-s-chip-blue-border bg-s-chip-blue-bg text-s-chip-blue-text",
                       insight.tone === "warn" &&
-                        "border-[#f0dfb4] bg-[#fff5d9] text-[#96641c] dark:border-[#4d4229] dark:bg-[#362e1c] dark:text-[#dba75f]",
+                        "border-s-warning-border bg-s-chip-yellow-bg text-s-warning-text",
                       insight.tone === "info" &&
-                        "border-[#c9d8f7] bg-accent text-[#3861c6] dark:border-[#3d5480] dark:text-[#7fa3f0]"
+                        "border-s-grey-400 bg-s-grey-100 text-s-grey-700"
                     )}
                   >
                     <span className="font-semibold">{insight.title}：</span>
@@ -207,9 +195,9 @@ export function BodyMetricsCard() {
             )}
           </>
         ) : (
-          <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-border py-10 text-center">
-            <Scale className="h-8 w-8 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
+          <div className="flex flex-col items-center gap-3 rounded-s-md border-s-xs border-dashed border-s-grey-400 py-10 text-center">
+            <SIcon name="scales" size={28} className="text-s-icon" />
+            <p className="text-sm text-s-grey-700">
               录入体脂秤数据，开始追踪脂肪量与蛋白质量变化
             </p>
           </div>

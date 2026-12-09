@@ -2,17 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import {
-  Activity,
-  CalendarDays,
-  CloudUpload,
-  Loader2,
-  LogIn,
-  LogOut,
-  Settings,
-  UtensilsCrossed,
-  X,
-} from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { AIDiagnosisCard } from "@/components/AIDiagnosisCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthModal } from "@/components/AuthModal";
@@ -31,6 +21,8 @@ import { OnboardingModal } from "@/components/OnboardingModal";
 import { SettingsDialog } from "@/components/SettingsDialog";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { AppBar } from "@/components/ui/smartisan/appbar";
+import { Toast, ToastHost } from "@/components/ui/smartisan/toast";
 import { useGlucoFitStore } from "@/lib/storage";
 import { useProfileStore } from "@/lib/profile";
 import { useAuthStore } from "@/lib/auth-store";
@@ -49,9 +41,9 @@ function ChartSkeleton({ className }: { className?: string }) {
   return (
     <Card className={className}>
       <div className="animate-pulse p-5 sm:p-6">
-        <div className="h-4 w-40 rounded bg-muted" />
-        <div className="mt-2 h-3 w-64 rounded bg-muted" />
-        <div className="mt-5 h-40 rounded-lg bg-muted/60" />
+        <div className="h-4 w-40 rounded bg-s-grey-100" />
+        <div className="mt-2 h-3 w-64 rounded bg-s-grey-100" />
+        <div className="mt-5 h-40 rounded-lg bg-s-grey-200" />
       </div>
     </Card>
   );
@@ -153,9 +145,9 @@ export default function Home() {
   if (!mounted) {
     // 避免 Zustand persist 在 SSR 水合时产生不匹配
     return (
-      <div className="flex min-h-dvh items-center justify-center">
-        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[10px] s-grad-primary text-white border-[0.8px] border-[#3a5fc9]">
-          <Activity className="h-8 w-8 text-white" />
+      <div className="s-page flex min-h-dvh items-center justify-center">
+        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-s-lg border-s-md border-s-blue-500 s-grad-primary text-white">
+          <SIcon name="activity" size={28} className="text-white" />
         </div>
       </div>
     );
@@ -231,145 +223,147 @@ export default function Home() {
 
   return (
     <div className="min-h-dvh">
-      {/* 顶栏：毛玻璃导航 + 安全区适配 */}
-      <header className="glass sticky top-0 z-40 border-b-[0.8px] border-border">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] md:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] s-grad-primary text-white border-[0.8px] border-[#3a5fc9]">
-              <Activity className="h-5 w-5" />
+      {/* 顶栏：Smartisan AppBar 48px，标题绝对居中，右侧操作间距 18 */}
+      <div className="sticky top-0 z-40 bg-s-white pt-[env(safe-area-inset-top)]">
+        <AppBar
+          title="GlucoFit"
+          leading={
+            <div className="flex h-8 w-8 items-center justify-center rounded-s-md border-s-xs border-s-blue-500 s-grad-primary text-white">
+              <SIcon name="activity" size={16} />
             </div>
-            <div>
-              <h1 className="text-base font-bold leading-tight tracking-tight text-foreground">
-                GlucoFit
-              </h1>
-              <p className="hidden text-[11px] font-medium text-muted-foreground xs:block">
-                代谢自动驾驶 · Metabolic Autopilot v3.0
-              </p>
-            </div>
-          </div>
+          }
+          actions={
+            <>
+              <div className="hidden items-center gap-1.5 text-xs tabular text-s-grey-700 lg:flex">
+                <SIcon name="calendar" size={16} className="text-s-icon" />
+                <span className="whitespace-nowrap">{todayLabel}</span>
+              </div>
 
-          <div className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground lg:flex">
-            <CalendarDays className="h-4 w-4" />
-            {todayLabel}
-          </div>
+              {/* 云同步：仅登录后显示（游客数据仅存本机，无同步语义） */}
+              {user && (
+                <button
+                  type="button"
+                  onClick={handleSync}
+                  disabled={syncing}
+                  aria-label="同步数据"
+                  title={
+                    lastSyncAt
+                      ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
+                      : "同步数据至云端"
+                  }
+                  className="hidden h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 disabled:opacity-40 sm:flex"
+                >
+                  {syncing ? (
+                    <SIcon name="loader" size={18} className="animate-spin" />
+                  ) : (
+                    <SIcon name="upload-cloud" size={18} />
+                  )}
+                </button>
+              )}
 
-          <div className="flex items-center gap-1.5">
-            {/* 云同步：仅登录后显示（游客数据仅存本机，无同步语义） */}
-            {user && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleSync}
-                disabled={syncing}
-                title={
-                  lastSyncAt
-                    ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
-                    : "同步数据至云端"
-                }
+              <ThemeToggle />
+
+              <button
+                type="button"
+                aria-label="设置"
+                title="设置"
+                onClick={() => setSettingsOpen(true)}
+                className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800"
               >
-                {syncing ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <CloudUpload className="h-4 w-4" />
-                )}
-                <span className="hidden md:inline">同步</span>
-              </Button>
-            )}
-            <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="icon"
-              title="设置"
-              onClick={() => setSettingsOpen(true)}
-            >
-              <Settings className="h-[18px] w-[18px]" />
-            </Button>
+                <SIcon name="gear" size={18} />
+              </button>
 
-            {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
-            {user ? (
-              <>
-                <div className="hidden min-w-0 items-center gap-1 rounded-full border border-border bg-secondary py-1 pl-3 pr-1 sm:flex">
-                  <span
-                    className="min-w-0 max-w-[84px] truncate text-xs font-medium text-muted-foreground xs:max-w-[140px]"
-                    title={user.email}
-                  >
-                    {user.email}
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-9 w-9"
-                    title="退出登录"
-                    onClick={handleSignOut}
-                  >
-                    <LogOut className="h-4 w-4" />
-                  </Button>
-                </div>
-                <div className="relative sm:hidden">
-                  <button
-                    type="button"
-                    aria-label={`账户 ${user.email}`}
-                    aria-expanded={accountMenuOpen}
-                    onClick={() => setAccountMenuOpen((v) => !v)}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-secondary text-xs font-bold uppercase text-muted-foreground"
-                  >
-                    {user.email.trim().charAt(0) || "U"}
-                  </button>
-                  {accountMenuOpen && (
-                    <>
-                      <button
-                        type="button"
-                        aria-label="关闭账户菜单"
-                        className="fixed inset-0 z-40 cursor-default"
-                        onClick={() => setAccountMenuOpen(false)}
-                      />
-                      <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-[8px] border border-border bg-card p-2 shadow-lg">
-                        <div className="truncate px-2 py-1 text-xs text-muted-foreground" title={user.email}>
-                          {user.email}
-                        </div>
+              {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
+              {user ? (
+                <>
+                  <div className="hidden h-[30px] items-center gap-1 rounded-s-pill border-s-xs border-s-chip-grey-border bg-s-chip-grey-bg pl-3 pr-1 sm:flex">
+                    <span
+                      className="max-w-[140px] truncate text-xs font-medium text-s-grey-700"
+                      title={user.email}
+                    >
+                      {user.email}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="退出登录"
+                      title="退出登录"
+                      onClick={handleSignOut}
+                      className="flex h-6 w-6 items-center justify-center rounded-full text-s-icon transition-colors duration-s-press active:text-s-grey-800"
+                    >
+                      <SIcon name="sign-in" size={16} className="rotate-180" />
+                    </button>
+                  </div>
+                  <div className="relative sm:hidden">
+                    <button
+                      type="button"
+                      aria-label={`账户 ${user.email}`}
+                      aria-expanded={accountMenuOpen}
+                      onClick={() => setAccountMenuOpen((v) => !v)}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border-s-xs border-s-grey-400 bg-s-grey-100 text-xs font-bold uppercase text-s-grey-700 active:bg-s-grey-200"
+                    >
+                      {user.email.trim().charAt(0) || "U"}
+                    </button>
+                    {accountMenuOpen && (
+                      <>
                         <button
                           type="button"
-                          className="flex w-full items-center gap-2 rounded-[6px] px-2 py-2 text-xs font-medium text-foreground active:bg-secondary"
-                          onClick={() => {
-                            setAccountMenuOpen(false);
-                            void handleSignOut();
-                          }}
-                        >
-                          <LogOut className="h-4 w-4" />
-                          退出登录
-                        </button>
-                      </div>
-                    </>
-                  )}
-                </div>
-              </>
-            ) : (
-              <Button size="sm" onClick={() => setAuthOpen(true)} disabled={checking}>
-                <LogIn className="h-4 w-4" />
-                <span className="hidden sm:inline">登录 / 注册</span>
-              </Button>
-            )}
-          </div>
-        </div>
-      </header>
+                          aria-label="关闭账户菜单"
+                          className="fixed inset-0 z-40 cursor-default"
+                          onClick={() => setAccountMenuOpen(false)}
+                        />
+                        <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-1.5 shadow-s-card">
+                          <div className="truncate px-2 py-1 text-xs text-s-grey-700" title={user.email}>
+                            {user.email}
+                          </div>
+                          <button
+                            type="button"
+                            className="flex w-full items-center gap-2 rounded-s-sm px-2 py-2.5 text-[13px] font-medium text-s-grey-800 active:bg-s-grey-200"
+                            onClick={() => {
+                              setAccountMenuOpen(false);
+                              void handleSignOut();
+                            }}
+                          >
+                            <SIcon name="sign-in" size={16} className="rotate-180" />
+                            退出登录
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <Button
+                  size="sm"
+                  className="h-9 px-3"
+                  onClick={() => setAuthOpen(true)}
+                  disabled={checking}
+                >
+                  <SIcon name="sign-in" size={16} />
+                  <span className="hidden sm:inline">登录 / 注册</span>
+                </Button>
+              )}
+            </>
+          }
+        />
+      </div>
 
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto max-w-7xl px-4 pb-28 pt-5 md:px-6 md:pb-24 md:pt-6">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-3.5 md:px-6 md:pb-28 md:pt-5">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
-          <div className="mb-4 animate-fade-up md:mb-5">
+          <div className="mb-3.5 animate-fade-up">
             <MilestoneBar />
           </div>
         )}
 
         {/* v3.0 核心：虚拟血糖/胰岛素潮汐引擎（代谢数字孪生） */}
-        <div className="mb-4 animate-fade-up [animation-delay:60ms] md:mb-5">
+        <div className="mb-3.5 animate-fade-up [animation-delay:60ms]">
           <VirtualMetabolicWave />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {/* 左列：代谢监控与即时状态 */}
-          <div className="flex flex-col gap-4 md:gap-5">
+          <div className="flex flex-col gap-3.5">
             <FastingTracker />
             <EnergyBalanceCard />
 
@@ -378,8 +372,8 @@ export default function Home() {
               <CardHeader className="flex-row items-start justify-between space-y-0">
                 <div className="space-y-1.5">
                   <CardTitle className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eef5e2] text-[#54761e] dark:bg-[#2a3320] dark:text-[#9cc35c]">
-                      <UtensilsCrossed className="h-4 w-4" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-s-blue-100 text-s-info-text">
+                      <SIcon name="utensils" size={16} />
                     </span>
                     今日餐食稳糖追踪
                   </CardTitle>
@@ -392,11 +386,11 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex flex-1 flex-col gap-3">
                 {todayMeals.length === 0 ? (
-                  <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[8px] border border-dashed border-border py-10 text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-                      <UtensilsCrossed className="h-5 w-5 text-sicon" />
+                  <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[8px] border border-dashed border-s-grey-400 py-10 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-s-grey-100">
+                      <SIcon name="utensils" size={20} className="text-s-icon" />
                     </span>
-                    <p className="max-w-[260px] text-[13px] leading-relaxed text-muted-foreground">
+                    <p className="max-w-[260px] text-[13px] leading-relaxed text-s-grey-700">
                       点击右下角「记饮食」打卡，支持拍照识别与语音快记
                     </p>
                   </div>
@@ -421,14 +415,14 @@ export default function Home() {
           </div>
 
           {/* 右列：体征趋势与智能分析 */}
-          <div className="flex flex-col gap-4 md:gap-5">
+          <div className="flex flex-col gap-3.5">
             <BodyMetricsCard />
             <AIDiagnosisCard />
             <CompositionCharts />
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
+        <p className="mt-6 text-center text-[11px] leading-relaxed text-s-grey-700 sm:text-xs">
           控糖理念：进食顺序 蔬菜 → 蛋白脂肪 → 慢碳 · 餐后 30 分钟内激活肌肉泵（散步 / 提踵）· 热量赤字 300-500 kcal · 关注脂肪量下降与蛋白质量维持
         </p>
       </main>
@@ -443,23 +437,22 @@ export default function Home() {
 
       {/* 同步结果轻提示 */}
       {toast && (
-        <div
-          className={`fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 animate-fade-up items-center gap-2 rounded-full border px-4 py-2.5 text-sm shadow-md sm:bottom-6 ${
-            toast.ok
-              ? "border-[#d5e5bb] bg-[#eef5e2] text-[#54761e] dark:border-[#3a4a26] dark:bg-[#2a3320] dark:text-[#9cc35c]"
-              : "border-[#f3c7c4] bg-[#ffe7e5] text-[#c23430] dark:border-[#4a2c29] dark:bg-[#3a2422] dark:text-[#e5645a]"
-          }`}
-        >
-          {toast.message}
-          <button
-            type="button"
-            onClick={() => setToast(null)}
-            aria-label="关闭提示"
-            className="text-current/60"
+        <ToastHost>
+          <Toast
+            tone={toast.ok ? "default" : "danger"}
+            className="pointer-events-auto max-w-[92vw] gap-2 whitespace-normal px-4 py-2.5 text-left text-[13px]"
           >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
+            <span className="truncate">{toast.message}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="关闭提示"
+              className="shrink-0 opacity-70"
+            >
+              <SIcon name="close" size={16} />
+            </button>
+          </Toast>
+        </ToastHost>
       )}
 
       {/* 全局弹窗 */}

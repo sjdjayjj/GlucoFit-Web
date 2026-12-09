@@ -3,83 +3,298 @@
 @tailwind utilities;
 
 /* ============================================================
-   GlucoFit Design System v6 · "Smartisan Light-Skeuomorph"
-   基于 Smartisan OS UI Kit (Unofficial, CC BY 4.0, Smartisan R2 校对)：
-   轻拟物 · 细腻纵向渐变 · 0.4–0.8px 极细描边 · 内凹阴影
-   灰阶为主 + 低饱和蓝 #5b87eb 强调，不用纯黑文字、无毛玻璃、无涟漪
-   浅色：页面底 #f5f5f5 · 白卡片 · 极淡大范围投影
-   深色：按同一"低对比渐变 + 细描边 + 内凹"逻辑推导
+   GlucoFit Design System v7 · Smartisan OS
+   唯一 token 源：下面的 --s-* 直接对应
+   smartisan-ui-skill/assets/tokens.json（Figma Kit + Smartisan R2 实测）。
+   规则：
+   1. 业务代码只允许引用 --s-* 或 Tailwind 的 s-* 语义类，禁止新增 hex。
+   2. 所有语义色统一走 --s-*；不再保留 HSL 兼容层。
+   3. Smartisan 官方没有暗色模式；.dark 下的 --s-* 是按同一
+      “低对比渐变 + 细描边 + 内凹” 逻辑推导的 Smartisan Night，非官方规范。
    ============================================================ */
 
-@layer base {
-  :root {
-    --background: 0 0% 96%; /* #f5f5f5 Smartisan 页面底 */
-    --foreground: 0 0% 20%; /* #333333 Grey/900，不用纯黑 */
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 20%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 20%;
-    --primary: 221 79% 64%; /* #5b87eb 主按钮顶部蓝（图形用 ≥3:1） */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 98%; /* #fafafa Grey/100 */
-    --secondary-foreground: 0 0% 20%;
-    --muted: 0 0% 95%; /* #f2f2f2 Grey/200 Divider */
-    --muted-foreground: 0 0% 43%; /* #6d6d6d 副文本（4.75:1 AA） */
-    --accent: 223 92% 95%; /* #e7edfd Blue/100 图标按钮底 */
-    --accent-foreground: 223 56% 50%; /* #3861c6 文字按钮（on accent 4.85:1） */
-    --destructive: 4 64% 50%; /* #cf382e 红警示（白字 4.93:1） */
-    --destructive-foreground: 0 0% 100%;
-    --success: 86 58% 34%; /* #5f8a25 成功（白底图形 4.08:1） */
-    --warning: 35 69% 35%; /* #96641c 警示暖黄（白底 5.08:1） */
-    --info: 223 63% 54%; /* #3f6ad4 信息蓝（白底 4.97:1） */
-    --border: 0 0% 89%; /* #e2e2e2 Grey/400 列表描边 */
-    --input: 0 0% 89%;
-    --ring: 221 82% 77%; /* #93b2f7 输入框聚焦描边 */
-    /* Smartisan 扩展 token（组件类直接引用） */
-    --s-title-other: 0 0% 39%; /* #636363 标题/按钮文字 */
-    --s-icon: 0 0% 57%; /* #929292 图标灰 */
-    --s-chevron: 0 0% 70%; /* #b2b2b2 > 箭头 */
-  }
+:root {
+  /* ── 灰阶 (Grey/*) ── */
+  --s-white: #ffffff;
+  --s-grey-100: #fafafa;
+  --s-grey-200: #f2f2f2;
+  --s-grey-300: #eeeeee;
+  --s-grey-400: #e2e2e2;
+  --s-grey-500: #bababa;
+  --s-grey-600: #9d9d9d;
+  --s-grey-700: #7f7f7f;
+  --s-grey-800: #636363;
+  --s-grey-900: #333333;
 
-  .dark {
-    /* Smartisan 无官方暗色：按"低对比渐变 + 细描边 + 内凹"同逻辑推导 */
-    --background: 0 0% 9%; /* #171717 暗灰页面底 */
-    --foreground: 0 0% 91%; /* #e8e8e8 */
-    --card: 0 0% 14%; /* #232323 卡片 */
-    --card-foreground: 0 0% 91%;
-    --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 91%;
-    --primary: 221 79% 64%; /* #5b87eb 保持低饱和蓝 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 17%; /* #2b2b2b */
-    --secondary-foreground: 0 0% 91%;
-    --muted: 0 0% 19%;
-    --muted-foreground: 0 0% 62%; /* #9d9d9d */
-    --accent: 221 45% 20%; /* 深蓝灰底 */
-    --accent-foreground: 220 82% 74%; /* 提亮一档的蓝 */
-    --destructive: 4 68% 62%; /* #e5645a */
-    --destructive-foreground: 0 0% 100%;
-    --success: 76 40% 54%;
-    --warning: 33 52% 60%;
-    --info: 220 82% 74%;
-    --border: 0 0% 23%; /* #3b3b3b 细描边 */
-    --input: 0 0% 23%;
-    --ring: 221 60% 55%;
-    --s-title-other: 0 0% 73%;
-    --s-icon: 0 0% 55%;
-    --s-chevron: 0 0% 42%;
-  }
+  /* ── 页面与容器 ── */
+  --s-page: #f5f5f5;
+  --s-page-real: #f0f0f0;
+  --s-sheet-body: #efefef;
+  --s-dialog-action: #f7f7f7;
+  --s-dialog-action-pressed: #dfdfdf;
+  --s-appbar-border: #d8d8d8;
+  --s-dialog-header-border: #ededed;
+  --s-dialog-action-border: #e8e8e8;
+
+  /* ── 蓝 (Blue/*) ── */
+  --s-blue-100: #e7edfd;
+  --s-blue-200: #93b2f7;
+  --s-blue-300: #5985eb;
+  --s-blue-400: #5079d9;
+  --s-blue-500: #3f68e2;
+  --s-blue-600: #2f54d7;
+  --s-blue-700: #4772e6;
+  --s-dialog-action-text: #5e80d0;
+
+  /* ── 红 / 语义色 ── */
+  --s-red-500: #cd3f3a;
+  --s-red-600: #c83530;
+  --s-red-icon: #e5645a;
+  --s-red-pressed: #df4f46;
+  --s-red-border-strong: #d2463c;
+  --s-text-body: #656565;
+  --s-text-desc: #797979;
+  --s-placeholder: #d9d9d9;
+
+  --s-success: #79ad31;
+  --s-success-bg: #eef5e2;
+  --s-success-border: #b9d189;
+  --s-success-text: #54761e;
+  --s-warning: #d44d44;
+  --s-warning-bg: #fff5d9;
+  --s-warning-border: #ccb08c;
+  --s-warning-text: #96641c;
+  --s-danger-bg: #ffe7e5;
+  --s-danger-border: #eb7f77;
+  --s-danger-text: #c23430;
+  --s-info-bg: #ffffff;
+  --s-info-border: #93b2f7;
+  --s-info-text: #3f6ad4;
+
+  /* ── Chip 基础色（White / Grey） ── */
+  --s-chip-white-bg: #fafafa;
+  --s-chip-white-border: #cecece;
+  --s-chip-white-text: #646464;
+  --s-chip-grey-bg: #f0f0f0;
+  --s-chip-grey-border: #dadada;
+  --s-chip-grey-text: #646464;
+  --s-chip-yellow-bg: #fff5d9;
+  --s-chip-yellow-border: #ccb08c;
+  --s-chip-yellow-text: #cd9143;
+  --s-chip-blue-bg: #ffffff;
+  --s-chip-blue-border: #93b2f7;
+  --s-chip-blue-text: #6393ff;
+  --s-chip-red-bg: #ffe7e5;
+  --s-chip-red-border: #eb7f77;
+  --s-chip-red-text: #cc3e39;
+
+  /* ── 分段控件 ── */
+  --s-segment-selected: #b2b2b2;
+  --s-segment-border: #3d6fee;
+
+  /* ── Toast ── */
+  --s-toast-bg: #fcf6e6;
+  --s-toast-bg-bottom: #fcf3dc;
+  --s-toast-border: #d2b89c;
+  --s-toast-text: #ad8a67;
+
+  /* ── Chart tooltip（规范恒白，暗色也保持白底） ── */
+  --s-chart-tooltip-bg: #ffffff;
+  --s-chart-tooltip-border: #e2e2e2;
+  --s-chart-tooltip-text: #333333;
+  --s-chart-tooltip-label: #797979;
+
+  /* ── 图标 ── */
+  --s-icon: #929292;
+  --s-icon-disabled: #c7c7c7;
+  --s-icon-chevron: #b2b2b2;
+  --s-icon-more: #bababa;
+  --s-icon-add: #c9cbcf;
+  --s-icon-blue: #5c89f2;
+  --s-switch-dot-border: #769dfe;
+
+  /* ── 渐变（同色系 2–5% 明度差） ── */
+  --s-grad-primary: linear-gradient(180deg, #5b87eb 0%, #5883eb 100%);
+  --s-grad-danger: linear-gradient(180deg, #e5645a 0%, #e55f55 100%);
+  --s-grad-white: linear-gradient(180deg, #ffffff 0%, #fcfcfc 100%);
+  --s-grad-white-pressed: linear-gradient(180deg, #ebebeb 0%, #f2f2f2 100%);
+  --s-grad-segment: linear-gradient(180deg, #4878f0 0%, #6997f4 100%);
+  --s-grad-toast: linear-gradient(180deg, #fcf6e6 0%, #fcf3dc 100%);
+  --s-grad-slider: linear-gradient(90deg, #668ff7 0%, #7ca3fb 100%);
+  --s-grad-switch-dot: linear-gradient(180deg, #9cbcff 0%, #7da7ff 100%);
+  --s-page-texture: repeating-linear-gradient(
+    90deg,
+    #f0f0f0 0 3.6px,
+    #eeeeee 3.6px 7.2px
+  );
+
+  /* ── 圆角 ── */
+  --s-r-segment: 3px;
+  --s-r-sm: 4px;
+  --s-r-md: 6px;
+  --s-r-sheet-btn: 8px;
+  --s-r-lg: 10px;
+  --s-r-dialog: 12px;
+  --s-r-sheet: 20px;
+  --s-r-pill: 100px;
+
+  /* ── 描边 ── */
+  --s-hair-xs: 0.4px;
+  --s-hair-sm: 0.5px;
+  --s-hair: 0.8px;
+
+  /* ── 阴影 ── */
+  --s-shadow-btn: 0 4px 2px rgba(0, 0, 0, 0.1);
+  --s-shadow-card: 0 10px 16px rgba(0, 0, 0, 0.04);
+  --s-shadow-card-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --s-shadow-dialog-actions: 0 4px 2.1px rgba(0, 0, 0, 0.07);
+  --s-shadow-bar: 0 4px 4px rgba(0, 0, 0, 0.08);
+  --s-shadow-thumb: 0 4px 4px rgba(0, 0, 0, 0.08);
+  --s-shadow-slider-thumb: 0 4px 8px rgba(0, 0, 0, 0.16);
+  --s-inset-track: inset 0 4px 4px rgba(0, 0, 0, 0.06);
+  --s-inset-switch: inset 0 4px 12px rgba(0, 0, 0, 0.1);
+  --s-inset-field: inset 0 4px 4px rgba(0, 0, 0, 0.04);
+  --s-inset-tab: inset 0 4px 10px rgba(0, 0, 0, 0.06);
+
+  /* ── 间距（6dp 网格） ── */
+  --s-space-1: 6px;
+  --s-space-2: 12px;
+  --s-space-3: 18px;
+  --s-space-4: 24px;
+  --s-space-5: 30px;
+  --s-space-6: 36px;
+  --s-space-8: 48px;
+  --s-space-10: 60px;
+
+  /* ── 动效 ── */
+  --s-ease-smooth: cubic-bezier(0.37, 0, 0.63, 1);
+  --s-ease-decel: cubic-bezier(0.5, 1, 0.89, 1);
+  --s-ease-decel-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --s-ease-accel: cubic-bezier(0.11, 0, 0.5, 0);
+  --s-ease-spring: cubic-bezier(0.34, 1.7, 0.6, 1);
+  --s-dur-press: 64ms;
+  --s-dur-fast: 150ms;
+  --s-dur-swipe: 200ms;
+  --s-dur-base: 300ms;
+}
+
+/* Smartisan Night：非官方推导，仅覆盖面/线/字，强调色保持同一蓝 */
+.dark {
+  --s-white: #232323;
+  --s-grey-100: #2b2b2b;
+  --s-grey-200: #3b3b3b;
+  --s-grey-300: #333333;
+  --s-grey-400: #3b3b3b;
+  --s-grey-500: #6f6f6f;
+  --s-grey-600: #9d9d9d;
+  --s-grey-700: #b8b8b8;
+  --s-grey-800: #d4d4d4;
+  --s-grey-900: #e8e8e8;
+
+  --s-page: #171717;
+  --s-page-real: #171717;
+  --s-sheet-body: #1c1c1c;
+  --s-dialog-action: #262626;
+  --s-dialog-action-pressed: #333333;
+  --s-appbar-border: #333333;
+  --s-dialog-header-border: #3b3b3b;
+  --s-dialog-action-border: #333333;
+
+  --s-blue-100: #2a3552;
+  --s-blue-200: #4a6aa8;
+  --s-blue-300: #5b87eb;
+  --s-blue-400: #7fa3f0;
+  --s-blue-500: #5b87eb;
+  --s-blue-600: #4772e6;
+  --s-blue-700: #6d95ef;
+  --s-dialog-action-text: #7fa3f0;
+
+  --s-red-500: #c95046;
+  --s-red-600: #b8443c;
+  --s-red-icon: #e5645a;
+  --s-red-pressed: #b8443c;
+  --s-red-border-strong: #b8443c;
+  --s-text-body: #a8a8a8;
+  --s-text-desc: #9d9d9d;
+  --s-placeholder: #5a5a5a;
+
+  --s-success: #9cc35c;
+  --s-success-bg: #2a3320;
+  --s-success-border: #4a5c33;
+  --s-success-text: #9cc35c;
+  --s-warning: #dba75f;
+  --s-warning-bg: #362e1c;
+  --s-warning-border: #5c4d2e;
+  --s-warning-text: #dba75f;
+  --s-danger-bg: #3a2422;
+  --s-danger-border: #63302c;
+  --s-danger-text: #f28a80;
+  --s-info-bg: #1e2739;
+  --s-info-border: #3d5284;
+  --s-info-text: #7fa3f0;
+
+  --s-chip-white-bg: #2b2b2b;
+  --s-chip-white-border: #4a4a4a;
+  --s-chip-white-text: #a8a8a8;
+  --s-chip-grey-bg: #2b2b2b;
+  --s-chip-grey-border: #4a4a4a;
+  --s-chip-grey-text: #a8a8a8;
+  --s-chip-yellow-bg: #362e1c;
+  --s-chip-yellow-border: #5c4d2e;
+  --s-chip-yellow-text: #dba75f;
+  --s-chip-blue-bg: #1e2739;
+  --s-chip-blue-border: #3d5284;
+  --s-chip-blue-text: #7fa3f0;
+  --s-chip-red-bg: #3a2422;
+  --s-chip-red-border: #63302c;
+  --s-chip-red-text: #f28a80;
+
+  --s-segment-selected: #4a4a4a;
+  --s-segment-border: #5b87eb;
+
+  --s-toast-bg: #362e1c;
+  --s-toast-bg-bottom: #2f2818;
+  --s-toast-border: #5c4d2e;
+  --s-toast-text: #dba75f;
+
+  /* ── Chart tooltip（规范恒白，暗色也保持白底） ── */
+  --s-chart-tooltip-bg: #ffffff;
+  --s-chart-tooltip-border: #e2e2e2;
+  --s-chart-tooltip-text: #333333;
+  --s-chart-tooltip-label: #797979;
+
+  --s-icon: #8a8a8a;
+  --s-icon-disabled: #555555;
+  --s-icon-chevron: #6b6b6b;
+  --s-icon-more: #6f6f6f;
+  --s-icon-add: #5a5a5a;
+  --s-icon-blue: #7fa3f0;
+  --s-switch-dot-border: #769dfe;
+
+  --s-grad-primary: linear-gradient(180deg, #4a72c9 0%, #476ec6 100%);
+  --s-grad-danger: linear-gradient(180deg, #c2463c 0%, #be4238 100%);
+  --s-grad-white: linear-gradient(180deg, #3a3a3a 0%, #333333 100%);
+  --s-grad-white-pressed: linear-gradient(180deg, #2e2e2e 0%, #3a3a3a 100%);
+  --s-grad-segment: linear-gradient(180deg, #4a72c9 0%, #5b87eb 100%);
+  --s-grad-toast: linear-gradient(180deg, #362e1c 0%, #2f2818 100%);
+
+  --s-shadow-btn: 0 4px 2px rgba(0, 0, 0, 0.28);
+  --s-shadow-card: 0 10px 16px rgba(0, 0, 0, 0.22);
+  --s-shadow-card-sm: 0 2px 6px rgba(0, 0, 0, 0.24);
+  --s-shadow-bar: 0 4px 4px rgba(0, 0, 0, 0.28);
+  --s-inset-switch: inset 0 4px 12px rgba(0, 0, 0, 0.4);
+  --s-inset-field: inset 0 4px 4px rgba(0, 0, 0, 0.22);
+
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  /* 键盘焦点兜底：未自定义 ring 的按钮/链接也有清晰焦点环 */
+  :where(button, a, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--s-blue-200);
+    outline-offset: 2px;
   }
-
-  /* smartisan.css 的 .s-page 只有浅色 token，暗色按推导板覆盖 */
-  .dark .s-page {
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
+  * {
+    @apply border-s-grey-400;
   }
 
   html {
@@ -90,7 +305,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-s-page text-s-grey-900 antialiased;
     min-height: 100dvh;
     text-rendering: optimizeLegibility;
   }
@@ -130,41 +345,53 @@
 }
 
 @layer utilities {
-  /* ── Smartisan 组件渐变（同色系 2–5% 明度差，暗色降低对比） ── */
-  /* 主按钮：上浅下深蓝（压暗至 AA：白字 ≥5.0） */
+  /* ── 页面底座 ── */
+  .s-page {
+    background: var(--s-page);
+    color: var(--s-grey-900);
+  }
+  .s-page--textured {
+    background: var(--s-page-texture);
+  }
+
+  /* ── 图标：随 color 变色；彩色图标用 #si-c-* ── */
+  .s-icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+  /* 默认继承父级文字色；需要固定灰色时在调用处加 text-s-icon */
+  :where(.s-icon) {
+    color: inherit;
+  }
+  /* 按下态最短保留 64ms，避免快速点击没有反馈 */
+  .s-press {
+    transition: background-color var(--s-dur-press) linear,
+      color var(--s-dur-press) linear, opacity var(--s-dur-press) linear;
+  }
+  /* 列表行按住 100ms 才出现按下态，避免滚动时误触 */
+  .s-list-press {
+    transition: background-color 100ms linear 100ms, color 100ms linear 100ms;
+  }
+
+  /* ── 组件渐变 ── */
   .s-grad-primary {
-    background-image: linear-gradient(180deg, #4469d0, #4165cc);
+    background-image: var(--s-grad-primary);
   }
-  .dark .s-grad-primary {
-    background-image: linear-gradient(180deg, #4a72c9, #476ec6);
-  }
-  /* 白色凸起（旋钮 / 次级按钮） */
-  .s-grad-white {
-    background-image: linear-gradient(180deg, #ffffff, #fcfcfc);
-  }
-  .dark .s-grad-white {
-    background-image: linear-gradient(180deg, #3a3a3a, #333333);
-  }
-  /* 白色按下：渐变上下反转（像被按进去） */
-  .s-grad-white-press:active {
-    background-image: linear-gradient(180deg, #ebebeb, #f2f2f2);
-  }
-  .dark .s-grad-white-press:active {
-    background-image: linear-gradient(180deg, #2e2e2e, #3a3a3a);
-  }
-  /* 危险按钮红（压暗至 AA：白字 ≥4.7） */
   .s-grad-danger {
-    background-image: linear-gradient(180deg, #d23c32, #ce382e);
+    background-image: var(--s-grad-danger);
   }
-  .dark .s-grad-danger {
-    background-image: linear-gradient(180deg, #c2463c, #be4238);
+  .s-grad-white {
+    background-image: var(--s-grad-white);
   }
-  /* 输入框内凹 */
+  .s-grad-white-press:active {
+    background-image: var(--s-grad-white-pressed);
+  }
+  .s-grad-switch-dot {
+    background-image: var(--s-grad-switch-dot);
+  }
   .s-inset-field {
-    box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.04);
-  }
-  .dark .s-inset-field {
-    box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--s-inset-field);
   }
 
   /* 等宽数字：核心指标大数字必备，防止数值变化抖动 */
@@ -180,47 +407,100 @@
     padding-top: env(safe-area-inset-top);
   }
 
-  /* 品牌渐变：Smartisan 同款 2–5% 明度差纵向蓝渐变
-     （为 WCAG AA 正文 4.5:1 压暗：白字 5.03/5.31） */
+  /* 品牌渐变（兼容既有业务组件） */
   .bg-brand-gradient {
-    background-image: linear-gradient(180deg, #4469d0 0%, #4165cc 100%);
-  }
-  .dark .bg-brand-gradient {
-    background-image: linear-gradient(180deg, #4a72c9 0%, #476ec6 100%);
+    background-image: var(--s-grad-primary);
   }
   .text-gradient-brand {
-    color: #3861c6;
-  }
-  .dark .text-gradient-brand {
-    color: #7fa3f0;
+    color: var(--s-blue-400);
   }
 
   /* 顶栏底座：Smartisan App Bar 是纯白实底 + 底部渐隐阴影，不用毛玻璃 */
   .glass {
-    background: rgba(255, 255, 255, 0.96);
-  }
-  .dark .glass {
-    background: rgba(23, 23, 23, 0.96);
+    background: var(--s-white);
   }
 
   /* 骨架屏流光底纹（配 animate-shimmer 使用） */
   .skeleton-sheen {
     background: linear-gradient(
       100deg,
-      rgba(226, 226, 226, 0.7) 40%,
-      rgba(242, 242, 242, 0.9) 50%,
-      rgba(226, 226, 226, 0.7) 60%
+      var(--s-grey-400) 40%,
+      var(--s-grey-200) 50%,
+      var(--s-grey-400) 60%
     );
     background-size: 200% 100%;
+    opacity: 0.7;
   }
-  .dark .skeleton-sheen {
+
+  /* App Bar 底部约 13dp 渐隐阴影（R2 实测，替代细线） */
+  .s-appbar-shadow::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 14px;
     background: linear-gradient(
-      100deg,
-      rgba(43, 43, 43, 0.7) 40%,
-      rgba(58, 58, 58, 0.9) 50%,
-      rgba(43, 43, 43, 0.7) 60%
+      180deg,
+      rgba(0, 0, 0, 0.047) 0%,
+      rgba(0, 0, 0, 0) 100%
     );
-    background-size: 200% 100%;
+    pointer-events: none;
+  }
+
+  /* ── 滑块（Slide Bar 253:165）── */
+  .s-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .s-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 100px;
+    background: linear-gradient(
+      90deg,
+      #668ff7 0%,
+      #7ca3fb var(--p, 0%),
+      var(--s-grey-200) var(--p, 0%),
+      var(--s-grey-200) 100%
+    );
+    box-shadow: var(--s-inset-track);
+  }
+  .s-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 0.4px solid var(--s-grey-300);
+    background: var(--s-grad-white);
+    box-shadow: var(--s-shadow-slider-thumb);
+  }
+  .s-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 100px;
+    background: var(--s-grey-200);
+    box-shadow: var(--s-inset-track);
+  }
+  .s-slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 100px;
+    background: var(--s-grad-slider);
+  }
+  .s-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 0.4px solid var(--s-grey-300);
+    background: var(--s-grad-white);
+    box-shadow: var(--s-shadow-slider-thumb);
+  }
+  .s-slider:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }
 
@@ -245,9 +525,7 @@
 }
 
 /* ── 触控目标命中区（M2）──
-   仅在触屏设备生效：用伪元素把命中区扩到 ≥44×44，视觉尺寸完全不变。
-   ::after 依赖元素自身已是定位上下文（Button size=sm/icon 与 Switch 均带 relative），
-   因此这里不声明 position，避免覆盖 JSX 里已有的 absolute/relative 造成布局错位。 */
+   仅在触屏设备生效：用伪元素把命中区扩到 ≥44×44，视觉尺寸完全不变。 */
 @media (pointer: coarse) {
   .hit-target::after {
     content: "";

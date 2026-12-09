@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { Flag, TrendingDown } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent } from "@/components/ui/card";
 import { useProfileStore } from "@/lib/profile";
 import { useSortedBodyRecords } from "@/lib/storage";
@@ -19,19 +19,19 @@ export function MilestoneBar() {
 
   return (
     <Card>
-      <CardContent className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-4">
+      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
         <div className="flex items-center gap-2">
           <div
             aria-hidden
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#eef5e2] text-[#54761e] dark:bg-[#2a3320] dark:text-[#9cc35c]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-s-md border-s-xs border-s-success-border bg-s-success-bg text-s-success-text"
           >
-            <Flag className="h-5 w-5" />
+            <SIcon name="flag" size={20} />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-semibold text-foreground">
-              {m.achieved ? "目标体重已达成 🎉" : "减重里程碑"}
+            <div className="text-sm font-semibold text-s-grey-900">
+              {m.achieved ? "目标体重已达成" : "减重里程碑"}
             </div>
-            <div className="text-[11px] tabular-nums text-muted-foreground">
+            <div className="text-[11px] tabular text-s-grey-700">
               初始 {m.initialWeightKg.toFixed(1)} kg → 目标 {m.targetWeightKg.toFixed(1)} kg
             </div>
           </div>
@@ -42,32 +42,30 @@ export function MilestoneBar() {
             <span
               className={cn(
                 "flex items-center gap-1 font-semibold",
-                lost ? "text-[#54761e] dark:text-[#9cc35c]" : "text-[#96641c] dark:text-[#dba75f]"
+                lost ? "text-s-success-text" : "text-s-warning-text"
               )}
             >
-              <TrendingDown className={cn("h-3.5 w-3.5", !lost && "rotate-180")} />
+              <SIcon name="trend-down" size={16} className={cn(!lost && "rotate-180")} />
               {lost ? "已减" : "较初始"} {Math.abs(m.lostKg).toFixed(1)} kg
             </span>
-            <span className="text-sm font-semibold tabular-nums tracking-tight text-foreground">
+            <span className="text-sm font-semibold tabular tracking-tight text-s-grey-900">
               当前 {m.currentWeightKg.toFixed(1)} kg
             </span>
-            <span className="text-muted-foreground">
+            <span className="text-s-grey-700">
               {m.achieved ? "已达标" : `距目标还差 ${m.remainingKg.toFixed(1)} kg`}
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-muted dark:bg-secondary">
+            <div className="relative h-1.5 flex-1 overflow-hidden rounded-s-pill bg-s-grey-200 shadow-inset-track">
               <div
                 className={cn(
-                  "h-full rounded-full transition-all duration-700",
-                  m.achieved
-                    ? "bg-[#5b87eb]"
-                    : "bg-[#79ad31]"
+                  "h-full rounded-s-pill transition-[width] duration-700 ease-s-decel",
+                  m.achieved ? "bg-s-blue-300" : "bg-s-success"
                 )}
                 style={{ width: `${Math.max(2, m.progressPct)}%` }}
               />
             </div>
-            <span className="shrink-0 whitespace-nowrap text-[11px] font-medium tabular-nums text-muted-foreground">
+            <span className="shrink-0 whitespace-nowrap text-[11px] font-medium tabular text-s-grey-700">
               总进度 {m.progressPct.toFixed(0)}%
             </span>
           </div>

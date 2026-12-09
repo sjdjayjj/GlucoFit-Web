@@ -13,9 +13,14 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { LineChart, Droplets } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useSortedBodyRecords } from "@/lib/storage";
-import { useChartTheme, useIsNarrow } from "@/lib/chart-theme";
+import {
+  chartTooltipLabelStyle,
+  chartTooltipStyle,
+  useChartTheme,
+  useIsNarrow,
+} from "@/lib/chart-theme";
 import { analyzeHydration, VERDICT_STYLE } from "@/lib/bodyCompAnalyzer";
 import type { BodyCompAnalysis } from "@/types/v3";
 import { cn, daysAgoDateStr, shortDate } from "@/lib/utils";
@@ -27,12 +32,12 @@ const RANGE_OPTIONS: Array<{ value: RangeDays; label: string }> = [
   { value: 30, label: "近 30 天" },
 ];
 
-/** VERDICT_STYLE 为 lib 层浅色配色，dark 下叠加语义色修正 */
-const VERDICT_DARK_CLASS: Record<BodyCompAnalysis["verdict"], string> = {
-  fat_loss: "dark:border-[#79ad31]/30 dark:bg-[#2a3320] dark:text-[#9cc35c]",
-  water_retention: "dark:border-[#5b87eb]/30 dark:bg-[#2a3552] dark:text-[#7fa3f0]",
-  glycogen_refill: "dark:border-[#96641c]/30 dark:bg-[#362e1c] dark:text-[#dba75f]",
-  fat_gain: "dark:border-[#cf382e]/30 dark:bg-[#3a2422] dark:text-[#e5645a]",
+/** 结论条统一走 Chip 五色 token：燃脂/改善→blue，水分→grey，糖原→yellow，增脂→red */
+const VERDICT_CHIP_CLASS: Record<BodyCompAnalysis["verdict"], string> = {
+  fat_loss: "border-s-chip-blue-border bg-s-chip-blue-bg text-s-chip-blue-text",
+  water_retention: "border-s-chip-grey-border bg-s-chip-grey-bg text-s-chip-grey-text",
+  glycogen_refill: "border-s-chip-yellow-border bg-s-chip-yellow-bg text-s-chip-yellow-text",
+  fat_gain: "border-s-chip-red-border bg-s-chip-red-bg text-s-chip-red-text",
 };
 
 export function CompositionCharts() {
@@ -63,26 +68,26 @@ export function CompositionCharts() {
         <div className="flex items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-s-blue-100 text-s-info-text"
           >
-            <LineChart className="h-4 w-4" />
+            <SIcon name="chart-line" size={16} />
           </div>
           <div className="space-y-1">
             <CardTitle>体成分多维趋势</CardTitle>
             <CardDescription>关注脂肪量下降与蛋白质量维持，判断减重是否掉肌</CardDescription>
           </div>
         </div>
-        <div className="flex w-full gap-1 rounded-[10px] border border-border bg-muted p-1 sm:w-auto dark:border-border dark:bg-secondary">
+        <div className="flex w-full gap-1 rounded-s-md bg-s-grey-100 p-1 sm:w-auto">
           {RANGE_OPTIONS.map((opt) => (
             <button
               key={opt.value}
               type="button"
               onClick={() => setRange(opt.value)}
               className={cn(
-                "min-h-10 flex-1 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium sm:flex-none sm:px-2.5",
+                "min-h-10 flex-1 whitespace-nowrap rounded-s-sm px-2 py-1 text-xs font-medium sm:flex-none sm:px-2.5",
                 range === opt.value
-                  ? "bg-card text-foreground shadow-sm dark:bg-secondary dark:text-white"
-                  : "text-muted-foreground active:bg-[#f8f8f8] dark:active:bg-[#2a2a2a]"
+                  ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                  : "text-s-grey-700 active:bg-s-grey-200 active:text-s-grey-900"
               )}
             >
               {opt.label}
@@ -93,7 +98,7 @@ export function CompositionCharts() {
 
       <CardContent className="space-y-6">
         {data.length === 0 ? (
-          <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
+          <div className="flex h-48 items-center justify-center text-sm text-s-grey-700">
             该周期内暂无体成分记录
           </div>
         ) : (
@@ -102,12 +107,11 @@ export function CompositionCharts() {
             {hydration && (
               <div
                 className={cn(
-                  "flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed break-words",
-                  VERDICT_STYLE[hydration.verdict].className,
-                  VERDICT_DARK_CLASS[hydration.verdict]
+                  "flex items-start gap-2.5 rounded-s-md border-s-xs p-3 text-xs leading-relaxed break-words",
+                  VERDICT_CHIP_CLASS[hydration.verdict]
                 )}
               >
-                <Droplets className="mt-0.5 h-4 w-4 shrink-0" />
+                <SIcon name="drop" size={16} className="mt-0.5 shrink-0" />
                 <div className="space-y-0.5">
                   <div className="font-semibold">
                     {VERDICT_STYLE[hydration.verdict].icon}{" "}
@@ -132,13 +136,13 @@ export function CompositionCharts() {
 
             {/* 图表 1：体重 + 体脂率 双轴 */}
             <div>
-              <div className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground">
+              <div className="mb-2 text-[11px] font-semibold tracking-wider text-s-grey-700">
                 体重 (kg) 与 体脂率 (%) 走势
               </div>
               <ResponsiveContainer width="100%" height={240}>
                 <ComposedChart
                   data={data}
-                  margin={{ top: 8, right: narrow ? 0 : 8, bottom: 0, left: narrow ? -6 : -16 }}
+                  margin={{ top: 8, right: narrow ? 0 : 8, bottom: 0, left: narrow ? 0 : -8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false} />
                   <XAxis
@@ -146,16 +150,18 @@ export function CompositionCharts() {
                     tick={{ fontSize: narrow ? 10 : 11, fill: chartTheme.axis }}
                     tickLine={false}
                     axisLine={false}
+                    tickMargin={6}
                     interval="preserveStartEnd"
                     minTickGap={range === 30 ? (narrow ? 40 : 24) : 16}
                   />
                   <YAxis
                     yAxisId="weight"
                     domain={["dataMin - 0.5", "dataMax + 0.5"]}
-                    width={narrow ? 34 : 60}
+                    width={narrow ? 38 : 60}
                     tick={{ fontSize: narrow ? 10 : 11, fill: chartTheme.axis }}
                     tickLine={false}
                     axisLine={false}
+                    tickMargin={4}
                   />
                   <YAxis
                     yAxisId="fatRate"
@@ -166,41 +172,42 @@ export function CompositionCharts() {
                     tickFormatter={(value: number) => (narrow ? String(Math.round(value)) : String(value))}
                     tickLine={false}
                     axisLine={false}
+                    tickMargin={4}
                   />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid hsl(var(--border))",
-                      backgroundColor: "hsl(var(--popover))",
-                      color: "hsl(var(--foreground))",
-                      fontSize: 12,
-                    }}
+                    contentStyle={chartTooltipStyle(chartTheme)}
+                    labelStyle={chartTooltipLabelStyle(chartTheme)}
+                    itemStyle={{ color: chartTheme.tooltipText }}
+                    cursor={{ stroke: chartTheme.grid }}
                     formatter={(value: number | string, name: string) => [
                       typeof value === "number" ? value.toFixed(1) : value,
                       name === "weight" ? "体重 (kg)" : "体脂率 (%)",
                     ]}
                   />
                   <Legend
+                    iconSize={narrow ? 8 : 10}
                     formatter={(value: string) => (value === "weight" ? "体重 (kg)" : "体脂率 (%)")}
-                    wrapperStyle={{ fontSize: 12, color: chartTheme.legend }}
+                    wrapperStyle={{ fontSize: narrow ? 11 : 12, color: chartTheme.legend, paddingBottom: 2 }}
                   />
                   <Line
                     yAxisId="weight"
                     type="monotone"
                     dataKey="weight"
                     name="weight"
-                    stroke="#5b87eb"
+                    stroke={chartTheme.series.blue}
                     strokeWidth={2}
-                    dot={{ r: 2.5, fill: "#5b87eb" }}
+                    dot={{ r: 2.5, fill: chartTheme.series.blue }}
+                    activeDot={{ r: 4, fill: chartTheme.series.blue, stroke: chartTheme.surface }}
                   />
                   <Line
                     yAxisId="fatRate"
                     type="monotone"
                     dataKey="bodyFatRate"
                     name="bodyFatRate"
-                    stroke="#79ad31"
-                    strokeWidth={2}
-                    dot={{ r: 2.5, fill: "#79ad31" }}
+                    stroke={chartTheme.series.red}
+                    strokeWidth={1.5}
+                    dot={{ r: 2.5, fill: chartTheme.series.red }}
+                    activeDot={{ r: 4, fill: chartTheme.series.red, stroke: chartTheme.surface }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -208,13 +215,13 @@ export function CompositionCharts() {
 
             {/* 图表 2：脂肪量 vs 蛋白质量 */}
             <div>
-              <div className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground">
+              <div className="mb-2 text-[11px] font-semibold tracking-wider text-s-grey-700">
                 脂肪量 vs 蛋白质量 (kg) — 减重是否掉肌
               </div>
               <ResponsiveContainer width="100%" height={240}>
                 <ComposedChart
                   data={data}
-                  margin={{ top: 8, right: narrow ? 0 : 8, bottom: 0, left: narrow ? -6 : -16 }}
+                  margin={{ top: 8, right: narrow ? 0 : 8, bottom: 0, left: narrow ? 0 : -8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false} />
                   <XAxis
@@ -222,49 +229,51 @@ export function CompositionCharts() {
                     tick={{ fontSize: narrow ? 10 : 11, fill: chartTheme.axis }}
                     tickLine={false}
                     axisLine={false}
+                    tickMargin={6}
                     interval="preserveStartEnd"
                     minTickGap={range === 30 ? (narrow ? 40 : 24) : 16}
                   />
                   <YAxis
                     domain={["dataMin - 0.5", "dataMax + 0.5"]}
-                    width={narrow ? 34 : 60}
+                    width={narrow ? 38 : 60}
                     tick={{ fontSize: narrow ? 10 : 11, fill: chartTheme.axis }}
                     tickLine={false}
                     axisLine={false}
+                    tickMargin={4}
                   />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid hsl(var(--border))",
-                      backgroundColor: "hsl(var(--popover))",
-                      color: "hsl(var(--foreground))",
-                      fontSize: 12,
-                    }}
+                    contentStyle={chartTooltipStyle(chartTheme)}
+                    labelStyle={chartTooltipLabelStyle(chartTheme)}
+                    itemStyle={{ color: chartTheme.tooltipText }}
+                    cursor={{ stroke: chartTheme.grid }}
                     formatter={(value: number | string, name: string) => [
                       typeof value === "number" ? value.toFixed(1) : value,
                       name === "fatMass" ? "脂肪量 (kg)" : "蛋白质量 (kg)",
                     ]}
                   />
                   <Legend
+                    iconSize={narrow ? 8 : 10}
                     formatter={(value: string) => (value === "fatMass" ? "脂肪量 (kg)" : "蛋白质量 (kg)")}
-                    wrapperStyle={{ fontSize: 12, color: chartTheme.legend }}
+                    wrapperStyle={{ fontSize: narrow ? 11 : 12, color: chartTheme.legend, paddingBottom: 2 }}
                   />
                   <Area
                     type="monotone"
                     dataKey="fatMass"
                     name="fatMass"
-                    stroke="#79ad31"
+                    stroke={chartTheme.series.red}
                     strokeWidth={2}
-                    fill="#79ad31"
+                    fill={chartTheme.series.red}
                     fillOpacity={0.15}
+                    activeDot={{ r: 4, fill: chartTheme.series.red, stroke: chartTheme.surface }}
                   />
                   <Line
                     type="monotone"
                     dataKey="protein"
                     name="protein"
-                    stroke="#93b2f7"
-                    strokeWidth={2}
-                    dot={{ r: 2.5, fill: "#93b2f7" }}
+                    stroke={chartTheme.series.blue}
+                    strokeWidth={1.5}
+                    dot={{ r: 2.5, fill: chartTheme.series.blue }}
+                    activeDot={{ r: 4, fill: chartTheme.series.blue, stroke: chartTheme.surface }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>

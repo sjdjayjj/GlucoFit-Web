@@ -1,11 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, ImagePlus, Loader2 } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
+import { Chip } from "@/components/ui/smartisan/chip";
 import { useAISettingsStore } from "@/lib/storage";
 import { recognizeBodyReport, type BodyOcrResult } from "@/lib/ai-client";
 import { downscaleImageFile } from "@/lib/image";
-import { cn } from "@/lib/utils";
 
 /**
  * 体脂秤截图 AI 识别上传区：
@@ -63,18 +63,16 @@ export function BodyImageUploader({
         type="button"
         disabled={recognizing}
         onClick={() => inputRef.current?.click()}
-        className={cn(
-          "flex w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#79ad31]/40 bg-[#eef5e2] px-4 py-3 text-sm font-medium text-[#54761e] disabled:opacity-60 dark:border-[#79ad31]/40 dark:bg-[#2a3320] dark:text-[#9cc35c]"
-        )}
+        className="flex w-full items-center justify-center gap-2 rounded-s-lg border-s-xs border-dashed border-s-grey-400 bg-s-white px-4 py-3 text-sm font-medium text-s-grey-800 active:bg-s-grey-100 disabled:opacity-60"
       >
         {recognizing ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <SIcon name="loader" size={16} className="animate-spin text-s-blue-600" />
             AI 正在识别报告，请稍候…
           </>
         ) : (
           <>
-            <ImagePlus className="h-4 w-4" />
+            <SIcon name="image-plus" size={16} className="text-s-blue-600" />
             上传体脂秤截图，AI 一键识别录入
           </>
         )}
@@ -86,18 +84,29 @@ export function BodyImageUploader({
           <img
             src={preview}
             alt="体脂秤报告截图"
-            className="h-12 w-12 rounded-lg border border-border object-cover"
+            className="h-12 w-12 shrink-0 rounded-s-lg border-s-xs border-s-grey-200 object-cover"
           />
-          {success && (
-            <span className="flex items-center gap-1 text-xs font-medium text-[#54761e] dark:text-[#9cc35c]">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+          {recognizing && (
+            <Chip color="blue" className="max-w-full">
+              识别中…
+            </Chip>
+          )}
+          {!recognizing && success && (
+            <Chip color="blue" className="max-w-full">
               识别完成，请核对下方数据
-            </span>
+            </Chip>
           )}
         </div>
       )}
 
-      {error && <p className="break-words text-xs text-[#c23430] dark:text-[#e5645a]">{error}</p>}
+      {error && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Chip color="red" className="shrink-0">
+            识别失败
+          </Chip>
+          <span className="min-w-0 flex-1 break-words text-xs text-s-grey-700">{error}</span>
+        </div>
+      )}
     </div>
   );
 }

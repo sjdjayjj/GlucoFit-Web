@@ -1,15 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Activity,
-  AlarmClock,
-  CheckCircle2,
-  Footprints,
-  TriangleAlert,
-  Waves,
-  Zap,
-} from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Area,
   CartesianGrid,
@@ -27,7 +19,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { useGlucoFitStore } from "@/lib/storage";
 import { cn } from "@/lib/utils";
-import { useChartTheme, useIsNarrow } from "@/lib/chart-theme";
+import {
+  chartTooltipLabelStyle,
+  chartTooltipStyle,
+  useChartTheme,
+  useIsNarrow,
+} from "@/lib/chart-theme";
 import {
   CRASH_THRESHOLD,
   findActiveSpikeMeal,
@@ -119,12 +116,12 @@ export function VirtualMetabolicWave() {
 
   const levelDot =
     currentLevel.glucoseLevel === "spike"
-      ? "bg-[#cf382e] dark:bg-[#c95046]"
+      ? "bg-s-red-icon"
       : currentLevel.glucoseLevel === "crash"
-        ? "bg-[#96641c] dark:bg-[#dba75f]"
+        ? "bg-s-chip-yellow-text"
         : currentLevel.glucoseLevel === "moderate"
-          ? "bg-[#5b87eb] dark:bg-[#7fa3f0]"
-          : "bg-[#79ad31] dark:bg-[#9cc35c]";
+          ? "bg-s-blue-300"
+          : "bg-s-grey-600";
 
   return (
     <Card className="relative overflow-hidden">
@@ -132,16 +129,16 @@ export function VirtualMetabolicWave() {
         <div className="flex items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-lg bg-s-blue-100 text-s-info-text"
           >
-            <Waves className="h-4 w-4" />
+            <SIcon name="waves" size={16} />
           </div>
           <div className="space-y-1">
             <CardTitle>代谢数字孪生 · 血糖/胰岛素潮汐</CardTitle>
             <CardDescription>虚拟 CGM 实时推演 · 未来 3 小时预测（虚线）</CardDescription>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+        <div className="flex items-center gap-1.5 rounded-full border-s-xs border-s-grey-200 bg-s-grey-100 px-2.5 py-1 text-[11px] font-medium text-s-grey-700">
           <span
             className={cn(
               "h-1.5 w-1.5 rounded-full",
@@ -149,7 +146,7 @@ export function VirtualMetabolicWave() {
               currentLevel.glucoseLevel === "spike" && "animate-pulse"
             )}
           />
-          <Activity className="h-3 w-3" />
+          <SIcon name="activity" size={16} />
           当前 {nowLabel} · {levelLabel(currentLevel.glucoseLevel)}
         </div>
       </CardHeader>
@@ -157,8 +154,8 @@ export function VirtualMetabolicWave() {
       <CardContent className="space-y-3">
         {/* 反应性低血糖提前预警 */}
         {projectedCrash && (
-          <div className="flex items-start gap-2 rounded-lg border border-[#96641c]/30 bg-[#fff5d9] p-2.5 text-xs text-[#96641c] dark:border-[#96641c]/30 dark:bg-[#362e1c] dark:text-[#dba75f]">
-            <AlarmClock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <div className="flex items-start gap-2 rounded-s-md border-s-xs border-s-warning-border bg-s-warning-bg p-2.5 text-xs text-s-warning-text">
+            <SIcon name="alarm" size={16} className="mt-0.5 shrink-0" />
             <span>
               <span className="font-semibold">提前预警：</span>
               预计 {projectedCrash.time}（约 {Math.round(projectedCrash.minutesUntil)} 分钟后）迎来反应性低血糖深谷，
@@ -169,45 +166,45 @@ export function VirtualMetabolicWave() {
 
         {/* 餐后急救纠偏：冲高期动态脉冲按钮 */}
         {activeSpike && (
-          <div className="flex flex-col gap-2 rounded-lg border border-[#cf382e]/30 bg-[#ffe7e5] p-2.5 dark:border-[#cf382e]/30 dark:bg-[#3a2422] sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-2 text-xs text-[#c23430] dark:text-[#e5645a]">
-              <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-pulse" />
+          <div className="flex flex-col gap-2 rounded-s-md border-s-xs border-s-danger-border bg-s-danger-bg p-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2 text-xs text-s-danger-text">
+              <SIcon name="warning" size={16} className="mt-0.5 shrink-0 animate-pulse" />
               <span>
                 <span className="font-semibold">血糖冲高进行中</span>
                 （{activeSpike.foodSummary || "本餐"}）：立即激活肌肉泵可快速消耗血糖、削峰约 35%。
               </span>
             </div>
             {rescued === activeSpike.id ? (
-              <span className="flex shrink-0 items-center gap-1 rounded-full border border-[#79ad31]/30 bg-[#eef5e2] px-3 py-1.5 text-xs font-semibold text-[#54761e] dark:border-[#79ad31]/30 dark:bg-[#2a3320] dark:text-[#9cc35c]">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+              <span className="flex shrink-0 items-center gap-1 rounded-full border-s-xs border-s-chip-blue-border bg-s-chip-blue-bg px-3 py-1.5 text-xs font-semibold text-s-info-text">
+                <SIcon name="check-circle" size={16} />
                 已削峰 · 曲线压平中
               </span>
             ) : (
               <Button
                 size="sm"
                 onClick={handleRescue}
-                className="shrink-0 animate-pulse s-grad-danger text-white border-[0.8px] border-[#d2463c]"
+                className="shrink-0 animate-pulse border-s-md border-s-red-border-strong text-white s-grad-danger"
               >
-                <Zap className="h-3.5 w-3.5" />
+                <SIcon name="zap" size={16} />
                 开启 15 分钟提踵/快走 · 削峰 35%
               </Button>
             )}
           </div>
         )}
 
-        {/* 双波浪潮汐图：白卡内嵌深色观测面板（Oura 式） */}
-        <div className="rounded-[10px] border-[0.8px] border-border bg-secondary p-2 pt-3">
+        {/* 双波浪潮汐图：浅色卡片内图表 */}
+        <div className="rounded-s-lg border-s-sm border-s-grey-200 bg-s-white p-2 pt-3">
           <div className="h-[200px] sm:h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 4, right: narrow ? 0 : 6, bottom: 0, left: narrow ? -8 : -18 }}>
               <defs>
                 <linearGradient id="glucoseFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#5b87eb" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#5b87eb" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={chartTheme.series.blue} stopOpacity={0.18} />
+                  <stop offset="100%" stopColor={chartTheme.series.blue} stopOpacity={0.02} />
                 </linearGradient>
                 <linearGradient id="insulinFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#93b2f7" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#93b2f7" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={chartTheme.series.blueLight} stopOpacity={0.18} />
+                  <stop offset="100%" stopColor={chartTheme.series.blueLight} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false} />
@@ -239,14 +236,8 @@ export function VirtualMetabolicWave() {
                 minTickGap={36}
               />
               <Tooltip
-                contentStyle={{
-                  borderRadius: 8,
-                  border: `1px solid ${chartTheme.tooltipBorder}`,
-                  background: chartTheme.tooltipBg,
-                  fontSize: 12,
-                  color: chartTheme.tooltipText,
-                }}
-                labelStyle={{ color: chartTheme.tooltipLabel }}
+                contentStyle={chartTooltipStyle(chartTheme)}
+                labelStyle={chartTooltipLabelStyle(chartTheme)}
                 itemStyle={{ color: chartTheme.tooltipText }}
                 formatter={(
                   value: number | string,
@@ -260,32 +251,32 @@ export function VirtualMetabolicWave() {
                 formatter={(value: string) => value}
                 wrapperStyle={{ fontSize: 12, color: chartTheme.legend }}
               />
-              {/* 冲高风暴区（红）与 crash 深谷（琥珀）参照线 */}
+              {/* 冲高警戒线（红）与 crash 深谷线（黄）参照线 */}
               <ReferenceLine
                 yAxisId="glucose"
                 y={SPIKE_THRESHOLD}
-                stroke="#e5645a"
+                stroke={chartTheme.series.red}
                 strokeDasharray="4 4"
-                strokeOpacity={0.6}
+                strokeOpacity={0.9}
               />
               <ReferenceLine
                 yAxisId="glucose"
                 y={CRASH_THRESHOLD}
-                stroke="#96641c"
+                stroke={chartTheme.series.yellow}
                 strokeDasharray="4 4"
-                strokeOpacity={0.5}
+                strokeOpacity={0.9}
               />
               <ReferenceLine
                 yAxisId="glucose"
                 y={GLUCOSE_BASELINE}
-                stroke="#93b2f7"
-                strokeOpacity={0.35}
+                stroke={chartTheme.series.blueLight}
+                strokeOpacity={0.5}
               />
               {/* 当前时刻分界 */}
               <ReferenceLine
                 yAxisId="glucose"
                 x={nearestTick(nowMinutes)}
-                stroke="#9d9d9d"
+                stroke={chartTheme.series.grey}
                 strokeOpacity={0.5}
                 label={{ value: "现在", fill: chartTheme.axis, fontSize: 10, position: "top" }}
               />
@@ -294,17 +285,17 @@ export function VirtualMetabolicWave() {
                 yAxisId="glucose"
                 x1={nearestTick(nowMinutes)}
                 x2="24:00"
-                fill="#5b87eb"
+                fill={chartTheme.series.blue}
                 fillOpacity={0.05}
               />
-              {/* 胰岛素水位（紫潮） */}
+              {/* 胰岛素水位（次级潮：历史实线 + 预测虚线） */}
               <Area
                 yAxisId="insulin"
                 type="monotone"
                 dataKey="insulinPast"
                 name="胰岛素水位"
-                stroke="#93b2f7"
-                strokeWidth={1.5}
+                stroke={chartTheme.series.blueLight}
+                strokeWidth={2}
                 fill="url(#insulinFill)"
                 connectNulls={false}
                 dot={false}
@@ -315,22 +306,22 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="insulinFuture"
                 name="胰岛素预测"
-                stroke="#93b2f7"
-                strokeWidth={1.5}
-                strokeDasharray="5 4"
+                stroke={chartTheme.series.blueLight}
+                strokeWidth={2}
+                strokeDasharray="4 4"
                 fill="none"
                 connectNulls={false}
                 dot={false}
                 isAnimationActive={false}
               />
-              {/* 血糖曲线（蓝潮：历史实线 + 预测虚线） */}
+              {/* 血糖曲线（主潮：历史实线 + 预测虚线） */}
               <Area
                 yAxisId="glucose"
                 type="monotone"
                 dataKey="glucosePast"
                 name="虚拟血糖"
-                stroke="#5b87eb"
-                strokeWidth={2.5}
+                stroke={chartTheme.series.blue}
+                strokeWidth={2}
                 fill="url(#glucoseFill)"
                 connectNulls={false}
                 dot={false}
@@ -341,9 +332,10 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="glucoseFuture"
                 name="血糖预测"
-                stroke="#5b87eb"
+                stroke={chartTheme.series.blue}
                 strokeWidth={2}
-                strokeDasharray="6 5"
+                strokeDasharray="4 4"
+                strokeOpacity={0.85}
                 dot={false}
                 connectNulls={false}
                 isAnimationActive={false}
@@ -351,31 +343,31 @@ export function VirtualMetabolicWave() {
             </ComposedChart>
           </ResponsiveContainer>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-2 pb-1 text-[10px] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-2 pb-1 text-[10px] text-s-grey-700">
             <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-[#5b87eb]" /> 血糖 (mg/dL) · 蓝潮
+              <span className="h-2 w-2 rounded-sm bg-s-blue-300" /> 血糖 (mg/dL) · 蓝潮
             </span>
             <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-[#93b2f7]" /> 胰岛素水位 · 紫潮
+              <span className="h-2 w-2 rounded-sm bg-s-blue-200" /> 胰岛素水位 · 浅蓝潮
             </span>
             <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-[#e5645a]" /> 140 冲高线
+              <span className="h-2 w-2 rounded-sm bg-s-red-icon" /> 140 冲高线
             </span>
             <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-[#96641c]" /> 78 深谷线
+              <span className="h-2 w-2 rounded-sm bg-s-chip-yellow-text" /> 78 深谷线
             </span>
           </div>
         </div>
 
         {todayMeals.length === 0 && (
-          <p className="text-center text-xs text-muted-foreground">
+          <p className="text-center text-xs text-s-grey-700">
             今日尚无打卡，当前为空腹燃脂基线。打卡第一餐后，曲线将实时推演你的代谢潮汐。
           </p>
         )}
 
         {activeSpike && rescued === activeSpike.id && (
-          <p className={cn("flex items-center justify-center gap-1 text-xs text-[#54761e] dark:text-[#9cc35c]")}>
-            <Footprints className="h-3.5 w-3.5" />
+          <p className={cn("flex items-center justify-center gap-1 text-xs text-s-info-text")}>
+            <SIcon name="footprints" size={16} />
             GLUT4 已激活，血糖正被肌肉非胰岛素依赖摄取，预计 30 分钟内回落至燃脂区。
           </p>
         )}

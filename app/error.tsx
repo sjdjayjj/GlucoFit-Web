@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Activity, RefreshCw, TriangleAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /** 全局错误边界：渲染/数据异常时提供重试与回到首页 */
 export default function ErrorBoundary({
@@ -19,26 +20,31 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-[10px] border border-border bg-card p-6 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[10px] s-grad-primary text-white border-[0.8px] border-[#3a5fc9]">
-          <Activity className="h-6 w-6 text-white" />
+    <div className="s-page flex min-h-dvh items-center justify-center px-6 py-10">
+      <div className="w-full max-w-[368px] rounded-s-dialog border-s-md border-s-grey-400 bg-s-white p-6 text-center shadow-s-card">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-s-lg border-s-md border-s-blue-500 s-grad-primary text-white">
+          <SIcon name="activity" size={24} className="text-white" />
         </div>
-        <h2 className="flex items-center justify-center gap-1.5 text-base font-semibold tracking-tight text-foreground">
-          <TriangleAlert className="h-4 w-4 text-[#c23430] dark:text-[#e5645a]" />
+
+        <h2 className="flex items-center justify-center gap-1.5 text-lg font-bold tracking-tight text-s-grey-800">
+          <SIcon name="warning" size={16} className="text-s-red-icon" />
           页面加载出错了
         </h2>
-        <p className="mt-2 break-words text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 break-words text-[13px] leading-relaxed text-s-grey-700">
           {error.message || "出现未知异常，可重试或返回首页。"}
         </p>
-        <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
+
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Button onClick={reset} className="w-full sm:w-auto">
-            <RefreshCw className="h-4 w-4" />
+            <SIcon name="refresh" size={16} />
             重试
           </Button>
           <Link
             href="/"
-            className="inline-flex h-10 w-full items-center justify-center rounded-[10px] border-[0.5px] border-[#d3d3d3] px-4 text-sm font-semibold text-[#606060] active:bg-muted sm:w-auto dark:border-[#4a4a4a] dark:text-[#a8a8a8] dark:active:bg-secondary"
+            className={cn(
+              buttonVariants({ variant: "secondary" }),
+              "w-full sm:w-auto"
+            )}
           >
             回到首页
           </Link>

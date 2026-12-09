@@ -1,17 +1,12 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  BadgeCheck,
-  CloudUpload,
-  Loader2,
-  LogIn,
-  UserPlus,
-} from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -138,7 +133,7 @@ export function AuthModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent>
         {step === "form" ? (
           <>
             <DialogHeader>
@@ -150,8 +145,8 @@ export function AuthModal({
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-4">
-              <div className="flex gap-1 rounded-[8px] border border-border bg-muted/80 p-1">
+            <div className="min-w-0 space-y-4">
+              <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
                 {(
                   [
                     { key: "login", label: "登录" },
@@ -163,10 +158,10 @@ export function AuthModal({
                     type="button"
                     onClick={() => setMode(t.key)}
                     className={cn(
-                      "flex-1 rounded-lg px-2 py-1.5 text-xs font-medium",
+                      "h-9 flex-1 rounded-s-sm px-2 text-sm font-medium",
                       mode === t.key
-                        ? "bg-card text-foreground shadow-sm"
-                        : "text-muted-foreground active:bg-muted"
+                        ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                        : "text-s-grey-700 active:bg-s-grey-200"
                     )}
                   >
                     {t.label}
@@ -174,7 +169,7 @@ export function AuthModal({
                 ))}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label htmlFor="auth-email">邮箱</Label>
                 <Input
                   id="auth-email"
@@ -185,7 +180,7 @@ export function AuthModal({
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label htmlFor="auth-password">密码</Label>
                 <Input
                   id="auth-password"
@@ -201,28 +196,35 @@ export function AuthModal({
               </div>
 
               {error && (
-                <p className="break-words rounded-lg bg-[#ffe7e5] px-3 py-2 text-sm text-[#c23430] dark:bg-[#3a2422] dark:text-[#e5645a]">
+                <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
                   {error}
-                </p>
+                </div>
               )}
+            </div>
 
-              <Button className="h-11 w-full sm:w-auto" onClick={handleSubmit} disabled={submitting}>
+            <DialogFooter>
+              <Button
+                variant="dialog"
+                className="w-full"
+                onClick={handleSubmit}
+                disabled={submitting}
+              >
                 {submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <SIcon name="loader" size={16} className="animate-spin" />
                 ) : mode === "login" ? (
-                  <LogIn className="h-4 w-4" />
+                  <SIcon name="sign-in" size={16} />
                 ) : (
-                  <UserPlus className="h-4 w-4" />
+                  <SIcon name="user-plus" size={16} />
                 )}
                 {mode === "login" ? "登录" : "注册并登录"}
               </Button>
-            </div>
+            </DialogFooter>
           </>
         ) : (
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <BadgeCheck className="h-5 w-5 text-[#54761e] dark:text-[#9cc35c]" />
+                <SIcon name="badge-check" size={20} className="text-s-blue-600" />
                 登录成功
               </DialogTitle>
               <DialogDescription>
@@ -230,29 +232,39 @@ export function AuthModal({
               </DialogDescription>
             </DialogHeader>
 
-            <div className="break-words rounded-[8px] border border-[#c9d8f7] bg-accent p-3 text-xs leading-relaxed text-foreground dark:border-[#3d5480]">
+            <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3 text-[13px] leading-relaxed text-s-grey-700">
               合并规则：按记录 ID 去重，严格按记录更新时间（updatedAt）比较新旧，本地未上行的修改优先保留。
             </div>
 
             {error && (
-              <p className="break-words rounded-lg bg-[#ffe7e5] px-3 py-2 text-sm text-[#c23430] dark:bg-[#3a2422] dark:text-[#e5645a]">
+              <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
                 {error}
-              </p>
+              </div>
             )}
 
-            <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" onClick={handleCloudOnly} disabled={migrating}>
+            <DialogFooter>
+              <Button
+                variant="secondary"
+                className="w-full sm:w-auto"
+                onClick={handleCloudOnly}
+                disabled={migrating}
+              >
                 仅使用云端数据
               </Button>
-              <Button className="flex-1" onClick={handleMigrate} disabled={migrating}>
+              <Button
+                variant="dialog"
+                className="w-full sm:w-auto"
+                onClick={handleMigrate}
+                disabled={migrating}
+              >
                 {migrating ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <SIcon name="loader" size={16} className="animate-spin" />
                 ) : (
-                  <CloudUpload className="h-4 w-4" />
+                  <SIcon name="upload-cloud" size={16} />
                 )}
                 合并本地数据
               </Button>
-            </div>
+            </DialogFooter>
           </>
         )}
       </DialogContent>

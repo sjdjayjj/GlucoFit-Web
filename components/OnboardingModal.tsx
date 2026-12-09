@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Gauge, Loader2, Sparkles, Target } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
   DialogContent,
@@ -26,14 +26,12 @@ import { cn } from "@/lib/utils";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-/** 三档卡片配色（Argon 语义：保守=emerald / 中性=blue 推荐 / 激进=amber），双主题可读 */
+/** 三档卡片配色：保守=灰 / 中性=蓝（推荐）/ 激进=黄色警示，全部走 Smartisan token */
 const STRATEGY_CARD_CLASS: Record<TargetOption["type"], string> = {
-  conservative:
-    "border-[#c4dba1] bg-[#eef5e2] text-[#54761e] dark:border-[#46552e] dark:bg-[#2a3320] dark:text-[#9cc35c]",
-  moderate:
-    "border-[#b9cdf5] bg-accent text-accent-foreground dark:border-[#3d5480]",
+  conservative: "border-s-grey-400 bg-s-grey-100 text-s-grey-800",
+  moderate: "border-s-blue-500 bg-s-blue-100 text-s-blue-600",
   aggressive:
-    "border-[#ecd9b2] bg-[#fff5d9] text-[#96641c] dark:border-[#4d4229] dark:bg-[#362e1c] dark:text-[#dba75f]",
+    "border-s-warning-border bg-s-warning-bg text-s-warning-text",
 };
 
 const STRATEGY_TIP: Record<TargetOption["type"], string> = {
@@ -218,37 +216,37 @@ export function OnboardingModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5">
             <span
               aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] s-grad-primary text-white border-[0.8px] border-[#3a5fc9]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md border-s-md border-s-blue-500 s-grad-primary text-white"
             >
-              <Sparkles className="h-4 w-4" />
+              <SIcon name="sparkles" size={16} />
             </span>
             {profile ? "编辑代谢初始档案" : "建立代谢初始档案"}
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-[13px] leading-relaxed text-s-grey-700">
             填写生理参数后，系统将按标准 BMI 与体脂率基准智能推荐三档目标梯度，一键选中即可。
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {/* 性别 */}
           <div className="space-y-1.5">
             <Label>性别 *</Label>
-            <div className="flex gap-1 rounded-[8px] border border-border bg-muted/80 p-1">
+            <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
               {(Object.keys(GENDER_LABEL) as Gender[]).map((g) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => set({ gender: g })}
                   className={cn(
-                    "flex-1 rounded-lg px-2 py-1.5 text-xs font-medium",
+                    "h-9 flex-1 rounded-s-sm px-2 text-sm font-medium",
                     form.gender === g
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground active:bg-muted"
+                      ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                      : "text-s-grey-700 active:bg-s-grey-200"
                   )}
                 >
                   {GENDER_LABEL[g]}
@@ -258,45 +256,49 @@ export function OnboardingModal({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-birth-year">出生年份 *</Label>
               <Input
                 id="ob-birth-year"
                 type="number"
                 inputMode="numeric"
+                className="tabular-nums"
                 placeholder="1990"
                 value={form.birthYear}
                 onChange={(e) => set({ birthYear: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-height">身高 (cm) *</Label>
               <Input
                 id="ob-height"
                 type="number"
                 inputMode="decimal"
+                className="tabular-nums"
                 placeholder="175"
                 value={form.heightCm}
                 onChange={(e) => set({ heightCm: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-initial-weight">初始空腹体重 (kg) *</Label>
               <Input
                 id="ob-initial-weight"
                 type="number"
                 inputMode="decimal"
+                className="tabular-nums"
                 placeholder="79.1"
                 value={form.initialWeightKg}
                 onChange={(e) => set({ initialWeightKg: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-initial-fat">初始体脂率 (%)</Label>
               <Input
                 id="ob-initial-fat"
                 type="number"
                 inputMode="decimal"
+                className="tabular-nums"
                 placeholder="选填，如 24.2"
                 value={form.initialBodyFatRate}
                 onChange={(e) => set({ initialBodyFatRate: e.target.value })}
@@ -308,32 +310,32 @@ export function OnboardingModal({
           {targetOptions.length > 0 && (
             <div className="space-y-2">
               <Label className="flex items-center gap-1.5">
-                <Target className="h-3.5 w-3.5 text-[#3861c6] dark:text-[#7fa3f0]" />
+                <SIcon name="target" size={16} className="text-s-blue-600" />
                 智能目标推荐（三选一，也可手动微调）
               </Label>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2">
                 {targetOptions.map((opt) => (
                   <button
                     key={opt.type}
                     type="button"
                     onClick={() => applyTarget(opt)}
                     className={cn(
-                      "rounded-[8px] border p-3 text-left",
+                      "min-w-0 rounded-s-md border-s-md p-3 text-left",
                       form.strategy === opt.type
                         ? STRATEGY_CARD_CLASS[opt.type]
-                        : "border-border bg-card text-foreground active:bg-secondary"
+                        : "border-s-grey-200 bg-s-white text-s-grey-900 active:bg-s-grey-100"
                     )}
                   >
                     <div className="flex items-center justify-between text-xs font-semibold">
                       {opt.label}
                       {form.strategy === opt.type && (
-                        <Gauge className="h-3.5 w-3.5" />
+                        <SIcon name="gauge" size={16} />
                       )}
                     </div>
                     <div className="mt-1.5 text-lg font-bold tabular-nums tracking-tight">
                       {opt.targetWeightKg}
                       <span className="ml-0.5 text-xs font-normal">kg</span>
-                      <span className="mx-1 text-muted-foreground">/</span>
+                      <span className="mx-1 text-s-grey-500">/</span>
                       {opt.targetFatRate}
                       <span className="ml-0.5 text-xs font-normal">%体脂</span>
                     </div>
@@ -344,7 +346,7 @@ export function OnboardingModal({
                 ))}
               </div>
               {form.strategy && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-[11px] leading-relaxed text-s-grey-700">
                   已选择「{TARGET_STRATEGY_LABEL[form.strategy]}」方案，可在下方微调具体数值。
                 </p>
               )}
@@ -352,23 +354,25 @@ export function OnboardingModal({
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-target-weight">目标体重 (kg) *</Label>
               <Input
                 id="ob-target-weight"
                 type="number"
                 inputMode="decimal"
+                className="tabular-nums"
                 placeholder="70"
                 value={form.targetWeightKg}
                 onChange={(e) => set({ targetWeightKg: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ob-target-fat">目标体脂率 (%)</Label>
               <Input
                 id="ob-target-fat"
                 type="number"
                 inputMode="decimal"
+                className="tabular-nums"
                 placeholder="选填，如 18"
                 value={form.targetBodyFatRate}
                 onChange={(e) => set({ targetBodyFatRate: e.target.value })}
@@ -379,17 +383,17 @@ export function OnboardingModal({
           {/* 活动等级 */}
           <div className="space-y-1.5">
             <Label>日常静息活动等级</Label>
-            <div className="grid grid-cols-4 gap-1 rounded-[8px] border border-border bg-muted/80 p-1">
+            <div className="grid grid-cols-4 gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
               {ACTIVITY_LEVEL_OPTIONS.map((a) => (
                 <button
                   key={a.value}
                   type="button"
                   onClick={() => set({ activityLevel: a.value })}
                   className={cn(
-                    "min-h-10 rounded-lg px-1 py-1.5 text-xs font-medium",
+                    "min-h-10 rounded-s-sm px-1 py-1.5 text-xs font-medium",
                     form.activityLevel === a.value
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground active:bg-muted"
+                      ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                      : "text-s-grey-700 active:bg-s-grey-200"
                   )}
                 >
                   {a.label}
@@ -400,22 +404,22 @@ export function OnboardingModal({
 
           {/* 实时衍生指标 */}
           {derived && (
-            <div className="grid grid-cols-3 gap-2 rounded-[8px] border border-border bg-secondary/60 p-3 text-center">
+            <div className="grid grid-cols-3 gap-2 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3 text-center">
               <div>
-                <div className="text-[11px] text-muted-foreground">基线 BMI</div>
-                <div className="text-lg font-bold tabular-nums tracking-tight text-foreground">
+                <div className="text-[11px] text-s-grey-700">基线 BMI</div>
+                <div className="text-lg font-bold tabular-nums tracking-tight text-s-grey-900">
                   {derived.bmi.toFixed(1)}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-muted-foreground">BMR (kcal)</div>
-                <div className="text-lg font-bold tabular-nums tracking-tight text-foreground">
+                <div className="text-[11px] text-s-grey-700">BMR (kcal)</div>
+                <div className="text-lg font-bold tabular-nums tracking-tight text-s-grey-900">
                   {derived.bmr}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-muted-foreground">初始 TDEE (kcal)</div>
-                <div className="text-lg font-bold tabular-nums tracking-tight text-[#3861c6] dark:text-[#7fa3f0]">
+                <div className="text-[11px] text-s-grey-700">初始 TDEE (kcal)</div>
+                <div className="text-lg font-bold tabular-nums tracking-tight text-s-blue-600">
                   {derived.tdee}
                 </div>
               </div>
@@ -423,22 +427,28 @@ export function OnboardingModal({
           )}
 
           {error && (
-            <p className="break-words rounded-lg bg-[#ffe7e5] px-3 py-2 text-sm text-[#c23430] dark:bg-[#3a2422] dark:text-[#e5645a]">
+            <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
               {error}
-            </p>
+            </div>
           )}
         </div>
 
-        <DialogFooter className="gap-2 sm:gap-0">
+        <DialogFooter className="gap-2">
           <Button
-            variant="outline"
+            variant="ghost"
+            className="w-full sm:w-auto"
             onClick={() => onOpenChange(false)}
             disabled={saving}
           >
             {profile ? "取消" : "稍后在设置中完善"}
           </Button>
-          <Button onClick={handleSave} disabled={saving}>
-            {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+          <Button
+            variant="dialog"
+            className="w-full sm:w-auto"
+            onClick={handleSave}
+            disabled={saving}
+          >
+            {saving && <SIcon name="loader" size={16} className="animate-spin" />}
             保存并开始
           </Button>
         </DialogFooter>

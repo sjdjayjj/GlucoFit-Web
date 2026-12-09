@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
@@ -18,7 +18,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/60 dark:bg-black/70 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-black/60 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className
     )}
     {...props}
@@ -29,14 +29,13 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 /**
  * 设备自适应弹窗（Smartisan 规格）：
  * - 移动端（<sm）：底部菜单（Bottom Sheet），顶部圆角 20px，上滑 300ms
- * - 桌面端（≥sm）：对话框居中浮层，圆角 12px，卡片 0.9 缩放弹入
+ * - 桌面端（≥sm）：对话框居中浮层，圆角 12px，卡片 0.88 缩放弹入
  *
  * 键盘安全：
  * - 高度上限走 CSS 变量 --sheet-max-h（由 visualViewport 实时写入，默认 85svh），
- *   不再依赖 dvh（dvh 不感知软键盘，键盘弹出后底部按钮会被遮挡）。
+ *   不依赖 dvh（dvh 不感知软键盘）。
  * - 底部偏移走 --sheet-bottom = 布局视口高 - 可视视口高 - 可视视口偏移，
  *   键盘弹出时整体上移，保证「保存」按钮始终可达。
- * - 无 visualViewport 环境（旧浏览器 / 桌面）变量不写入，回落到 85svh + bottom:0。
  */
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
@@ -87,7 +86,7 @@ const DialogContent = React.forwardRef<
     };
   }, []);
 
-  // 输入框聚焦后滚进可视区（键盘弹出会压缩可视高度，nearest/center 均可）
+  // 输入框聚焦后滚进可视区（键盘弹出会压缩可视高度）
   React.useEffect(() => {
     const el = contentRef.current;
     if (!el) return;
@@ -99,7 +98,7 @@ const DialogContent = React.forwardRef<
       if (!isField) return;
       window.setTimeout(() => {
         target.scrollIntoView({ block: "center", behavior: "smooth" });
-      }, 300); // 等软键盘展开动画结束再滚动，否则会按旧可视高度计算
+      }, 300);
     };
     el.addEventListener("focusin", onFocusIn);
     return () => el.removeEventListener("focusin", onFocusIn);
@@ -120,16 +119,16 @@ const DialogContent = React.forwardRef<
         ref={setContentRef}
         style={sheetStyle}
         className={cn(
-          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col gap-4 overflow-y-auto overscroll-contain rounded-t-[20px] border-[0.8px] border-b-0 border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
+          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col gap-4 overflow-y-auto overscroll-contain rounded-t-s-sheet border-s-md border-b-0 border-s-grey-400 bg-s-sheet-body p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
-          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[88dvh] sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[12px] sm:border-b-[0.8px] sm:p-6 sm:pb-6 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
+          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[88dvh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-s-dialog sm:border-b-s-md sm:bg-s-white sm:p-6 sm:pb-6 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
           className
         )}
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center text-sicon transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none active:opacity-60 sm:right-4 sm:top-4">
-          <X className="h-[18px] w-[18px]" strokeWidth={2} />
+        <DialogPrimitive.Close className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center text-s-icon focus:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 disabled:pointer-events-none active:opacity-60 sm:right-4 sm:top-4">
+          <SIcon name="close" size={18} />
           <span className="sr-only">关闭</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
@@ -144,9 +143,10 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      // 移动端底部弹窗：标题区吸顶，长表单滚动时标题常驻
-      "sticky top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col space-y-1 bg-card px-5 pb-2 pt-5 text-center",
-      "sm:static sm:mx-0 sm:mt-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0",
+      // 移动端：标题区吸顶，长表单滚动时标题常驻
+      "sticky top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-s-sheet-body px-5 text-center",
+      "[&>h2]:-mx-5 [&>h2]:flex [&>h2]:h-12 [&>h2]:items-center [&>h2]:justify-center [&>h2]:border-b [&>h2]:border-s-grey-200 [&>h2]:px-5 [&>h2]:text-center [&>h2+p]:pb-3",
+      "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:bg-s-white sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
       className
     )}
     {...props}
@@ -160,9 +160,9 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      // 移动端底部弹窗：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变）
-      "sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-col-reverse gap-2 bg-card px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
-      "sm:static sm:mx-0 sm:mb-0 sm:flex-row sm:justify-end sm:space-x-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0",
+      // 移动端：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变）
+      "sticky bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-s-dialog-action px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
+      "sm:static sm:-mx-6 sm:-mb-6 sm:min-h-[54px] sm:flex-row sm:items-center sm:justify-end sm:rounded-b-s-dialog sm:px-6 sm:pb-3 sm:pt-0",
       className
     )}
     {...props}
@@ -177,7 +177,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-[17px] font-bold leading-snug text-foreground",
+      "text-[18px] font-bold leading-snug text-s-grey-800",
       className
     )}
     {...props}
@@ -192,7 +192,7 @@ const DialogDescription = React.forwardRef<
   <DialogPrimitive.Description
     ref={ref}
     className={cn(
-      "text-[13px] leading-relaxed text-muted-foreground",
+      "text-[16px] leading-6 text-s-grey-700",
       className
     )}
     {...props}

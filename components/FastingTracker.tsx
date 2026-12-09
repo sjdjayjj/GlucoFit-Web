@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarRange, Timer, Utensils, Waves } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Chip } from "@/components/ui/smartisan/chip";
 import { useGlucoFitStore } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import {
@@ -75,34 +76,29 @@ export function FastingTracker() {
   }, [now, startHour, windowHours]);
 
   const progress = Math.min(1, Math.max(0, phase.progress));
-  const strokeColor = phase.eating ? "stroke-[#79ad31]" : "stroke-[#5b87eb]";
 
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex-row items-start justify-between space-y-0">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
           >
-            <Timer className="h-4 w-4" />
+            <SIcon name="timer" size={16} />
           </div>
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <CardTitle>断食进度</CardTitle>
             <CardDescription className="flex flex-wrap items-center gap-1.5">
               {PROTOCOL_LABEL[protocol]} 间歇断食
               {weeklySchedule?.enabled && (
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium",
-                    isWeekendMode
-                      ? "border-[#96641c]/30 bg-[#fff5d9] text-[#96641c] dark:border-[#96641c]/30 dark:bg-[#362e1c] dark:text-[#dba75f]"
-                      : "border-[#5b87eb]/30 bg-accent text-[#3861c6] dark:border-[#5b87eb]/30 dark:bg-[#2a3552] dark:text-[#7fa3f0]"
-                  )}
+                <Chip
+                  color={isWeekendMode ? "yellow" : "blue"}
+                  className="h-[20px] min-w-0 gap-1 px-2 text-[10px] font-medium leading-none"
                 >
-                  <CalendarRange className="h-3 w-3" />
+                  <SIcon name="calendar" size={16} />
                   {isWeekendMode ? "周末防御模式" : "工作日自动驾驶"}
-                </span>
+                </Chip>
               )}
             </CardDescription>
           </div>
@@ -118,7 +114,7 @@ export function FastingTracker() {
               cy="75"
               r={RING_RADIUS}
               fill="none"
-              className="stroke-[#e2e2e2] dark:stroke-[#3b3b3b]"
+              className="stroke-s-grey-400"
               strokeWidth={10}
             />
             <circle
@@ -126,7 +122,7 @@ export function FastingTracker() {
               cy="75"
               r={RING_RADIUS}
               fill="none"
-              className={strokeColor}
+              className="stroke-s-blue-500"
               strokeWidth={10}
               strokeLinecap="round"
               strokeDasharray={RING_CIRCUMFERENCE}
@@ -136,81 +132,89 @@ export function FastingTracker() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {phase.eating ? (
-              <Utensils className="h-5 w-5 text-[#54761e] dark:text-[#9cc35c]" />
+              <SIcon name="utensils" size={20} className="text-s-grey-700" />
             ) : (
-              <Waves className="h-5 w-5 text-[#3861c6] dark:text-[#7fa3f0]" />
+              <SIcon name="waves" size={20} className="text-s-blue-600" />
             )}
             <div
               className={cn(
                 "mt-1 text-[11px] font-semibold tracking-wider",
-                phase.eating ? "text-[#54761e] dark:text-[#9cc35c]" : "text-[#3861c6] dark:text-[#7fa3f0]"
+                phase.eating ? "text-s-grey-700" : "text-s-blue-600"
               )}
             >
               {phase.eating ? "进食窗口" : "低胰岛素消脂维护期"}
             </div>
-            <div className="text-[10px] text-muted-foreground">
+            <div className="text-[10px] text-s-grey-700">
               {phase.eating ? "距窗口关闭" : "距开窗进食"}
             </div>
-            <div className="text-sm font-semibold tabular-nums tracking-tight text-foreground">
+            <div className="text-sm font-semibold tabular-nums tracking-tight text-s-grey-900">
               {fmtCountdown(phase.remaining)}
             </div>
           </div>
         </div>
 
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-center text-xs text-s-grey-700">
           今日进食窗口{" "}
-          <span className="font-semibold tabular-nums text-foreground">{phase.windowLabel}</span>
+          <span className="font-semibold tabular-nums text-s-grey-900">{phase.windowLabel}</span>
           ，断食 {24 - windowHours} 小时有助胰岛素基线回落
         </p>
 
+        <div className="self-stretch border-t border-s-grey-200 -mx-5 sm:-mx-6" />
+
         {/* 模式与窗口时间设置 */}
-        <div className="w-full space-y-2">
+        <div className="w-full min-w-0 space-y-2">
           {weeklySchedule?.enabled ? (
-            <div className="rounded-[10px] border border-dashed border-border bg-secondary p-3 text-center text-xs text-muted-foreground">
+            <div className="rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-3 text-center text-xs leading-relaxed text-s-grey-700 break-words">
               双模引擎已开启：工作日{" "}
-              <span className="font-semibold text-foreground">{weeklySchedule.weekdayProtocol}</span>
+              <span className="font-semibold text-s-grey-900">{weeklySchedule.weekdayProtocol}</span>
               {" · "}周末{" "}
-              <span className="font-semibold text-foreground">
+              <span className="font-semibold text-s-grey-900">
                 {weeklySchedule.weekendProtocol === "flexible" ? "弹性" : weeklySchedule.weekendProtocol}
               </span>
               ，当前自动切换为{" "}
-              <span className="font-semibold text-[#3861c6] dark:text-[#7fa3f0]">{PROTOCOL_LABEL[protocol]}</span>
+              <span className="font-semibold text-s-blue-600">{PROTOCOL_LABEL[protocol]}</span>
             </div>
           ) : (
-            <div className="flex gap-1 rounded-[10px] border border-border bg-muted p-1 dark:border-border dark:bg-secondary">
-              {PROTOCOL_OPTIONS.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => updateGoal({ fastingProtocol: p })}
-                  className={cn(
-                    "min-h-10 flex-1 rounded-lg px-1 py-1.5 text-xs font-medium tabular-nums",
-                    goal.fastingProtocol === p
-                      ? "bg-card text-foreground shadow-sm dark:bg-secondary dark:text-white"
-                      : "text-muted-foreground active:bg-[#f8f8f8] dark:active:bg-[#2a2a2a]"
-                  )}
-                >
-                  {p}
-                </button>
-              ))}
+            <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-1">
+              {PROTOCOL_OPTIONS.map((p) => {
+                const selected = goal.fastingProtocol === p;
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => updateGoal({ fastingProtocol: p })}
+                    className={cn(
+                      "min-h-10 flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
+                      selected
+                        ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
+                        : "border-transparent bg-s-white text-s-grey-700 active:bg-s-grey-200"
+                    )}
+                  >
+                    {p}
+                  </button>
+                );
+              })}
             </div>
           )}
-          <div className="flex gap-1 rounded-[10px] border border-border bg-muted p-1 dark:border-border dark:bg-secondary">
-            {START_HOUR_OPTIONS.map((h) => (
-              <button
-                key={h}
-                type="button"
-                onClick={() => setStartHour(h)}
-                className={cn(
-                  "flex-1 rounded-lg px-1 py-1.5 text-xs font-medium tabular-nums",
-                  startHour === h
-                    ? "bg-card text-foreground shadow-sm dark:bg-secondary dark:text-white"
-                    : "text-muted-foreground active:bg-[#f8f8f8] dark:active:bg-[#2a2a2a]"
-                )}
-              >
-                {fmtClock(h)}
-              </button>
-            ))}
+          <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-1">
+            {START_HOUR_OPTIONS.map((h) => {
+              const selected = startHour === h;
+              return (
+                <button
+                  key={h}
+                  type="button"
+                  onClick={() => setStartHour(h)}
+                  className={cn(
+                    "min-h-[34px] flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
+                    selected
+                      ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
+                      : "border-transparent bg-s-white text-s-grey-700 active:bg-s-grey-200"
+                  )}
+                >
+                  {fmtClock(h)}
+                </button>
+              );
+            })}
           </div>
         </div>
       </CardContent>

@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Mic, Sparkles, Square } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Button } from "@/components/ui/button";
+import { Chip } from "@/components/ui/smartisan/chip";
 import { useAISettingsStore } from "@/lib/storage";
 import type { EnergyReaction, MealType } from "@/types";
 import { cn } from "@/lib/utils";
@@ -169,49 +170,72 @@ export function MealVoiceInput({
   const busy = listening || parsing;
 
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-center gap-2">
+    <div className="min-w-0 space-y-2">
+      <div className="flex items-center gap-3">
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          size="icon"
+          variant={listening ? "destructive" : "default"}
           onClick={listening ? stopListening : startListening}
           disabled={parsing}
+          aria-label={listening ? "停止录音" : "语音快记"}
           className={cn(
-            "h-10 shrink-0",
-            listening &&
-              "border-[#cf382e]/40 bg-[#ffe7e5] text-[#c23430] dark:border-[#cf382e]/40 dark:bg-[#3a2422] dark:text-[#e5645a]"
+            "h-12 w-12 shrink-0 rounded-s-pill",
+            listening && "animate-pulse"
           )}
         >
           {parsing ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <SIcon name="loader" size={20} className="animate-spin" />
           ) : listening ? (
-            <Square className="h-3.5 w-3.5" />
+            <SIcon name="stop" size={20} />
           ) : (
-            <Mic className="h-4 w-4" />
+            <SIcon name="mic" size={20} />
           )}
-          {listening ? "停止录音" : parsing ? "AI 解析中…" : "语音快记"}
         </Button>
-        <span
-          className={cn(
-            "min-w-0 break-words text-[11px] text-muted-foreground",
-            listening && "animate-pulse text-[#c23430] dark:text-[#e5645a]"
-          )}
-        >
-          {listening
-            ? "正在听…例如：中午吃了一大碗牛肉面，吃完特别困，没去散步"
-            : "说一句话，AI 自动填好整张打卡表单"}
-        </span>
+        <div className="min-w-0 flex-1 space-y-1">
+          {listening ? (
+            <Chip
+              color="red"
+              tabIndex={-1}
+              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
+            >
+              录音中
+            </Chip>
+          ) : parsing ? (
+            <Chip
+              color="blue"
+              tabIndex={-1}
+              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
+            >
+              转写中
+            </Chip>
+          ) : error ? (
+            <Chip
+              color="red"
+              tabIndex={-1}
+              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
+            >
+              识别失败
+            </Chip>
+          ) : null}
+          <p className="break-words text-[11px] leading-relaxed text-s-grey-700">
+            {listening
+              ? "正在听…例如：中午吃了一大碗牛肉面，吃完特别困，没去散步"
+              : parsing
+                ? "AI 解析中…"
+                : "说一句话，AI 自动填好整张打卡表单"}
+          </p>
+        </div>
       </div>
 
       {transcript && (
-        <div className="flex items-start gap-1.5 rounded-[10px] border border-[#5b87eb]/30 bg-accent p-2 text-xs text-foreground dark:border-[#5b87eb]/30 dark:bg-[#2a3552]">
-          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3861c6] dark:text-[#7fa3f0]" />
-          <span className="min-w-0 break-words leading-snug">{transcript}</span>
+        <div className="flex min-w-0 items-start gap-2 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-2.5 text-xs text-s-grey-800">
+          <SIcon name="sparkles" size={16} className="mt-0.5 shrink-0 text-s-blue-600" />
+          <span className="line-clamp-2 min-w-0 break-words leading-snug">{transcript}</span>
         </div>
       )}
 
-      {error && <p className="break-words text-xs text-[#c23430] dark:text-[#e5645a]">{error}</p>}
+      {error && <p className="break-words text-xs text-s-danger-text">{error}</p>}
     </div>
   );
 }

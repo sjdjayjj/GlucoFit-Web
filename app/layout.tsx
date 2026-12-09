@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import fs from "node:fs";
+import path from "node:path";
 import "./globals.css";
-import "./smartisan.css";
 
 export const metadata: Metadata = {
   title: "GlucoFit 代谢自动驾驶 · Metabolic Autopilot v3.0",
@@ -23,6 +23,15 @@ export const viewport: Viewport = {
 /** 水合前同步主题类，避免明暗闪烁（FOUC） */
 const themeInitScript = `(function(){try{var t=localStorage.getItem("glucofit-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
+/**
+ * Smartisan 图标 sprite：构建期读入并内联到 body 开头。
+ * 不能改成 display:none，否则彩色图标里的渐变不会渲染。
+ */
+const iconSprite = fs.readFileSync(
+  path.join(process.cwd(), "public", "icons-sprite.svg"),
+  "utf8"
+);
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -31,8 +40,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="s-page min-h-dvh font-sans">{children}</body>
-      <Script src="/smartisan.js" strategy="afterInteractive" />
+      <body className="s-page min-h-dvh font-sans">
+        <div aria-hidden dangerouslySetInnerHTML={{ __html: iconSprite }} />
+        {children}
+      </body>
     </html>
   );
 }

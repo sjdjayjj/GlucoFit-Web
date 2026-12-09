@@ -15,7 +15,7 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      "group peer relative hit-target inline-flex h-6 w-[52px] shrink-0 cursor-pointer items-center rounded-full border-[0.4px] border-border bg-card shadow-inset-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-75",
+      "group peer relative hit-target inline-flex h-6 w-[52px] shrink-0 cursor-pointer items-center rounded-s-pill border-s-xs border-s-grey-400 bg-s-white shadow-s-inset-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-75",
       className
     )}
     {...props}
@@ -25,14 +25,14 @@ const Switch = React.forwardRef<
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute top-1/2 h-[9.6px] w-[9.6px] -translate-y-1/2 rounded-full border-[0.4px] transition-[left,background-color,border-color] duration-100 ease-linear",
-        "left-[34.5px] bg-[#f4f4f4] border-[#e8e8e8] dark:bg-[#4a4a4a] dark:border-[#555]",
-        "group-data-[state=checked]:left-[7.9px] group-data-[state=checked]:bg-[linear-gradient(180deg,#9cbcff,#7da7ff)] group-data-[state=checked]:border-[#769dfe]"
+        "pointer-events-none absolute top-1/2 h-[9.6px] w-[9.6px] -translate-y-1/2 rounded-full border-s-xs transition-[left,background-image,border-color] duration-100 ease-linear",
+        "left-[34.5px] border-s-grey-300 bg-s-grey-300",
+        "group-data-[state=checked]:left-[7.9px] group-data-[state=checked]:border-s-switch-dot-border group-data-[state=checked]:s-grad-switch-dot"
       )}
     />
     <SwitchPrimitives.Thumb
       className={cn(
-        "pointer-events-none block h-6 w-6 rounded-full s-grad-white border-[0.4px] border-border shadow-s-thumb transition-transform duration-100 ease-linear data-[state=checked]:translate-x-[27px]"
+        "pointer-events-none block h-6 w-6 rounded-full s-grad-white border-s-xs border-s-grey-400 shadow-s-thumb transition-transform duration-100 ease-linear data-[state=checked]:translate-x-[27px]"
       )}
     />
   </SwitchPrimitives.Root>

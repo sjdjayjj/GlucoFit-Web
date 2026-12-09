@@ -1,18 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Camera,
-  Check,
-  Cookie,
-  ImagePlus,
-  Loader2,
-  Moon,
-  Sandwich,
-  Sparkles,
-  Sunrise,
-  X,
-} from "lucide-react";
+import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
   DialogContent,
@@ -25,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Chip } from "@/components/ui/smartisan/chip";
 import {
   ENERGY_REACTION_LABEL,
   SATIETY_DURATION_LABEL,
@@ -35,7 +25,7 @@ import {
   type NutritionSummary,
   type SatietyDuration,
 } from "@/types";
-import { computeMealScore, getScoreTone, SCORE_TONE_CLASS } from "@/lib/scoring";
+import { computeMealScore, getScoreTone } from "@/lib/scoring";
 import { useAISettingsStore, useGlucoFitStore } from "@/lib/storage";
 import { analyzeMealPhoto, estimateMealNutrition } from "@/lib/ai-client";
 import { downscaleDataUrl, downscaleImageFile } from "@/lib/image";
@@ -44,31 +34,28 @@ import { MealVoiceInput, type VoiceMealParse } from "@/components/MealVoiceInput
 import { PreMealRadar } from "@/components/PreMealRadar";
 import { cn, uid } from "@/lib/utils";
 
-const MEAL_TYPE_OPTIONS: Array<{ value: MealType; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { value: "breakfast", label: "早餐", icon: Sunrise },
-  { value: "lunch", label: "午餐", icon: Sandwich },
-  { value: "dinner", label: "晚餐", icon: Moon },
-  { value: "snack", label: "加餐", icon: Cookie },
+const MEAL_TYPE_OPTIONS: Array<{ value: MealType; label: string; icon: SIconName }> = [
+  { value: "breakfast", label: "早餐", icon: "sunrise" },
+  { value: "lunch", label: "午餐", icon: "bread" },
+  { value: "dinner", label: "晚餐", icon: "moon" },
+  { value: "snack", label: "加餐", icon: "cookie" },
 ];
 
 const ENERGY_OPTIONS: Array<{ value: EnergyReaction; label: string; activeClass: string }> = [
   {
     value: "energetic",
     label: "精力充沛",
-    activeClass:
-      "border-[#79ad31]/40 bg-[#eef5e2] text-[#54761e] dark:border-[#79ad31]/40 dark:bg-[#2a3320] dark:text-[#9cc35c]",
+    activeClass: "border-s-blue-500 bg-s-blue-100 text-s-blue-700",
   },
   {
     value: "normal",
     label: "正常平稳",
-    activeClass:
-      "border-border bg-muted text-foreground dark:border-border dark:bg-secondary",
+    activeClass: "border-s-grey-400 bg-s-grey-100 text-s-grey-800",
   },
   {
     value: "food_coma",
     label: "明显嗜睡脑雾",
-    activeClass:
-      "border-[#cf382e]/40 bg-[#ffe7e5] text-[#c23430] dark:border-[#cf382e]/40 dark:bg-[#3a2422] dark:text-[#e5645a]",
+    activeClass: "border-s-danger-border bg-s-danger-bg text-s-danger-text",
   },
 ];
 
@@ -111,10 +98,10 @@ function SegmentedButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-medium",
+        "flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-s-md border-s-md px-2 py-2 text-[13px] font-medium tabular-nums",
         selected
-          ? activeClass ?? "border-[#5b87eb]/40 bg-accent text-[#3861c6] dark:border-[#5b87eb]/40 dark:bg-[#2a3552] dark:text-[#7fa3f0]"
-          : "border-border bg-card text-muted-foreground active:bg-[#f8f8f8] dark:border-border dark:bg-secondary dark:active:bg-[#2a2a2a]"
+          ? activeClass ?? "border-s-blue-500 bg-s-blue-100 text-s-blue-700"
+          : "border-s-grey-400 bg-s-white text-s-grey-700 active:bg-s-grey-100"
       )}
     >
       {children}
@@ -346,9 +333,11 @@ export function MealLogDialog({
     onOpenChange(false);
   };
 
+  const sectionTitle = "text-[13px] font-medium text-s-grey-700";
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{prefill?.id ? "编辑打卡记录" : "控糖饮食打卡"}</DialogTitle>
           <DialogDescription>
@@ -356,8 +345,8 @@ export function MealLogDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {/* v3.0 模式切换：吃前排雷 / 餐后打卡 */}
-        <div className="flex gap-1 rounded-[10px] border border-border bg-muted p-1 dark:border-border dark:bg-secondary">
+        {/* v3.0 模式切换：灰底轨道 + 规范蓝选中 */}
+        <div className="flex gap-1 rounded-s-md bg-s-grey-100 p-1">
           {(
             [
               { key: "plan", label: "吃前规划 · 排雷" },
@@ -369,10 +358,10 @@ export function MealLogDialog({
               type="button"
               onClick={() => setMode(t.key)}
               className={cn(
-                "flex-1 rounded-lg px-2 py-1.5 text-xs font-medium",
+                "flex-1 rounded-s-sm px-2 py-1.5 text-[13px] font-medium transition-colors",
                 mode === t.key
-                  ? "bg-card text-foreground shadow-sm dark:bg-secondary dark:text-white"
-                  : "text-muted-foreground active:bg-[#f8f8f8] dark:active:bg-[#2a2a2a]"
+                  ? "s-grad-primary text-white"
+                  : "text-s-grey-700 active:bg-s-grey-200"
               )}
             >
               {t.label}
@@ -383,257 +372,309 @@ export function MealLogDialog({
         {mode === "plan" ? (
           <PreMealRadar />
         ) : (
-        <div className="space-y-4">
-          {/* 餐食照片 + AI 识别 */}
-          <div className="space-y-2">
-            <Label>
-              餐食照片 <span className="text-xs font-normal text-muted-foreground">(拍照后 AI 自动估算热量与宏量)</span>
-            </Label>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => {
-                void handleFile(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-            />
-            {imageUrl ? (
-              <div className="flex items-center gap-3 rounded-[10px] border border-border p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageUrl}
-                  alt="餐食照片"
-                  className="h-16 w-16 shrink-0 rounded-lg object-cover"
-                />
-                <div className="min-w-0 flex-1 text-xs text-muted-foreground">
-                  {analyzing ? (
-                    <span className="flex items-center gap-1.5 text-[#54761e] dark:text-[#9cc35c]">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      AI 正在分析菜品与热量…
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      className="flex items-center gap-1 font-medium text-[#3861c6] underline dark:text-[#7fa3f0]"
-                      onClick={() => fileRef.current?.click()}
+          <div className="min-w-0 space-y-3">
+            {/* 基础信息 */}
+            <section className="space-y-2">
+              <h3 className={sectionTitle}>基础信息</h3>
+
+              <div className="space-y-1.5">
+                <Label>用餐时段</Label>
+                <div className="flex gap-2">
+                  {MEAL_TYPE_OPTIONS.map((opt) => (
+                    <SegmentedButton
+                      key={opt.value}
+                      selected={mealType === opt.value}
+                      onClick={() => setMealType(opt.value)}
                     >
-                      <ImagePlus className="h-3.5 w-3.5" />
-                      重新选择照片
-                    </button>
-                  )}
+                      <SIcon name={opt.icon} size={16} />
+                      {opt.label}
+                    </SegmentedButton>
+                  ))}
                 </div>
-                <button
-                  type="button"
-                  aria-label="移除照片"
-                  className="-m-1 rounded-md p-1 text-muted-foreground active:bg-[#f8f8f8] dark:active:bg-[#2a2a2a]"
-                  onClick={() => {
-                    setImageUrl(undefined);
-                    setAnalysisError(null);
-                    void deleteFullImage(recordIdRef.current);
-                  }}
-                >
-                  <X className="h-4 w-4" />
-                </button>
               </div>
-            ) : (
-              <button
-                type="button"
-                disabled={analyzing}
-                onClick={() => fileRef.current?.click()}
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#5b87eb]/40 bg-accent px-4 py-3 text-sm font-medium text-[#3861c6] disabled:opacity-60 dark:border-[#5b87eb]/40 dark:bg-[#2a3552] dark:text-[#7fa3f0]"
-              >
-                <Camera className="h-4 w-4" />
-                拍摄 / 上传餐食照片
-              </button>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="meal-summary">餐食简记</Label>
+                <Input
+                  id="meal-summary"
+                  placeholder="如：牛肉菠菜糙米饭"
+                  value={foodSummary}
+                  onChange={(e) => setFoodSummary(e.target.value)}
+                />
+                {textEstimating && (
+                  <div className="flex items-center gap-1.5">
+                    <SIcon name="loader" size={16} className="shrink-0 animate-spin text-s-icon" />
+                    <Chip
+                      color="grey"
+                      disabled
+                      className="pointer-events-none h-7 min-w-0 max-w-full px-2.5 text-[11px] font-medium"
+                    >
+                      AI 正在估算热量与宏量营养素…
+                    </Chip>
+                  </div>
+                )}
+                {textEstimateError && !textEstimating && (
+                  <Chip
+                    color="red"
+                    disabled
+                    className="pointer-events-none h-auto min-w-0 max-w-full items-start whitespace-normal px-2.5 py-1 text-left text-[11px] font-medium leading-snug [&>span]:whitespace-normal"
+                  >
+                    {textEstimateError}
+                  </Chip>
+                )}
+              </div>
+            </section>
+
+            {/* 食物与营养 */}
+            {nutrition && (
+              <section className="space-y-2 border-t border-s-grey-200 pt-3">
+                <h3 className={sectionTitle}>食物与营养</h3>
+                <div className="space-y-1.5">
+                  <Label>热量与宏量营养素 (AI 估算，可修正)</Label>
+                  <div className="grid grid-cols-3 gap-2 xs:grid-cols-5">
+                    {NUTRITION_FIELDS.map((f) => (
+                      <div key={String(f.key)} className="min-w-0">
+                        <div className="mb-1 truncate text-center text-xs font-medium text-s-grey-700">
+                          {f.label}
+                        </div>
+                        <Input
+                          type="number"
+                          inputMode="decimal"
+                          min="0"
+                          className="h-9 px-1 text-center text-xs tabular-nums"
+                          value={nutrition[f.key] ?? 0}
+                          onChange={(e) => {
+                            touchedNutritionRef.current.add(f.key);
+                            setNutrition((n) =>
+                              n
+                                ? { ...n, [f.key]: Number(e.target.value) || 0 }
+                                : n
+                            );
+                          }}
+                        />
+                        <div className="mt-0.5 text-center text-[11px] text-s-grey-700">
+                          {f.unit}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
             )}
-            {analysisError && <p className="break-words text-xs text-[#c23430] dark:text-[#e5645a]">{analysisError}</p>}
-          </div>
 
-          {/* AI 进食顺序建议 */}
-          {sequenceAdvice && (
-            <div className="flex items-start gap-2 rounded-[10px] border border-[#5b87eb]/30 bg-accent p-3 text-xs text-foreground dark:border-[#5b87eb]/30 dark:bg-[#2a3552]">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3861c6] dark:text-[#7fa3f0]" />
-              <span className="min-w-0 break-words">
-                <span className="font-semibold text-[#3861c6] dark:text-[#7fa3f0]">进食顺序建议：</span>
-                {sequenceAdvice}
-              </span>
-            </div>
-          )}
+            {/* 餐后反应 */}
+            <section className="space-y-2 border-t border-s-grey-200 pt-3">
+              <h3 className={sectionTitle}>餐后反应</h3>
 
-          {/* 语音快记：口语一句话 → AI 预填表单 */}
-          <MealVoiceInput onParsed={applyVoiceParse} />
-
-          {/* 用餐时段 */}
-          <div className="space-y-1.5">
-            <Label>用餐时段</Label>
-            <div className="flex gap-2">
-              {MEAL_TYPE_OPTIONS.map((opt) => (
-                <SegmentedButton
-                  key={opt.value}
-                  selected={mealType === opt.value}
-                  onClick={() => setMealType(opt.value)}
-                >
-                  <opt.icon className="h-3.5 w-3.5" />
-                  {opt.label}
-                </SegmentedButton>
-              ))}
-            </div>
-          </div>
-
-          {/* 热量与宏量（AI 识别后可手动修正） */}
-          {nutrition && (
-            <div className="space-y-1.5">
-              <Label>热量与宏量营养素 (AI 估算，可修正)</Label>
-              <div className="grid grid-cols-3 gap-2 xs:grid-cols-5">
-                {NUTRITION_FIELDS.map((f) => (
-                  <div key={String(f.key)}>
-                    <div className="mb-1 text-center text-xs font-medium text-muted-foreground">
-                      {f.label}
+              <div className="space-y-2">
+                <Label>行为自检</Label>
+                {[
+                  {
+                    checked: followedSequence,
+                    onChange: setFollowedSequence,
+                    title: "进食顺序达标",
+                    desc: "蔬菜/纤维 → 蛋白质/脂肪 → 碳水主食",
+                  },
+                  {
+                    checked: avoidedRefinedCarb,
+                    onChange: setAvoidedRefinedCarb,
+                    title: "规避精制碳水",
+                    desc: "无白米面、无游离糖与含糖饮料",
+                  },
+                  {
+                    checked: postMealActivity,
+                    onChange: setPostMealActivity,
+                    title: "餐后肌肉泵激活",
+                    desc: "餐后 30 分钟内散步 / 提踵 10-15 分钟 (GLUT4)",
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.title}
+                    className="flex min-h-[56px] items-center justify-between gap-3 rounded-s-md border border-s-grey-200 bg-s-white px-3 py-2.5"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-medium text-s-grey-900">{row.title}</div>
+                      <div className="mt-0.5 break-words text-xs leading-snug text-s-grey-700">
+                        {row.desc}
+                      </div>
                     </div>
-                    <Input
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      className="h-9 px-1 text-center text-xs tabular-nums"
-                      value={nutrition[f.key] ?? 0}
-                      onChange={(e) => {
-                        touchedNutritionRef.current.add(f.key);
-                        setNutrition((n) =>
-                          n
-                            ? { ...n, [f.key]: Number(e.target.value) || 0 }
-                            : n
-                        );
-                      }}
-                    />
-                    <div className="mt-0.5 text-center text-xs text-muted-foreground">
-                      {f.unit}
-                    </div>
+                    <Switch checked={row.checked} onCheckedChange={row.onChange} />
                   </div>
                 ))}
               </div>
-            </div>
-          )}
 
-          {/* 行为自检 */}
-          <div className="space-y-2">
-            <Label>行为自检</Label>
-            {[
-              {
-                checked: followedSequence,
-                onChange: setFollowedSequence,
-                title: "进食顺序达标",
-                desc: "蔬菜/纤维 → 蛋白质/脂肪 → 碳水主食",
-              },
-              {
-                checked: avoidedRefinedCarb,
-                onChange: setAvoidedRefinedCarb,
-                title: "规避精制碳水",
-                desc: "无白米面、无游离糖与含糖饮料",
-              },
-              {
-                checked: postMealActivity,
-                onChange: setPostMealActivity,
-                title: "餐后肌肉泵激活",
-                desc: "餐后 30 分钟内散步 / 提踵 10-15 分钟 (GLUT4)",
-              },
-            ].map((row) => (
-              <div
-                key={row.title}
-                className="flex items-center justify-between gap-3 rounded-[10px] border border-border p-3"
-              >
-                <div>
-                  <div className="text-sm font-medium text-foreground">{row.title}</div>
-                  <div className="text-xs text-muted-foreground">{row.desc}</div>
+              <div className="space-y-1.5">
+                <Label>餐后精力水平</Label>
+                <div className="flex gap-2">
+                  {ENERGY_OPTIONS.map((opt) => (
+                    <SegmentedButton
+                      key={opt.value}
+                      selected={energyReaction === opt.value}
+                      onClick={() => setEnergyReaction(opt.value)}
+                      activeClass={opt.activeClass}
+                    >
+                      {opt.label}
+                    </SegmentedButton>
+                  ))}
                 </div>
-                <Switch checked={row.checked} onCheckedChange={row.onChange} />
               </div>
-            ))}
-          </div>
 
-          {/* 代谢反馈 */}
-          <div className="space-y-1.5">
-            <Label>餐后精力水平</Label>
-            <div className="flex gap-2">
-              {ENERGY_OPTIONS.map((opt) => (
-                <SegmentedButton
-                  key={opt.value}
-                  selected={energyReaction === opt.value}
-                  onClick={() => setEnergyReaction(opt.value)}
-                  activeClass={opt.activeClass}
+              <div className="space-y-1.5">
+                <Label>
+                  抗饿预期时长{" "}
+                  <span className="text-xs font-normal text-s-grey-700">(选填)</span>
+                </Label>
+                <div className="flex gap-2">
+                  {SATIETY_OPTIONS.map((opt) => (
+                    <SegmentedButton
+                      key={opt.value}
+                      selected={satietyDuration === opt.value}
+                      onClick={() =>
+                        setSatietyDuration(satietyDuration === opt.value ? null : opt.value)
+                      }
+                    >
+                      {opt.label}
+                    </SegmentedButton>
+                  ))}
+                </div>
+              </div>
+
+              {/* 实时稳糖分 */}
+              <div className="flex min-h-[52px] items-center justify-between gap-3 rounded-s-md border border-s-grey-200 bg-s-grey-100 px-3 py-2.5">
+                <div className="min-w-0 break-words text-xs leading-snug text-s-grey-700">
+                  单餐稳糖得分实时预估（顺序 30 · 控碳 30 · 餐后活动 20 · 神经状态 20）
+                </div>
+                <Chip
+                  color={tone === "good" ? "blue" : tone === "warn" ? "yellow" : "red"}
+                  disabled
+                  className="pointer-events-none h-9 min-w-[44px] shrink-0 px-3 text-base font-bold tabular-nums"
                 >
-                  {opt.label}
-                </SegmentedButton>
-              ))}
-            </div>
-          </div>
+                  {score}
+                </Chip>
+              </div>
+            </section>
 
-          <div className="space-y-1.5">
-            <Label>
-              抗饿预期时长 <span className="text-xs font-normal text-muted-foreground">(选填)</span>
-            </Label>
-            <div className="flex gap-2">
-              {SATIETY_OPTIONS.map((opt) => (
-                <SegmentedButton
-                  key={opt.value}
-                  selected={satietyDuration === opt.value}
-                  onClick={() =>
-                    setSatietyDuration(satietyDuration === opt.value ? null : opt.value)
-                  }
-                >
-                  {opt.label}
-                </SegmentedButton>
-              ))}
-            </div>
-          </div>
+            {/* 图片与语音 */}
+            <section className="space-y-2 border-t border-s-grey-200 pt-3">
+              <h3 className={sectionTitle}>图片与语音</h3>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="meal-summary">餐食简记</Label>
-            <Input
-              id="meal-summary"
-              placeholder="如：牛肉菠菜糙米饭"
-              value={foodSummary}
-              onChange={(e) => setFoodSummary(e.target.value)}
-            />
-            {textEstimating && (
-              <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Loader2 className="h-3 w-3 animate-spin" />
-                AI 正在估算热量与宏量营养素…
-              </p>
-            )}
-            {textEstimateError && !textEstimating && (
-              <p className="break-words text-xs text-[#c23430] dark:text-[#e5645a]">{textEstimateError}</p>
-            )}
-          </div>
+              <div className="space-y-2">
+                <Label>
+                  餐食照片{" "}
+                  <span className="text-xs font-normal text-s-grey-700">
+                    (拍照后 AI 自动估算热量与宏量)
+                  </span>
+                </Label>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    void handleFile(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+                {imageUrl ? (
+                  <div className="flex min-w-0 items-center gap-3 rounded-s-md border border-s-grey-200 bg-s-white p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imageUrl}
+                      alt="餐食照片"
+                      className="h-16 w-16 shrink-0 rounded-s-sm object-cover"
+                    />
+                    <div className="min-w-0 flex-1 text-xs text-s-grey-700">
+                      {analyzing ? (
+                        <div className="flex items-center gap-1.5">
+                          <SIcon name="loader" size={16} className="shrink-0 animate-spin text-s-blue-600" />
+                          <Chip
+                            color="blue"
+                            disabled
+                            className="pointer-events-none h-7 min-w-0 max-w-full px-2.5 text-[11px] font-medium"
+                          >
+                            AI 正在分析菜品与热量…
+                          </Chip>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          className="flex items-center gap-1 font-medium text-s-blue-600 transition-colors duration-s-press active:opacity-60"
+                          onClick={() => fileRef.current?.click()}
+                        >
+                          <SIcon name="image-plus" size={16} />
+                          重新选择照片
+                        </button>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="移除照片"
+                      className="-m-1 shrink-0 rounded-s-sm p-1 text-s-icon transition-colors duration-s-press active:bg-s-grey-100"
+                      onClick={() => {
+                        setImageUrl(undefined);
+                        setAnalysisError(null);
+                        void deleteFullImage(recordIdRef.current);
+                      }}
+                    >
+                      <SIcon name="close" size={16} />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={analyzing}
+                    onClick={() => fileRef.current?.click()}
+                    className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-s-md border-s-md border-dashed border-s-blue-200 bg-s-white px-4 py-3 text-sm font-medium text-s-blue-600 active:bg-s-blue-100 disabled:opacity-40"
+                  >
+                    <SIcon name="camera" size={16} />
+                    拍摄 / 上传餐食照片
+                  </button>
+                )}
+                {analysisError && (
+                  <Chip
+                    color="red"
+                    disabled
+                    className="pointer-events-none h-auto min-w-0 max-w-full items-start whitespace-normal px-2.5 py-1 text-left text-[11px] font-medium leading-snug [&>span]:whitespace-normal"
+                  >
+                    {analysisError}
+                  </Chip>
+                )}
+              </div>
 
-          {/* 实时稳糖分 */}
-          <div className="flex items-center justify-between rounded-[10px] border border-border bg-secondary p-3">
-            <div className="text-xs text-muted-foreground">
-              单餐稳糖得分实时预估（顺序 30 · 控碳 30 · 餐后活动 20 · 神经状态 20）
-            </div>
-            <div
-              className={cn(
-                "ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border text-lg font-bold tabular-nums tracking-tight",
-                SCORE_TONE_CLASS[tone]
+              {sequenceAdvice && (
+                <div className="flex min-w-0 items-start gap-2 rounded-s-md border border-s-blue-200 bg-s-blue-100 p-3 text-xs text-s-grey-900">
+                  <SIcon name="sparkles" size={16} className="mt-0.5 shrink-0 text-s-blue-600" />
+                  <span className="min-w-0 break-words">
+                    <span className="font-semibold text-s-blue-600">进食顺序建议：</span>
+                    {sequenceAdvice}
+                  </span>
+                </div>
               )}
-            >
-              {score}
-            </div>
+
+              {/* 语音快记：口语一句话 → AI 预填表单 */}
+              <MealVoiceInput onParsed={applyVoiceParse} />
+            </section>
           </div>
-        </div>
         )}
 
         {mode === "log" && (
-        <DialogFooter>
-          <Button variant="outline" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
-            取消
-          </Button>
-          <Button className="w-full sm:w-auto" onClick={handleSave}>
-            <Check className="h-4 w-4" />
-            {prefill?.id ? "保存修改" : "完成打卡"}
-          </Button>
-        </DialogFooter>
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              className="w-full sm:w-auto"
+              onClick={() => onOpenChange(false)}
+            >
+              取消
+            </Button>
+            <Button
+              variant="dialog"
+              className="w-full sm:w-auto"
+              onClick={handleSave}
+            >
+              <SIcon name="confirm" size={16} />
+              {prefill?.id ? "保存修改" : "完成打卡"}
+            </Button>
+          </DialogFooter>
         )}
       </DialogContent>
     </Dialog>

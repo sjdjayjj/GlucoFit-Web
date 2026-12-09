@@ -1,16 +1,7 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import {
-  Camera,
-  CircleCheck,
-  Loader2,
-  Radar,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Utensils,
-} from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -76,7 +67,7 @@ export function PreMealRadar() {
       {/* 输入区：菜单文字 / 照片 */}
       <div className="space-y-2">
         <Label>
-          眼前这顿饭 <span className="text-xs font-normal text-muted-foreground">(外卖截图 / 菜单拍照 / 手动输入)</span>
+          眼前这顿饭 <span className="text-xs font-normal text-s-grey-700">(外卖截图 / 菜单拍照 / 手动输入)</span>
         </Label>
         <Textarea
           rows={2}
@@ -101,7 +92,7 @@ export function PreMealRadar() {
             variant="outline"
             onClick={() => fileRef.current?.click()}
           >
-            <Camera className="h-4 w-4" />
+            <SIcon name="camera" size={16} />
             {imageUrl ? "已附照片 · 重新选择" : "拍照 / 上传菜单"}
           </Button>
           {imageUrl && (
@@ -113,15 +104,15 @@ export function PreMealRadar() {
 
       <Button className="w-full" onClick={handlePlan} disabled={analyzing}>
         {analyzing ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <SIcon name="loader" size={16} className="animate-spin" />
         ) : (
-          <Radar className="h-4 w-4" />
+          <SIcon name="crosshair" size={16} />
         )}
         {analyzing ? "AI 正在扫雷排雷…" : "生成排雷分析与战术剧本"}
       </Button>
 
       {error && (
-        <p className="text-xs leading-relaxed break-words text-[#c23430] dark:text-[#e5645a]">{error}</p>
+        <p className="text-xs leading-relaxed break-words text-s-danger-text">{error}</p>
       )}
 
       {/* 排雷结果 */}
@@ -131,35 +122,35 @@ export function PreMealRadar() {
           <div className="grid grid-cols-1 gap-2">
             <RadarZone
               tone="safe"
-              icon={<ShieldCheck className="h-4 w-4 text-[#54761e] dark:text-[#9cc35c]" />}
+              icon={<SIcon name="shield-check" size={16} className="text-s-info-text" />}
               title="稳糖安全区"
               items={result.safeFoods}
-              itemClass="bg-[#eef5e2] text-[#54761e] border-[#79ad31]/30 dark:bg-[#2a3320] dark:text-[#9cc35c] dark:border-[#79ad31]/30"
+              itemClass="bg-s-chip-blue-bg text-s-chip-blue-text border-s-chip-blue-border"
             />
             <RadarZone
               tone="warn"
-              icon={<Sparkles className="h-4 w-4 text-[#96641c] dark:text-[#dba75f]" />}
+              icon={<SIcon name="sparkles" size={16} className="text-s-chip-yellow-text" />}
               title="隐藏刺客区"
               items={result.hiddenThreats}
-              itemClass="bg-[#fff5d9] text-[#96641c] border-[#96641c]/30 dark:bg-[#362e1c] dark:text-[#dba75f] dark:border-[#96641c]/30"
+              itemClass="bg-s-chip-yellow-bg text-s-chip-yellow-text border-s-chip-yellow-border"
             />
             <RadarZone
               tone="bad"
-              icon={<ShieldAlert className="h-4 w-4 text-[#c23430] dark:text-[#e5645a]" />}
+              icon={<SIcon name="shield-warning" size={16} className="text-s-chip-red-text" />}
               title="胰岛素炸弹"
               items={result.insulinBombs}
-              itemClass="bg-[#ffe7e5] text-[#c23430] border-[#cf382e]/30 dark:bg-[#3a2422] dark:text-[#e5645a] dark:border-[#cf382e]/30"
+              itemClass="bg-s-chip-red-bg text-s-chip-red-text border-s-chip-red-border"
             />
           </div>
 
           {/* 主食拳头量化 */}
-          <div className="flex items-center justify-between rounded-[10px] border border-[#5b87eb]/30 bg-accent p-3 text-sm dark:border-[#5b87eb]/30 dark:bg-[#2a3552]">
-            <span className="flex items-center gap-1.5 font-medium text-[#3861c6] dark:text-[#7fa3f0]">
-              <Utensils className="h-4 w-4" />
+          <div className="flex items-center justify-between rounded-s-lg border-s-xs border-s-chip-blue-border bg-s-blue-100 p-3 text-sm">
+            <span className="flex items-center gap-1.5 font-medium text-s-info-text">
+              <SIcon name="utensils" size={16} />
               主食建议
             </span>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              <span className="text-base font-semibold tabular-nums tracking-tight text-foreground">
+            <span className="text-xs tabular-nums text-s-grey-700">
+              <span className="text-base font-semibold tabular-nums tracking-tight text-s-grey-900">
                 {Math.min(result.stapleFist, carbFistLimit)}
               </span>{" "}
               拳 ≈ {result.stapleGrams}g
@@ -169,26 +160,26 @@ export function PreMealRadar() {
 
           {/* 10 秒战术剧本 */}
           {result.script.length > 0 && (
-            <div className="space-y-1.5 rounded-[10px] border border-[#5b87eb]/30 bg-accent p-3 dark:border-[#5b87eb]/30 dark:bg-[#2a3552]">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3861c6] dark:text-[#7fa3f0]">
-                <Radar className="h-3.5 w-3.5" />
+            <div className="space-y-1.5 rounded-s-lg border-s-xs border-s-chip-blue-border bg-s-blue-100 p-3">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-s-info-text">
+                <SIcon name="crosshair" size={16} />
                 10 秒进食战术剧本
               </div>
               <ol className="space-y-1.5">
                 {result.script.map((line, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2 text-xs leading-relaxed break-words text-foreground"
+                    className="flex items-start gap-2 text-xs leading-relaxed break-words text-s-grey-900"
                   >
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#5b87eb] text-[10px] font-bold text-white">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-s-blue-300 text-[10px] font-bold text-s-white">
                       {i + 1}
                     </span>
                     {line}
                   </li>
                 ))}
               </ol>
-              <p className="flex items-center gap-1 pt-1 text-[11px] leading-relaxed break-words text-[#3861c6] dark:text-[#7fa3f0]">
-                <CircleCheck className="h-3 w-3" />
+              <p className="flex items-center gap-1 pt-1 text-[11px] leading-relaxed break-words text-s-info-text">
+                <SIcon name="check-circle" size={16} />
                 开吃吧！吃完后回到「餐后打卡」页记录行为与反应即可。
               </p>
             </div>
@@ -214,7 +205,7 @@ function RadarZone({
   if (items.length === 0) return null;
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-s-grey-900">
         {icon}
         {title}
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
 import { cn } from "@/lib/utils";
 
 type ThemeMode = "system" | "light" | "dark";
@@ -33,6 +33,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     }
   }, []);
 
+  // 手动 light/dark 模式在刷新后也要立即生效，避免被 system effect 的初始值覆盖
+  useEffect(() => {
+    if (mode === "system") return;
+    document.documentElement.classList.toggle("dark", mode === "dark");
+  }, [mode]);
+
   // system 模式下监听操作系统偏好变化
   useEffect(() => {
     if (mode !== "system") return;
@@ -52,13 +58,13 @@ export function ThemeToggle({ className }: { className?: string }) {
     document.documentElement.classList.toggle("dark", resolveDark(next));
   };
 
-  const Icon = !mounted
-    ? Monitor
+  const iconName: SIconName = !mounted
+    ? "monitor"
     : mode === "light"
-      ? Sun
+      ? "sun"
       : mode === "dark"
-        ? Moon
-        : Monitor;
+        ? "moon"
+        : "monitor";
   const label = !mounted
     ? "切换主题"
     : `主题：${mode === "system" ? "跟随系统" : mode === "light" ? "浅色" : "深色"}（点击切换）`;
@@ -70,11 +76,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       title={label}
       aria-label={label}
       className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200",
         className
       )}
     >
-      <Icon className="h-[18px] w-[18px]" />
+      <SIcon name={iconName} size={18} />
     </button>
   );
 }

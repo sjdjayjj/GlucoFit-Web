@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -115,12 +115,12 @@ export function BodyCompositionDialog({
   };
 
   const renderField = (field: NumericField) => (
-    <div key={field.key} className="space-y-1.5">
+    <div key={field.key} className="min-w-0 space-y-1.5">
       <Label htmlFor={`body-${field.key}`}>
         {field.label}
-        {field.required && <span className="text-[#c23430] dark:text-[#e5645a]"> *</span>}
+        {field.required && <span className="text-s-danger-text"> *</span>}
         {field.unit && (
-          <span className="ml-1 text-xs font-normal text-muted-foreground">({field.unit})</span>
+          <span className="ml-1 text-xs font-normal text-s-grey-700">({field.unit})</span>
         )}
       </Label>
       <Input
@@ -132,13 +132,14 @@ export function BodyCompositionDialog({
         placeholder={field.label}
         value={values[field.key] ?? ""}
         onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
+        className="tabular-nums"
       />
     </div>
   );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>录入体脂秤数据</DialogTitle>
           <DialogDescription>
@@ -146,7 +147,7 @@ export function BodyCompositionDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {/* AI 截图识别 */}
           <BodyImageUploader
             onRecognized={(result, img) => {
@@ -183,55 +184,62 @@ export function BodyCompositionDialog({
             }}
           />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="body-date">记录日期</Label>
-            <Input
-              id="body-date"
-              type="date"
-              value={date}
-              max={todayDateStr()}
-              onChange={(e) => setDate(e.target.value)}
-            />
-          </div>
-
-          <div>
-            <div className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground">
-              核心指标（必填）
+          <div className="overflow-hidden rounded-s-lg border-s-md border-s-grey-400 bg-s-white shadow-s-card">
+            <div className="space-y-1.5 px-4 py-3">
+              <Label htmlFor="body-date">记录日期</Label>
+              <Input
+                id="body-date"
+                type="date"
+                value={date}
+                max={todayDateStr()}
+                onChange={(e) => setDate(e.target.value)}
+                className="tabular-nums"
+              />
             </div>
-            <div className="grid grid-cols-2 gap-3">{REQUIRED_FIELDS.map(renderField)}</div>
-          </div>
 
-          <div>
-            <div className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground">
-              体成分细分（选填）
+            <div className="border-t border-s-grey-200 px-4 py-3">
+              <div className="mb-2 text-[13px] font-semibold text-s-grey-700">
+                核心指标（必填）
+              </div>
+              <div className="grid grid-cols-2 gap-3">{REQUIRED_FIELDS.map(renderField)}</div>
             </div>
-            <div className="grid grid-cols-2 gap-3">{OPTIONAL_FIELDS.map(renderField)}</div>
-          </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="body-notes">备注（选填）</Label>
-            <Textarea
-              id="body-notes"
-              placeholder="如：晨起空腹称重"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
+            <div className="border-t border-s-grey-200 px-4 py-3">
+              <div className="mb-2 text-[13px] font-semibold text-s-grey-700">
+                体成分细分（选填）
+              </div>
+              <div className="grid grid-cols-2 gap-3">{OPTIONAL_FIELDS.map(renderField)}</div>
+            </div>
+
+            <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+              <Label htmlFor="body-notes">备注（选填）</Label>
+              <Textarea
+                id="body-notes"
+                placeholder="如：晨起空腹称重"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </div>
           </div>
 
           {ocrWarning && (
-            <p className="break-words rounded-md border border-[#d9a441]/40 bg-[#fff7e3] px-3 py-2 text-xs text-[#8a5a00] dark:border-[#d9a441]/40 dark:bg-[#332a18] dark:text-[#e2b768]">
+            <p className="break-words rounded-s-md border-s-xs border-s-chip-yellow-border bg-s-chip-yellow-bg px-3 py-2 text-xs leading-relaxed text-s-chip-yellow-text">
               {ocrWarning}
             </p>
           )}
 
-          {error && <p className="break-words text-sm text-[#c23430] dark:text-[#e5645a]">{error}</p>}
+          {error && (
+            <p className="break-words rounded-s-md border-s-xs border-s-chip-red-border bg-s-chip-red-bg px-3 py-2 text-sm text-s-chip-red-text">
+              {error}
+            </p>
+          )}
         </div>
 
         <DialogFooter>
-          <Button variant="outline" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button className="w-full sm:w-auto" onClick={handleSave}>保存记录</Button>
+          <Button variant="dialog" className="w-full sm:w-auto" onClick={handleSave}>保存记录</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

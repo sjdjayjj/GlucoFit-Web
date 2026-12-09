@@ -1,14 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
-import {
-  BadgeCheck,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Loader2,
-  Settings,
-} from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +14,8 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Chip } from "@/components/ui/smartisan/chip";
+import { List } from "@/components/ui/smartisan/list";
 import { useAISettingsStore, useGlucoFitStore } from "@/lib/storage";
 import { useProfileStore } from "@/lib/profile";
 import { useAuthStore } from "@/lib/auth-store";
@@ -187,14 +182,14 @@ export function SettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2.5">
+          <DialogTitle className="flex items-center justify-center gap-2.5">
             <span
               aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
             >
-              <Settings className="h-4 w-4" />
+              <SIcon name="gear" size={16} />
             </span>
             设置
           </DialogTitle>
@@ -203,229 +198,239 @@ export function SettingsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {/* ============ 代谢初始档案 ============ */}
-          <section className="space-y-3 rounded-[8px] border border-border bg-secondary/60 p-4">
-            <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground">
+          <section className="space-y-1.5">
+            <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
               代谢初始档案
             </h3>
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-border bg-card p-3">
-              <span className="min-w-0 flex-1 break-words text-xs leading-relaxed text-muted-foreground">
-                {profile
-                  ? `${profile.gender === "male" ? "男" : "女"} · ${profile.heightCm} cm · 初始 ${profile.initialWeightKg} kg → 目标 ${profile.targetWeightKg} kg`
-                  : "尚未建档：身高/初始体重/目标是 BMI、TDEE 与里程碑的计算基准"}
-              </span>
-              {onOpenOnboarding && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="shrink-0"
-                  onClick={() => {
-                    onOpenChange(false);
-                    onOpenOnboarding();
-                  }}
-                >
-                  {profile ? "编辑档案" : "立即建档"}
-                </Button>
-              )}
-            </div>
+            <List>
+              <div className="flex min-h-[56px] items-center gap-3 px-4 py-3">
+                <span className="min-w-0 flex-1 break-words text-sm leading-relaxed text-s-grey-700">
+                  {profile
+                    ? `${profile.gender === "male" ? "男" : "女"} · ${profile.heightCm} cm · 初始 ${profile.initialWeightKg} kg → 目标 ${profile.targetWeightKg} kg`
+                    : "尚未建档：身高/初始体重/目标是 BMI、TDEE 与里程碑的计算基准"}
+                </span>
+                {onOpenOnboarding && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="shrink-0"
+                    onClick={() => {
+                      onOpenChange(false);
+                      onOpenOnboarding();
+                    }}
+                  >
+                    {profile ? "编辑档案" : "立即建档"}
+                  </Button>
+                )}
+              </div>
+            </List>
           </section>
 
           {/* ============ v3.0 工作日/周末双模引擎 ============ */}
-          <section className="space-y-3 rounded-[8px] border border-border bg-secondary/60 p-4">
-            <div className="flex min-h-10 items-center justify-between gap-3 py-2">
-              <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground">
-                周期双模引擎
-              </h3>
-              <Switch
-                checked={scheduleForm.enabled}
-                onCheckedChange={(v) => setScheduleForm((s) => ({ ...s, enabled: v }))}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground">
-              开启后工作日（周一至五）执行严格断食自动驾驶，周末/社交日自动切换为防御与平衡模式。
-            </p>
-            {scheduleForm.enabled && (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label>工作日协议（严格）</Label>
-                  <div className="flex gap-1 rounded-[8px] border border-border bg-card p-1">
-                    {(["16:8", "18:6"] as const).map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => setScheduleForm((s) => ({ ...s, weekdayProtocol: p }))}
-                        className={cn(
-                          "flex-1 rounded-lg px-2 py-1.5 text-xs font-medium tabular-nums",
-                          scheduleForm.weekdayProtocol === p
-                            ? "bg-muted text-foreground shadow-sm"
-                            : "text-muted-foreground active:bg-muted"
-                        )}
-                      >
-                        {p}
-                      </button>
-                    ))}
-                  </div>
+          <section className="space-y-1.5">
+            <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
+              周期双模引擎
+            </h3>
+            <List>
+              <div className="flex min-h-[56px] items-center gap-3 px-4 py-3">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <p className="text-sm font-medium text-s-grey-900">工作日/周末双模</p>
+                  <p className="break-words text-xs leading-relaxed text-s-grey-700">
+                    开启后工作日（周一至五）执行严格断食自动驾驶，周末/社交日自动切换为防御与平衡模式。
+                  </p>
                 </div>
-                <div className="space-y-1.5">
-                  <Label>周末协议（弹性）</Label>
-                  <div className="flex gap-1 rounded-[8px] border border-border bg-card p-1">
-                    {(["14:10", "12:12", "flexible"] as const).map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => setScheduleForm((s) => ({ ...s, weekendProtocol: p }))}
-                        className={cn(
-                          "flex-1 rounded-lg px-2 py-1.5 text-xs font-medium tabular-nums",
-                          scheduleForm.weekendProtocol === p
-                            ? "bg-muted text-foreground shadow-sm"
-                            : "text-muted-foreground active:bg-muted"
-                        )}
-                      >
-                        {p === "flexible" ? "弹性" : p}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <Switch
+                  checked={scheduleForm.enabled}
+                  onCheckedChange={(v) => setScheduleForm((s) => ({ ...s, enabled: v }))}
+                />
               </div>
-            )}
+              {scheduleForm.enabled && (
+                <>
+                  <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                    <Label>工作日协议（严格）</Label>
+                    <div className="flex gap-1 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-1">
+                      {(["16:8", "18:6"] as const).map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => setScheduleForm((s) => ({ ...s, weekdayProtocol: p }))}
+                          className={cn(
+                            "flex-1 rounded-s-sm px-2 py-1.5 text-xs font-medium tabular-nums",
+                            scheduleForm.weekdayProtocol === p
+                              ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                              : "text-s-grey-700 active:bg-s-grey-200"
+                          )}
+                        >
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                    <Label>周末协议（弹性）</Label>
+                    <div className="flex gap-1 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-1">
+                      {(["14:10", "12:12", "flexible"] as const).map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => setScheduleForm((s) => ({ ...s, weekendProtocol: p }))}
+                          className={cn(
+                            "flex-1 rounded-s-sm px-2 py-1.5 text-xs font-medium tabular-nums",
+                            scheduleForm.weekendProtocol === p
+                              ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
+                              : "text-s-grey-700 active:bg-s-grey-200"
+                          )}
+                        >
+                          {p === "flexible" ? "弹性" : p}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+            </List>
           </section>
 
           {/* ============ AI 模型设置 ============ */}
-          <section className="space-y-4 rounded-[8px] border border-border bg-secondary/60 p-4">
-            <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground">
+          <section className="space-y-1.5">
+            <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
               AI 模型 (BYOK)
             </h3>
+            <List>
+              <div className="space-y-2 px-4 py-3">
+                <Label>快速填充服务商预设</Label>
+                <div className="flex flex-wrap gap-1.5">
+                  {PROVIDER_PRESETS.map((p) => (
+                    <Chip
+                      key={p.label}
+                      color={form.baseUrl === p.baseUrl ? "blue" : "grey"}
+                      onClick={() =>
+                        set({ baseUrl: p.baseUrl, model: p.model, visionModel: p.visionModel })
+                      }
+                    >
+                      {p.label}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
 
-            <div className="space-y-1.5">
-              <Label>快速填充服务商预设</Label>
-              <div className="flex flex-wrap gap-1.5">
-                {PROVIDER_PRESETS.map((p) => (
+              <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                <Label htmlFor="ai-base-url">Base URL *</Label>
+                <Input
+                  id="ai-base-url"
+                  placeholder="https://api.openai.com/v1"
+                  value={form.baseUrl}
+                  onChange={(e) => set({ baseUrl: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                <Label htmlFor="ai-api-key" className="flex items-center gap-1">
+                  <SIcon name="key" size={16} />
+                  API Key *
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="ai-api-key"
+                    type={showKey ? "text" : "password"}
+                    placeholder="sk-..."
+                    value={form.apiKey}
+                    onChange={(e) => set({ apiKey: e.target.value })}
+                    className="pr-10"
+                  />
                   <button
-                    key={p.label}
                     type="button"
-                    onClick={() =>
-                      set({ baseUrl: p.baseUrl, model: p.model, visionModel: p.visionModel })
-                    }
-                    className={cn(
-                      "rounded-full border px-2.5 py-1 text-xs font-medium",
-                      form.baseUrl === p.baseUrl
-                        ? "border-[#b9cdf5] bg-accent text-accent-foreground dark:border-[#3d5480]"
-                        : "border-border bg-card text-muted-foreground active:bg-muted"
-                    )}
+                    onClick={() => setShowKey((v) => !v)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-s-icon transition-colors duration-s-press active:text-s-grey-900"
+                    aria-label={showKey ? "隐藏 Key" : "显示 Key"}
                   >
-                    {p.label}
+                    {showKey ? (
+                      <SIcon name="eye-off" size={16} />
+                    ) : (
+                      <SIcon name="eye" size={16} />
+                    )}
                   </button>
-                ))}
+                </div>
               </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="ai-base-url">Base URL *</Label>
-              <Input
-                id="ai-base-url"
-                placeholder="https://api.openai.com/v1"
-                value={form.baseUrl}
-                onChange={(e) => set({ baseUrl: e.target.value })}
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="ai-api-key" className="flex items-center gap-1">
-                <KeyRound className="h-3.5 w-3.5" />
-                API Key *
-              </Label>
-              <div className="relative">
-                <Input
-                  id="ai-api-key"
-                  type={showKey ? "text" : "password"}
-                  placeholder="sk-..."
-                  value={form.apiKey}
-                  onChange={(e) => set({ apiKey: e.target.value })}
-                  className="pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowKey((v) => !v)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground active:text-foreground"
-                  aria-label={showKey ? "隐藏 Key" : "显示 Key"}
-                >
-                  {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
+              <div className="border-t border-s-grey-200 px-4 py-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="min-w-0 space-y-1.5">
+                    <Label htmlFor="ai-model">文本模型 *</Label>
+                    <Input
+                      id="ai-model"
+                      placeholder="gpt-4o-mini / deepseek-chat"
+                      list="ai-model-options"
+                      value={form.model}
+                      onChange={(e) => set({ model: e.target.value })}
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1.5">
+                    <Label htmlFor="ai-vision-model">视觉模型</Label>
+                    <Input
+                      id="ai-vision-model"
+                      placeholder="gpt-4o / qwen-vl-max"
+                      list="ai-model-options"
+                      value={form.visionModel}
+                      onChange={(e) => set({ visionModel: e.target.value })}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="ai-model">文本模型 *</Label>
-                <Input
-                  id="ai-model"
-                  placeholder="gpt-4o-mini / deepseek-chat"
-                  list="ai-model-options"
-                  value={form.model}
-                  onChange={(e) => set({ model: e.target.value })}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="ai-vision-model">视觉模型</Label>
-                <Input
-                  id="ai-vision-model"
-                  placeholder="gpt-4o / qwen-vl-max"
-                  list="ai-model-options"
-                  value={form.visionModel}
-                  onChange={(e) => set({ visionModel: e.target.value })}
+              <datalist id="ai-model-options">
+                {PROVIDER_PRESETS.find((p) => p.baseUrl === form.baseUrl)?.textModels?.map(
+                  (m) => (
+                    <option key={m} value={m} />
+                  )
+                )}
+              </datalist>
+
+              <div className="flex min-h-[56px] items-center gap-3 border-t border-s-grey-200 px-4 py-3">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <Label htmlFor="ai-deep-thinking">深度思考模式</Label>
+                  <p className="break-words text-xs leading-relaxed text-s-grey-700">
+                    开启后请求携带 enable_thinking 参数（Qwen3 / SiliconFlow
+                    等支持的推理模型生效），响应更慢但推理更深，默认关闭
+                  </p>
+                </div>
+                <Switch
+                  id="ai-deep-thinking"
+                  checked={form.deepThinking === true}
+                  onCheckedChange={(v) => set({ deepThinking: v })}
                 />
               </div>
-            </div>
 
-            <datalist id="ai-model-options">
-              {PROVIDER_PRESETS.find((p) => p.baseUrl === form.baseUrl)?.textModels?.map(
-                (m) => (
-                  <option key={m} value={m} />
-                )
-              )}
-            </datalist>
-
-            <div className="flex min-h-10 items-center justify-between gap-3 rounded-[8px] border border-border bg-card p-3">
-              <div className="space-y-0.5 break-words">
-                <Label htmlFor="ai-deep-thinking">深度思考模式</Label>
-                <p className="text-xs text-muted-foreground">
-                  开启后请求携带 enable_thinking 参数（Qwen3 / SiliconFlow
-                  等支持的推理模型生效），响应更慢但推理更深，默认关闭
-                </p>
+              <div className="space-y-2 border-t border-s-grey-200 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-s-grey-700">一键 Ping 验证 API 可用性</span>
+                  <Button variant="secondary" size="sm" onClick={handleTest} disabled={aiTest.loading}>
+                    {aiTest.loading && (
+                      <SIcon name="loader" size={16} className="animate-spin" />
+                    )}
+                    测试连接
+                  </Button>
+                </div>
+                <AsyncMessage state={aiTest} />
               </div>
-              <Switch
-                id="ai-deep-thinking"
-                checked={form.deepThinking === true}
-                onCheckedChange={(v) => set({ deepThinking: v })}
-              />
-            </div>
-
-            <div className="rounded-[8px] border border-border bg-card p-3">
-              <div className="flex min-h-10 flex-wrap items-center justify-between gap-3">
-                <span className="text-xs text-muted-foreground">一键 Ping 验证 API 可用性</span>
-                <Button variant="outline" size="sm" onClick={handleTest} disabled={aiTest.loading}>
-                  {aiTest.loading && <Loader2 className="h-4 w-4 animate-spin" />}
-                  测试连接
-                </Button>
-              </div>
-              <AsyncMessage state={aiTest} />
-            </div>
+            </List>
           </section>
 
           {error && (
-            <p className="break-words rounded-lg bg-[#ffe7e5] px-3 py-2 text-sm text-[#c23430] dark:bg-[#3a2422] dark:text-[#e5645a]">
+            <p className="break-words rounded-s-md border-s-xs border-s-chip-red-border bg-s-chip-red-bg px-3 py-2 text-sm text-s-chip-red-text">
               {error}
             </p>
           )}
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button onClick={handleSaveAI} disabled={savingAI}>
-            {savingAI && <Loader2 className="h-4 w-4 animate-spin" />}
+          <Button variant="dialog" className="w-full sm:w-auto" onClick={handleSaveAI} disabled={savingAI}>
+            {savingAI && <SIcon name="loader" size={16} className="animate-spin" />}
             保存设置
           </Button>
         </DialogFooter>
@@ -440,12 +445,14 @@ function AsyncMessage({ state }: { state: AsyncState }) {
   return (
     <p
       className={cn(
-        "mt-2 flex items-start gap-1 break-words text-xs font-medium",
-        state.ok ? "text-[#54761e] dark:text-[#9cc35c]" : "text-[#c23430] dark:text-[#e5645a]"
+        "flex items-start gap-1.5 break-words rounded-s-md border-s-xs px-3 py-2 text-xs font-medium tabular-nums",
+        state.ok
+          ? "border-s-chip-blue-border bg-s-chip-blue-bg text-s-chip-blue-text"
+          : "border-s-chip-red-border bg-s-chip-red-bg text-s-chip-red-text"
       )}
     >
-      {state.ok && <BadgeCheck className="h-3.5 w-3.5" />}
-      {state.message}
+      {state.ok && <SIcon name="badge-check" size={16} className="mt-px shrink-0" />}
+      <span className="min-w-0">{state.message}</span>
     </p>
   );
 }

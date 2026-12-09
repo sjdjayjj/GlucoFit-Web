@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import { useMemo } from "react";
-import { Flame, Info, Trash2, Wallet } from "lucide-react";
+import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Chip } from "@/components/ui/smartisan/chip";
 import { useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import { useProfileStore, calcBaseline } from "@/lib/profile";
 import { TARGET_DEFICIT, sumDayNutrition } from "@/lib/nutrition";
@@ -55,12 +56,6 @@ export function EnergyBalanceCard() {
       : inDeficit
         ? Math.min(1, deficit / TARGET_DEFICIT)
         : Math.min(1, intake / (tdee! + activeBurn || 1));
-  const strokeColor =
-    net == null
-      ? "stroke-border"
-      : inDeficit
-        ? "stroke-[#79ad31]"
-        : "stroke-[#96641c]";
 
   const centerLabel =
     net == null
@@ -72,14 +67,14 @@ export function EnergyBalanceCard() {
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex-row items-start justify-between space-y-0">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
           >
-            <Wallet className="h-4 w-4" />
+            <SIcon name="wallet" size={16} />
           </div>
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <CardTitle>今日热量收支</CardTitle>
             <CardDescription>净热量 = 摄入 − (静态 TDEE + 运动消耗)</CardDescription>
           </div>
@@ -88,8 +83,8 @@ export function EnergyBalanceCard() {
 
       <CardContent className="flex flex-1 flex-col gap-4">
         {baseline == null && (
-          <div className="flex items-start gap-2 rounded-lg border border-[#f0dfb4] bg-[#fff5d9] p-2.5 text-[11px] leading-relaxed text-[#96641c] break-words dark:border-[#4d4229] dark:bg-[#362e1c] dark:text-[#dba75f]">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <div className="flex min-w-0 items-start gap-2 rounded-s-md border-s-xs border-s-warning-border bg-s-chip-yellow-bg p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
+            <SIcon name="info" size={16} className="mt-0.5 shrink-0" />
             暂无代谢基准：请完成初始档案建档或录入一次体脂秤数据，即可计算 BMR/TDEE 与净热量平衡。
           </div>
         )}
@@ -103,7 +98,7 @@ export function EnergyBalanceCard() {
                 cy="65"
                 r={RING_RADIUS}
                 fill="none"
-                className="stroke-border"
+                className="stroke-s-grey-400"
                 strokeWidth={10}
               />
               <circle
@@ -111,7 +106,13 @@ export function EnergyBalanceCard() {
                 cy="65"
                 r={RING_RADIUS}
                 fill="none"
-                className={strokeColor}
+                className={cn(
+                  net == null
+                    ? "stroke-s-grey-400"
+                    : inDeficit
+                      ? "stroke-s-blue-500"
+                      : "stroke-s-warning-text"
+                )}
                 strokeWidth={10}
                 strokeLinecap="round"
                 strokeDasharray={RING_CIRCUMFERENCE}
@@ -124,15 +125,15 @@ export function EnergyBalanceCard() {
                 className={cn(
                   "text-lg font-semibold tabular-nums tracking-tight",
                   net == null
-                    ? "text-muted-foreground"
+                    ? "text-s-grey-700"
                     : inDeficit
-                      ? "text-[#54761e] dark:text-[#9cc35c]"
-                      : "text-[#96641c] dark:text-[#dba75f]"
+                      ? "text-s-blue-600"
+                      : "text-s-warning-text"
                 )}
               >
                 {centerLabel}
               </div>
-              <div className="text-[10px] font-medium text-muted-foreground">
+              <div className="text-[10px] font-medium text-s-grey-700">
                 {inDeficit ? `目标赤字 ${TARGET_DEFICIT}` : "kcal"}
               </div>
             </div>
@@ -151,55 +152,60 @@ export function EnergyBalanceCard() {
         </div>
 
         {activeBurn > OVERBURN_WARN_KCAL && (
-          <p className="flex items-start gap-1.5 rounded-lg border border-[#f0dfb4] bg-[#fff5d9] p-2.5 text-[11px] leading-relaxed text-[#96641c] break-words dark:border-[#4d4229] dark:bg-[#362e1c] dark:text-[#dba75f]">
-            <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <p className="flex min-w-0 items-start gap-1.5 rounded-s-md border-s-xs border-s-warning-border bg-s-chip-yellow-bg p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
+            <SIcon name="flame" size={16} className="mt-0.5 shrink-0" />
             今日运动消耗已超 {OVERBURN_WARN_KCAL} kcal，注意热量补给与睡眠，防范剧烈代偿性食欲（反跳性碳水渴望）。
           </p>
         )}
 
+        <div className="border-t border-s-grey-200 -mx-5 sm:-mx-6" />
+
         {/* 当日运动记录 */}
-        <div className="flex-1">
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="min-w-0 flex-1">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-s-grey-700">
             当日运动 ({todayExercises.length})
           </div>
           {todayExercises.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-border py-6 text-center">
-              <Flame className="h-6 w-6 text-muted-foreground" />
-              <p className="text-xs text-muted-foreground">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-s-md border-s-xs border-dashed border-s-grey-400 py-6 text-center">
+              <SIcon name="flame" size={24} className="text-s-icon" />
+              <p className="text-xs text-s-grey-700">
                 还没有运动记录，餐后散步 15 分钟即可激活 GLUT4
               </p>
             </div>
           ) : (
-            <div className="space-y-1.5">
+            <div className="-mx-5 divide-y divide-s-grey-200 sm:-mx-6">
               {todayExercises.map((l) => (
                 <div
                   key={l.id}
-                  className="flex items-center gap-2 rounded-[8px] border border-border bg-secondary/60 px-2.5 py-2"
+                  className="flex min-h-[52px] items-center gap-2 px-5 py-2 sm:px-6"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                      {EXERCISE_CATEGORY_LABEL[l.category]}
+                    <div className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-s-grey-900">
+                      <span className="truncate">{EXERCISE_CATEGORY_LABEL[l.category]}</span>
                       {l.isPostMeal && (
-                        <span className="rounded-full bg-[#eef5e2] px-1.5 py-0.5 text-[10px] font-medium text-[#54761e] dark:bg-[#2a3320] dark:text-[#9cc35c]">
+                        <Chip
+                          color="blue"
+                          className="h-[18px] min-w-0 shrink-0 px-1.5 text-[10px] font-medium leading-none"
+                        >
                           餐后
-                        </span>
+                        </Chip>
                       )}
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                    <div className="mt-0.5 truncate text-[11px] text-s-grey-700">
                       {shortTime(l.timestamp)} · {l.durationMinutes} 分钟
                       {l.muscleFeel?.length ? ` · ${l.muscleFeel.join("/")}` : ""}
                     </div>
                   </div>
-                  <span className="text-xs font-semibold tabular-nums text-[#3861c6] dark:text-[#7fa3f0]">
+                  <span className="shrink-0 text-xs font-semibold tabular-nums text-s-blue-600">
                     {Math.round(l.caloriesBurned)} kcal
                   </span>
                   <button
                     type="button"
                     onClick={() => deleteExerciseLog(l.id)}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted-foreground active:bg-[#ffe7e5] active:text-[#c23430] dark:active:bg-[#3a2422] dark:active:text-[#e5645a]"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-s-md text-s-icon active:bg-s-chip-red-bg active:text-s-danger-text"
                     aria-label="删除运动记录"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <SIcon name="trash" size={16} />
                   </button>
                 </div>
               ))}
@@ -224,15 +230,15 @@ function StatRow({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-2">
-      <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">{label}</span>
+      <span className="min-w-0 flex-1 truncate text-[11px] text-s-grey-700">{label}</span>
       <span
         className={cn(
           "shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums tracking-tight",
-          accent ? "text-[#3861c6] dark:text-[#7fa3f0]" : "text-foreground"
+          accent ? "text-s-blue-600" : "text-s-grey-900"
         )}
       >
         {value == null ? "—" : value}
-        <span className="ml-0.5 text-[10px] font-normal text-muted-foreground">{unit}</span>
+        <span className="ml-0.5 text-[10px] font-normal text-s-grey-700">{unit}</span>
       </span>
     </div>
   );

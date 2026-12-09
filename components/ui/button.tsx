@@ -1,35 +1,38 @@
-﻿import * as React from "react";
+import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Smartisan 按钮（Elevated Button 18:7 / Small 147:413 / Outlined 26:13）：
- * 主按钮 = 纵向蓝渐变 + 0.8px 深蓝描边 + 短投影；按下瞬时变纯色 #3a60c5。
+ * Smartisan 按钮（Elevated 18:7 / Small 147:413 / Outlined 26:13）：
+ * 主按钮 = 纵向蓝渐变 + 0.8px 深蓝描边 + 短投影；按下瞬时变纯色 #4772e6。
  * 白色/描边按钮按下渐变上下反转（像被按进去）。无涟漪、无 hover 缩放。
+ *
+ * 尺寸约定：default 40（Web 过渡）/ sm 30（规范小按钮）/ lg 60（规范大按钮）。
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-30 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-30 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "s-grad-primary text-white border-[0.8px] border-[#3a5fc9] shadow-s-btn active:bg-[#3a60c5] active:border-[#3157bd] dark:active:border-[#3d63c4]",
+          "s-grad-primary rounded-s-lg border-s-md border-s-blue-500 text-white shadow-s-btn active:bg-none active:bg-s-blue-700 active:border-s-blue-600",
         destructive:
-          "s-grad-danger text-white border-[0.8px] border-[#d2463c] active:bg-[#df4f46] active:border-[#c43c33]",
+          "s-grad-danger rounded-s-lg border-s-md border-s-red-border-strong text-white active:bg-none active:bg-s-red-pressed active:border-s-red-600",
         outline:
-          "h-[30px] rounded-[4px] border-[0.5px] border-[#d3d3d3] bg-transparent text-[#606060] dark:text-[#a8a8a8] dark:border-[#4a4a4a] active:bg-muted dark:active:bg-secondary",
+          "rounded-s-sm border-s-sm border-s-grey-400 bg-transparent text-s-grey-800 active:bg-s-grey-200",
         secondary:
-          "s-grad-white s-grad-white-press border-[0.8px] border-border text-title-other shadow-none",
+          "s-grad-white s-grad-white-press rounded-s-lg border-s-md border-s-grey-400 text-s-grey-800",
         ghost:
-          "text-muted-foreground active:bg-muted active:text-foreground",
-        link: "text-accent-foreground underline-offset-4 hover:underline",
+          "rounded-s-md text-s-grey-700 active:bg-s-grey-200 active:text-s-grey-900",
+        dialog:
+          "rounded-s-md border-s-md border-s-blue-500 bg-s-dialog-action-text text-white shadow-none active:bg-s-dialog-action-pressed active:border-s-grey-400",
+        link: "text-s-blue-400 underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        // hit-target：触屏下用伪元素把命中区补到 44×44，视觉尺寸不变（见 globals.css）
-        sm: "relative hit-target h-[30px] rounded-[4px] px-3 text-[13px] border-[0.4px]",
-        lg: "relative hit-target h-11 px-8",
-        icon: "relative hit-target h-10 w-10",
+        default: "h-10 px-4 py-2 text-sm",
+        sm: "hit-target h-[30px] rounded-s-sm px-3 text-[13px] border-s-xs",
+        lg: "hit-target h-[60px] px-[22px] text-base",
+        icon: "hit-target h-10 w-10",
       },
     },
     defaultVariants: {
