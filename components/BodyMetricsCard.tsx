@@ -2,6 +2,7 @@
 
 import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/GlassCard";
 import { useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import {
   analyzeComposition,
@@ -90,7 +91,7 @@ export function BodyMetricsCard() {
   const insulinInsight = analyzeInsulinSensitivity(mealLogs);
 
   return (
-    <Card>
+    <GlassCard>
       <CardHeader className="flex-row items-start justify-between space-y-0">
         <div className="flex min-w-0 items-start gap-3">
           <div
@@ -203,6 +204,6 @@ export function BodyMetricsCard() {
           </div>
         )}
       </CardContent>
-    </Card>
+    </GlassCard>
   );
 }

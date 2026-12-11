@@ -386,7 +386,22 @@ export default function Home() {
               paddingTop: "env(safe-area-inset-top)",
             }}
           >
-            <GlassSurface variant="regular" adaptiveContrast radius={0}>
+            {/* 顶栏：液态玻璃面（radius 0 全宽条），AppBar 本体透明、阴影由玻璃提供。
+                静止时玻璃感：默认 regular 在均匀底色上几乎看不出折射（像纯白实色条），
+                所以折射拉满 1.3、bodyOpacity 降到 0.10 去 milky 白、edgeRing 加到 0.45
+                让底部边缘光圈在静止时也可见、specular 拉满、frost 2.0 让滑过内容时
+                的重影更柔和；文字可读仍由 adaptiveContrast（WCAG AA）兜底。
+                注意：顶栏静止时背后是均匀底色，物理上没有任何东西可折射，
+                玻璃感只能靠边缘光圈 + 半透明 + 阴影体现；折射弯曲只在内容从
+                栏下滑过时才看得见。 */}
+            <GlassSurface
+              variant="regular"
+              adaptiveContrast
+              radius={0}
+              refraction={1.3}
+              frost={2}
+              optics={{ bodyOpacity: 0.1, edgeRingAlpha: 0.45, specular: 1.0 }}
+            >
               <div className="glass-topbar">
               <AppBar
                 className="bg-transparent"

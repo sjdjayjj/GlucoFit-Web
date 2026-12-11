@@ -2,8 +2,27 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { GlassSurface } from "@pavlonekrasov/liquid-glass-web";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
+import { useIsNarrow } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
+
+/** 当前是否深色主题：跟随 <html class="dark">（主题切换即时生效）。 */
+function useIsDark(): boolean {
+  const [isDark, setIsDark] = React.useState(false);
+  React.useEffect(() => {
+    const update = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
+    update();
+    const obs = new MutationObserver(update);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => obs.disconnect();
+  }, []);
+  return isDark;
+}
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
@@ -116,6 +135,11 @@ const DialogContent = React.forwardRef<
       } as React.CSSProperties)
     : style;
 
+  // 移动端底部菜单（<640px）顶部圆角 20px、底部直角；桌面端 12px 全圆角。
+  // 玻璃面圆角需与外壳一致，否则玻璃边缘与面板边缘错开。
+  const narrow = useIsNarrow(639);
+  const isDark = useIsDark();
+
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -123,14 +147,41 @@ const DialogContent = React.forwardRef<
         ref={setContentRef}
         style={sheetStyle}
         className={cn(
-          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col gap-4 overflow-hidden overscroll-contain rounded-t-s-sheet border-s-md border-b-0 border-s-grey-400 bg-s-sheet-body p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
+          // 根元素只负责定位/尺寸/开关动画，本身透明、不画背景边框阴影
+          //（玻璃面的外阴影若被根的 overflow-hidden 裁掉会丢 elevation）；
+          // 视觉面板由内嵌的 GlassSurface 提供。
+          "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col overscroll-contain duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
-          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-s-dialog sm:border-b-s-md sm:bg-s-white sm:p-6 sm:pb-6 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
+          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
           className
         )}
         {...props}
       >
-        {children}
+        {/* 弹窗玻璃外壳：比卡片更不透明（frost 3），因为弹窗标题/描述是小字号
+            深灰文字，太透的面板会让背后页面透进来、对比度掉到 WCAG AA 以下；
+            玻璃体色要跟随主题：遮罩是 rgba(0,0,0,.6)，深色墨色体（默认
+            #0e121c）叠加在暗遮罩上会把面板压成中灰、深灰文字看不清，所以浅色
+            主题用白色体（bodyOpacity 0.55，磨砂白玻璃、深字高对比）；深色主题
+            保持默认深色体 0.28，浅字（#e8e8e8）在深面板上对比足够。
+            interactive=false（弹窗不是控件，避免缩放弹入动画与按压形变打架）；
+            表单输入框等内容本身保持实色。 */}
+        <GlassSurface
+          variant="regular"
+          adaptiveContrast
+          interactive={false}
+          radius={narrow ? "20px 20px 0px 0px" : 12}
+          refraction={1.2}
+          frost={3}
+          optics={{
+            tintColor: isDark ? "#0e121c" : "#ffffff",
+            bodyOpacity: isDark ? 0.28 : 0.55,
+            edgeRingAlpha: 0.25,
+            specular: 0.85,
+          }}
+          className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-s-grey-900 sm:p-6 sm:pb-6"
+        >
+          {children}
+        </GlassSurface>
         <DialogPrimitive.Close className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center text-s-icon focus:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 disabled:pointer-events-none active:opacity-60 sm:right-4 sm:top-4">
           <SIcon name="close" size={18} />
           <span className="sr-only">关闭</span>
@@ -147,10 +198,10 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      // 移动端：标题区吸顶，长表单滚动时标题常驻
-      "relative top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-s-sheet-body px-5 text-center",
+      // 移动端：标题区吸顶，长表单滚动时标题常驻（底色透明，玻璃面提供底座）
+      "relative top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-transparent px-5 text-center",
       "[&>h2]:-mx-5 [&>h2]:flex [&>h2]:h-12 [&>h2]:items-center [&>h2]:justify-center [&>h2]:border-b [&>h2]:border-s-grey-200 [&>h2]:px-5 [&>h2]:text-center [&>h2+p]:pb-3",
-      "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:bg-s-white sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
+      "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:bg-transparent sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
       className
     )}
     {...props}
@@ -164,8 +215,8 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      // 移动端：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变）
-      "relative bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] shrink-0 flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-s-dialog-action px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
+      // 移动端：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变；底色透明）
+      "relative bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] shrink-0 flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-transparent px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
       "sm:static sm:-mx-6 sm:-mb-6 sm:min-h-[54px] sm:flex-row sm:items-center sm:justify-end sm:rounded-b-s-dialog sm:px-6 sm:pb-3 sm:pt-0",
       className
     )}

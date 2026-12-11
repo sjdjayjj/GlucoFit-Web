@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/GlassCard";
 import { Chip } from "@/components/ui/smartisan/chip";
 import { useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import { useProfileStore, calcBaseline } from "@/lib/profile";
@@ -65,7 +66,7 @@ export function EnergyBalanceCard() {
         : `盈余 ${-deficit}`;
 
   return (
-    <Card className="flex flex-col">
+    <GlassCard className="flex flex-col">
       <CardHeader className="flex-row items-start justify-between space-y-0">
         <div className="flex min-w-0 items-start gap-3">
           <div
@@ -213,7 +214,7 @@ export function EnergyBalanceCard() {
           )}
         </div>
       </CardContent>
-    </Card>
+    </GlassCard>
   );
 }
 

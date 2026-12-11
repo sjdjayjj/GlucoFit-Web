@@ -2,18 +2,23 @@
 
 import { useEffect, useState } from "react";
 import {
-  GlassButton,
-  GlassContainer,
   GlassOrb,
+  GlassSurface,
 } from "@pavlonekrasov/liquid-glass-web";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 
 /**
  * Smartisan 底部动作条（B1 决策 5）的液态玻璃版：
- * 放在 <GlassStage.Chrome> 的视口浮层里（自身不再 fixed 定位，由浮层定位），
- * 四个按钮融合成一条玻璃胶囊
- * （一个 GlassContainer，玻璃预算 4 个 surface），回到顶部是独立的 GlassOrb
- * （滚动 400px 后出现）。内容卡片、图表、弹窗保持实色，不做玻璃。
+ * 放在 <GlassStage.Chrome> 的视口浮层里（自身不再 fixed 定位，由浮层定位）。
+ *
+ * 底部 Dock 是一整块 GlassSurface（单胶囊条），四个操作是里面的普通按钮，
+ * 不是四个 GlassButton：GlassContainer 的 smin 融合在 Chromium Tier 1 下即使
+ * mergeRadius 32 + gap 4px，肉眼仍是四颗独立胶囊（马鞍处的边缘光圈把每颗
+ * 的轮廓都描了出来）；单块玻璃面从结构上保证无接缝，同时把本 stage 的
+ * 玻璃面从 6 面降到 3 面（顶栏 1 + Dock 1 + 回到顶部 Orb 1），加 4 张玻璃卡
+ * 共 7 面，弹窗打开时 8 面，刚好在 skill 的单 stage 8 面预算内。
+ * 回到顶部是独立的 GlassOrb（滚动 400px 后出现，接近页脚时隐藏，见下）。
+ * 内容卡片、图表、弹窗保持实色，未做玻璃。
  * 墨色：按钮内容显式用 text-s-grey-900（浅 #333 / 深 #e8e8e8），
  * 因为库的 adaptiveContrast 在本页浅色背景上仍判为 light（白字），白字在浅灰玻璃体上
  * 只有 1.4:1 对比度；显式 token 色在双主题下都大于 4.5:1。
@@ -32,10 +37,21 @@ export function FloatingActionCapsule({
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 400);
+    const onScroll = () => {
+      // 接近页脚时隐藏回到顶部：它与居中的页脚文字重叠（实测滚动到底部时
+      // Orb 会压在“控糖理念”一行中间，遮住“散步 / 提踵”附近文字）。
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 200;
+      setShowTop(window.scrollY > 400 && !nearBottom);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -59,68 +75,64 @@ export function FloatingActionCapsule({
         </GlassOrb>
       )}
 
-      <GlassContainer
-        id="quick-actions"
-        mergeRadius={22}
-        className="flex w-full max-w-[560px] gap-2"
+      {/* 底部 Dock：单块玻璃胶囊条，四个操作是条内的普通按钮（按压时给淡底反馈）。
+          录体脂最宽（flex-[1.4]）以突出主操作；各按钮内容与之前一致。 */}
+      <GlassSurface
+        variant="regular"
+        adaptiveContrast
+        radius={28}
+        refraction={1.2}
+        optics={{ bodyOpacity: 0.12, edgeRingAlpha: 0.25, specular: 0.85 }}
+        className="flex h-14 w-full max-w-[560px] items-stretch overflow-hidden"
+        role="group"
+        aria-label="快捷操作"
       >
-        <GlassButton
+        <button
           type="button"
           onClick={onOpenSos}
           title="嘴馋急救 SOS"
           aria-label="嘴馋急救 SOS"
-          optics={{ tintColor: "var(--s-warning-bg)" }}
-          className="h-14 min-w-0 flex-1"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
         >
-          <span className="flex flex-col items-center justify-center gap-0.5 text-s-grey-900">
-            <SIcon name="zap" size={18} />
-            <span className="text-[10px] font-bold leading-none">SOS</span>
-          </span>
-        </GlassButton>
+          <SIcon name="zap" size={18} />
+          <span className="text-[10px] font-bold leading-none">SOS</span>
+        </button>
 
-        <GlassButton
+        <button
           type="button"
           onClick={onOpenMeal}
           title="记饮食"
           aria-label="记饮食"
-          className="h-14 min-w-0 flex-1"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
         >
-          <span className="flex flex-col items-center justify-center gap-0.5 text-s-grey-900">
-            <SIcon name="utensils" size={18} />
-            <span className="text-[10px] font-medium leading-none">记饮食</span>
-          </span>
-        </GlassButton>
+          <SIcon name="utensils" size={18} />
+          <span className="text-[10px] font-medium leading-none">记饮食</span>
+        </button>
 
-        <GlassButton
+        <button
           type="button"
           onClick={onOpenExercise}
           title="记运动"
           aria-label="记运动"
-          className="h-14 min-w-0 flex-1"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
         >
-          <span className="flex flex-col items-center justify-center gap-0.5 text-s-grey-900">
-            <SIcon name="dumbbell" size={18} />
-            <span className="text-[10px] font-medium leading-none">记运动</span>
-          </span>
-        </GlassButton>
+          <SIcon name="dumbbell" size={18} />
+          <span className="text-[10px] font-medium leading-none">记运动</span>
+        </button>
 
-        <GlassButton
+        <button
           type="button"
           onClick={onOpenBody}
           title="录入体脂秤数据"
           aria-label="录体脂"
-          variant="tinted"
-          optics={{ tintColor: "var(--s-blue-500)" }}
-          className="h-14 min-w-0 flex-[1.4]"
+          className="flex min-w-0 flex-[1.4] items-center justify-center gap-1.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
         >
-          <span className="flex items-center justify-center gap-1.5 text-s-grey-900">
-            <SIcon name="scales" size={18} />
-            <span className="whitespace-nowrap text-xs font-bold leading-none">
-              录体脂
-            </span>
+          <SIcon name="scales" size={18} />
+          <span className="whitespace-nowrap text-xs font-bold leading-none">
+            录体脂
           </span>
-        </GlassButton>
-      </GlassContainer>
+        </button>
+      </GlassSurface>
     </div>
   );
 }

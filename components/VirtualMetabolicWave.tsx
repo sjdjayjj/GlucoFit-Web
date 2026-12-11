@@ -16,6 +16,7 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { useGlucoFitStore } from "@/lib/storage";
 import { cn } from "@/lib/utils";
@@ -123,8 +124,10 @@ export function VirtualMetabolicWave() {
           ? "bg-s-blue-300"
           : "bg-s-grey-600";
 
+  // 主数据卡片玻璃化：外壳用 GlassCard（玻璃面），图表仍在实色白底面板内，
+  // 密集图表本身保持实色、可读不受影响。
   return (
-    <Card className="relative overflow-hidden">
+    <GlassCard className="relative overflow-hidden">
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-2 space-y-0 pb-2">
         <div className="flex items-start gap-3">
           <div
@@ -372,7 +375,7 @@ export function VirtualMetabolicWave() {
           </p>
         )}
       </CardContent>
-    </Card>
+    </GlassCard>
   );
 }
 
