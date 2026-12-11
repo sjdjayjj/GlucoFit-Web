@@ -195,8 +195,8 @@ export function VirtualMetabolicWave() {
           </div>
         )}
 
-        {/* 双波浪潮汐图：浅色卡片内图表 */}
-        <div className="rounded-s-lg border-s-sm border-s-grey-200 bg-s-white p-2 pt-3">
+        {/* 双波浪潮汐图：图表区用半透明面板（第三轮），透出一点玻璃纵深；图表本身保持实色刻度/线条，可读不受影响 */}
+        <div className="s-panel-white rounded-s-lg border-s-sm border-s-grey-200 p-2 pt-3">
           <div className="h-[200px] sm:h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 4, right: narrow ? 0 : 6, bottom: 0, left: narrow ? -8 : -18 }}>

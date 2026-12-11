@@ -465,6 +465,37 @@
     display: none;
   }
 
+  /* ── 液态玻璃氛围光（第三轮）──
+     顶栏静止时栏后是均匀纯色底，物理上没有任何东西可折射，玻璃只能显出
+     边缘光圈。页面顶部加一层非常淡的蓝色氛围光（只在顶部约 420px），
+     给顶栏和玻璃卡背后一点可折射的内容变化，静止时也能看出玻璃质感。
+     透明度很低（6–12%），不抢内容、可读性不受影响；深色下略加深以保证可见。 */
+  .s-page-aurora {
+    background:
+      radial-gradient(560px 220px at 18% 0px, color-mix(in srgb, var(--s-blue-500) 12%, transparent), transparent 70%),
+      radial-gradient(480px 200px at 82% 60px, color-mix(in srgb, var(--s-blue-500) 9%, transparent), transparent 70%),
+      radial-gradient(720px 260px at 50% 320px, color-mix(in srgb, var(--s-blue-300) 6%, transparent), transparent 70%);
+  }
+  .dark .s-page-aurora {
+    background:
+      radial-gradient(560px 220px at 18% 0px, color-mix(in srgb, var(--s-blue-500) 22%, transparent), transparent 70%),
+      radial-gradient(480px 200px at 82% 60px, color-mix(in srgb, var(--s-blue-500) 16%, transparent), transparent 70%),
+      radial-gradient(720px 260px at 50% 320px, color-mix(in srgb, var(--s-blue-300) 11%, transparent), transparent 70%);
+  }
+
+  /* ── 玻璃卡内层半透明面板（第三轮）──
+     四张主卡只有外壳是玻璃、内层还是实色，纵深感弱。内层面板改成半透明，
+     让玻璃体的微透与页面氛围光透出来一点，有纵深但不浑浊。
+     注意：这只是普通半透明 div，不是 GlassSurface，不占玻璃预算、不是玻璃叠玻璃。
+     Tailwind 的 s-* 色是裸 var(--s-*)，bg-s-white/60 这类透明度修饰符不生效，
+     所以用 color-mix 实现；深色下 var 本身已切换，同一工具类双主题通用。 */
+  .s-panel-white {
+    background-color: color-mix(in srgb, var(--s-white) 58%, transparent);
+  }
+  .s-panel-grey {
+    background-color: color-mix(in srgb, var(--s-grey-100) 62%, transparent);
+  }
+
   /* ── 滑块（Slide Bar 253:165）── */
   .s-slider {
     -webkit-appearance: none;

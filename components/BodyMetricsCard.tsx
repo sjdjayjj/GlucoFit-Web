@@ -121,7 +121,7 @@ export function BodyMetricsCard() {
                 return (
                   <div
                     key={m.key}
-                    className="min-w-0 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-3.5"
+                    className="s-panel-grey min-w-0 rounded-s-md border-s-md border-s-grey-400 p-3.5"
                   >
                     <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-s-grey-700">
                       <SIcon name={m.icon} size={16} className="shrink-0 text-s-icon" />
@@ -156,7 +156,7 @@ export function BodyMetricsCard() {
                 return (
                   <div
                     key={m.key}
-                    className="flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-2.5"
+                    className="s-panel-white flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 p-2.5"
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-grey-200 text-s-blue-600">
                       <SIcon name={m.icon} size={16} />
@@ -181,11 +181,14 @@ export function BodyMetricsCard() {
                     className={cn(
                       "rounded-s-md border-s-xs p-3 text-xs leading-relaxed break-words",
                       insight.tone === "good" &&
-                        "border-s-chip-blue-border bg-s-chip-blue-bg text-s-chip-blue-text",
+                        "border-s-chip-blue-border bg-s-chip-blue-bg text-s-info-text",
                       insight.tone === "warn" &&
                         "border-s-warning-border bg-s-chip-yellow-bg text-s-warning-text",
                       insight.tone === "info" &&
-                        "border-s-grey-400 bg-s-grey-100 text-s-grey-700"
+                        // 第三轮：info 语气原用 text-s-grey-700（#7f7f7f，浅底对比约 4.0:1，
+                        // 低于 WCAG AA 4.5:1）；good 语气原用淡蓝 text-s-chip-blue-text
+                        //（#6393ff，约 2.9:1）正是“优质减脂”那行发淡的原因，改深蓝
+                        "border-s-grey-400 bg-s-grey-100 text-s-grey-800"
                     )}
                   >
                     <span className="font-semibold">{insight.title}：</span>

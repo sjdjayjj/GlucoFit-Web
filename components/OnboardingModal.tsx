@@ -53,6 +53,14 @@ export function OnboardingModal({
   const setActivityFactor = useGlucoFitStore((s) => s.setActivityFactor);
   const profile = useProfileStore((s) => s.profile);
   const saveProfile = useProfileStore((s) => s.saveProfile);
+  const dismissOnboarding = useProfileStore((s) => s.dismissOnboarding);
+
+  /** 关闭引导（“稍后”按钮 / 右上角 X / 点遮罩）：无档案时记为“已跳过”，
+      否则每次触发自动打开条件都会反复弹（老 bug：以前只关弹窗不记 flag）。 */
+  const handleClose = (nextOpen: boolean) => {
+    if (!nextOpen && !profile) dismissOnboarding();
+    onOpenChange(nextOpen);
+  };
 
   const [form, setForm] = useState({
     gender: "male" as Gender,
@@ -216,7 +224,7 @@ export function OnboardingModal({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5">
@@ -440,7 +448,7 @@ export function OnboardingModal({
           <Button
             variant="ghost"
             className="w-full sm:w-auto"
-            onClick={() => onOpenChange(false)}
+            onClick={() => handleClose(false)}
             disabled={saving}
           >
             {profile ? "取消" : "稍后在设置中完善"}

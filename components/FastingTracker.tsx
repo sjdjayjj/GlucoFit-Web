@@ -137,13 +137,21 @@ export function FastingTracker() {
             ) : (
               <SIcon name="waves" size={20} className="text-s-blue-600" />
             )}
+            {/* 环中心文字：两行排布 + 限宽，避免 10 个字一排贴到圆环弧线（第三轮） */}
             <div
               className={cn(
-                "mt-1 text-[11px] font-semibold tracking-wider",
+                "mt-1 max-w-[92px] px-2 text-center text-[10px] font-semibold leading-tight tracking-wide",
                 phase.eating ? "text-s-grey-700" : "text-s-blue-600"
               )}
             >
-              {phase.eating ? "进食窗口" : "低胰岛素消脂维护期"}
+              {phase.eating ? (
+                "进食窗口"
+              ) : (
+                <>
+                  <span className="block">低胰岛素</span>
+                  <span className="block">消脂维护期</span>
+                </>
+              )}
             </div>
             <div className="text-[10px] text-s-grey-700">
               {phase.eating ? "距窗口关闭" : "距开窗进食"}
@@ -165,7 +173,7 @@ export function FastingTracker() {
         {/* 模式与窗口时间设置 */}
         <div className="w-full min-w-0 space-y-2">
           {weeklySchedule?.enabled ? (
-            <div className="rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-3 text-center text-xs leading-relaxed text-s-grey-700 break-words">
+            <div className="s-panel-grey rounded-s-md border-s-xs border-s-grey-400 p-3 text-center text-xs leading-relaxed text-s-grey-700 break-words">
               双模引擎已开启：工作日{" "}
               <span className="font-semibold text-s-grey-900">{weeklySchedule.weekdayProtocol}</span>
               {" · "}周末{" "}
@@ -176,7 +184,7 @@ export function FastingTracker() {
               <span className="font-semibold text-s-blue-600">{PROTOCOL_LABEL[protocol]}</span>
             </div>
           ) : (
-            <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-1">
+            <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-1">
               {PROTOCOL_OPTIONS.map((p) => {
                 const selected = goal.fastingProtocol === p;
                 return (
@@ -197,7 +205,7 @@ export function FastingTracker() {
               })}
             </div>
           )}
-          <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-1">
+          <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-1">
             {START_HOUR_OPTIONS.map((h) => {
               const selected = startHour === h;
               return (

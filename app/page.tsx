@@ -67,11 +67,15 @@ const CompositionCharts = dynamic(
   { ssr: false, loading: () => <ChartSkeleton className="min-h-[560px] sm:min-h-[620px]" /> }
 );
 
-/** 玻璃浮层：Tier 0（html-in-canvas）下 Chrome 已是视口层，用 absolute；其余 tier 用 fixed。 */
+/** 玻璃浮层：Tier 0（html-in-canvas）下 Chrome 已是视口层，用 absolute；其余 tier 用 fixed。
+    zIndex 40（第三轮从 60 下调）：弹窗遮罩与内容都是 z-50，玻璃层必须在弹窗之下，
+    否则手机端底部抽屉式弹窗的底部按钮会被悬浮 Dock 盖住、点不到（实测：390px 下
+    引导弹窗的“稍后”按钮被 Dock 的“记运动”按钮拦截）。下调后弹窗打开时 Dock 与顶栏
+    会被遮罩正常压暗、不可点，符合弹窗语义；Toast（页面内 z-50）仍在玻璃层之上。 */
 const glassOverlay = (tier: ResolvedGlassTier | null): CSSProperties => ({
   position: tier === "html-in-canvas" ? "absolute" : "fixed",
   inset: 0,
-  zIndex: 60,
+  zIndex: 40,
   pointerEvents: "none",
 });
 
@@ -249,7 +253,10 @@ export default function Home() {
   // 等上游修好 Tier 0 的背景/滚动问题后，可再改回 "auto"。
   return (
     <GlassStage engine="svg-backdrop" onTierChange={setGlassTier}>
-      <div className="min-h-dvh">
+      <div className="relative min-h-dvh">
+      {/* 顶部氛围光（第三轮）：一层非常淡的蓝色光晕，只在页面顶部约 420px，
+          给静止的顶栏玻璃一点可折射的内容变化；随页面滚动，不影响可读性 */}
+      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
       <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+1.25rem)]">
