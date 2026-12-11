@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import fs from "node:fs";
 import path from "node:path";
 import "./globals.css";
+import "@pavlonekrasov/liquid-glass-web/styles.css";
+import { CHROMIUM_REFRACT_INIT_SCRIPT } from "@pavlonekrasov/liquid-glass-web/core";
 
 export const metadata: Metadata = {
   title: "GlucoFit 代谢自动驾驶 · Metabolic Autopilot v3.0",
@@ -39,6 +41,8 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* 液态玻璃：Chromium 首帧前打上 [data-lg-refract]，避免水合时 tier 跳变（skill 要求，/core 不引入客户端 JS） */}
+        <script dangerouslySetInnerHTML={{ __html: CHROMIUM_REFRACT_INIT_SCRIPT }} />
       </head>
       <body className="s-page min-h-dvh overflow-x-clip font-sans">
         <div aria-hidden dangerouslySetInnerHTML={{ __html: iconSprite }} />

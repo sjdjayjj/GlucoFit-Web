@@ -1,6 +1,12 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import {
+  GlassStage,
+  GlassSurface,
+  GlassScrollEdge,
+} from "@pavlonekrasov/liquid-glass-web";
+import type { ResolvedGlassTier } from "@pavlonekrasov/liquid-glass-web";
 import dynamic from "next/dynamic";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { AIDiagnosisCard } from "@/components/AIDiagnosisCard";
@@ -61,6 +67,14 @@ const CompositionCharts = dynamic(
   { ssr: false, loading: () => <ChartSkeleton className="min-h-[560px] sm:min-h-[620px]" /> }
 );
 
+/** 玻璃浮层：Tier 0（html-in-canvas）下 Chrome 已是视口层，用 absolute；其余 tier 用 fixed。 */
+const glassOverlay = (tier: ResolvedGlassTier | null): CSSProperties => ({
+  position: tier === "html-in-canvas" ? "absolute" : "fixed",
+  inset: 0,
+  zIndex: 60,
+  pointerEvents: "none",
+});
+
 export default function Home() {
   const [mounted, setMounted] = useState(false);
   const [bodyDialogOpen, setBodyDialogOpen] = useState(false);
@@ -74,6 +88,8 @@ export default function Home() {
   const [toast, setToast] = useState<{ ok: boolean; message: string } | null>(null);
   /** 移动端账户菜单（邮箱 + 退出登录收进头像里） */
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  /** 当前液态玻璃渲染 tier（决定 Chrome 浮层用 fixed 还是 absolute） */
+  const [glassTier, setGlassTier] = useState<ResolvedGlassTier | null>(null);
 
   const mealLogs = useGlucoFitStore((s) => s.mealLogs);
   const deleteMealLog = useGlucoFitStore((s) => s.deleteMealLog);
@@ -221,134 +237,22 @@ export default function Home() {
     showToast(true, "已退出登录，游客数据仍保留在本机");
   };
 
+  // 液态玻璃：engine 固定 "svg-backdrop"（Tier 1），而不是 skill 默认的 "auto"。
+  // 实测结论（Chromium 160，Tier 0 html-in-canvas 已激活）：
+  // - Tier 0 下页面背景变纯黑（body 的 #f5f5f5 不会画进 stage 的 canvas 场景）；
+  // - Tier 0 把滚动收进 stage 内部的滚动容器，window.scrollTo / window scroll 监听全部失效
+  //   （回到顶部按钮永远不出现），而本页的 FloatingActionCapsule 依赖 window 滚动；
+  // - Tier 0 下滚动后顶栏玻璃重绘发糊，标题/操作对比度明显下降。
+  // Tier 1 在 Chromium 上仍是真实折射 + polySmin 融合，且保持窗口滚动与正常背景；
+  // 库自身的 resolveEngineTier 会在不支持 backdrop 的浏览器（Safari/Firefox）上
+  // 回退到 svg-content（Tier 2），所以强制该偏好是跨浏览器安全的。
+  // 等上游修好 Tier 0 的背景/滚动问题后，可再改回 "auto"。
   return (
-    <div className="min-h-dvh">
-      {/* 顶栏：Smartisan AppBar 48px，标题绝对居中，右侧操作间距 18 */}
-      <div className="sticky top-0 z-40 bg-s-white pt-[env(safe-area-inset-top)]">
-        <AppBar
-          title="GlucoFit"
-          leading={
-            <div className="flex h-8 w-8 items-center justify-center rounded-s-md border-s-xs border-s-blue-500 s-grad-primary text-white">
-              <SIcon name="activity" size={16} />
-            </div>
-          }
-          actions={
-            <>
-              <div className="hidden items-center gap-1.5 text-xs tabular text-s-grey-700 lg:flex">
-                <SIcon name="calendar" size={16} className="text-s-icon" />
-                <span className="whitespace-nowrap">{todayLabel}</span>
-              </div>
-
-              {/* 云同步：仅登录后显示（游客数据仅存本机，无同步语义） */}
-              {user && (
-                <button
-                  type="button"
-                  onClick={handleSync}
-                  disabled={syncing}
-                  aria-label="同步数据"
-                  title={
-                    lastSyncAt
-                      ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
-                      : "同步数据至云端"
-                  }
-                  className="hidden h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 disabled:opacity-40 sm:flex"
-                >
-                  {syncing ? (
-                    <SIcon name="loader" size={18} className="animate-spin" />
-                  ) : (
-                    <SIcon name="upload-cloud" size={18} />
-                  )}
-                </button>
-              )}
-
-              <ThemeToggle />
-
-              <button
-                type="button"
-                aria-label="设置"
-                title="设置"
-                onClick={() => setSettingsOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800"
-              >
-                <SIcon name="gear" size={18} />
-              </button>
-
-              {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
-              {user ? (
-                <>
-                  <div className="hidden h-[30px] items-center gap-1 rounded-s-pill border-s-xs border-s-chip-grey-border bg-s-chip-grey-bg pl-3 pr-1 sm:flex">
-                    <span
-                      className="max-w-[140px] truncate text-xs font-medium text-s-grey-700"
-                      title={user.email}
-                    >
-                      {user.email}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="退出登录"
-                      title="退出登录"
-                      onClick={handleSignOut}
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-s-icon transition-colors duration-s-press active:text-s-grey-800"
-                    >
-                      <SIcon name="sign-in" size={16} className="rotate-180" />
-                    </button>
-                  </div>
-                  <div className="relative sm:hidden">
-                    <button
-                      type="button"
-                      aria-label={`账户 ${user.email}`}
-                      aria-expanded={accountMenuOpen}
-                      onClick={() => setAccountMenuOpen((v) => !v)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border-s-xs border-s-grey-400 bg-s-grey-100 text-xs font-bold uppercase text-s-grey-700 active:bg-s-grey-200"
-                    >
-                      {user.email.trim().charAt(0) || "U"}
-                    </button>
-                    {accountMenuOpen && (
-                      <>
-                        <button
-                          type="button"
-                          aria-label="关闭账户菜单"
-                          className="fixed inset-0 z-40 cursor-default"
-                          onClick={() => setAccountMenuOpen(false)}
-                        />
-                        <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-1.5 shadow-s-card">
-                          <div className="truncate px-2 py-1 text-xs text-s-grey-700" title={user.email}>
-                            {user.email}
-                          </div>
-                          <button
-                            type="button"
-                            className="flex w-full items-center gap-2 rounded-s-sm px-2 py-2.5 text-[13px] font-medium text-s-grey-800 active:bg-s-grey-200"
-                            onClick={() => {
-                              setAccountMenuOpen(false);
-                              void handleSignOut();
-                            }}
-                          >
-                            <SIcon name="sign-in" size={16} className="rotate-180" />
-                            退出登录
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <Button
-                  size="sm"
-                  className="h-9 px-3"
-                  onClick={() => setAuthOpen(true)}
-                  disabled={checking}
-                >
-                  <SIcon name="sign-in" size={16} />
-                  <span className="hidden sm:inline">登录 / 注册</span>
-                </Button>
-              )}
-            </>
-          }
-        />
-      </div>
-
+    <GlassStage engine="svg-backdrop" onTierChange={setGlassTier}>
+      <div className="min-h-dvh">
+      {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-3.5 md:px-6 md:pb-28 md:pt-5">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+1.25rem)]">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
           <div className="mb-3.5 animate-fade-up">
@@ -429,13 +333,6 @@ export default function Home() {
         </p>
       </main>
 
-      {/* 右下角常驻悬浮胶囊动作条 */}
-      <FloatingActionCapsule
-        onOpenMeal={() => openMealDialog()}
-        onOpenExercise={() => setExerciseDialogOpen(true)}
-        onOpenBody={() => setBodyDialogOpen(true)}
-        onOpenSos={() => setSosOpen(true)}
-      />
 
       {/* 同步结果轻提示 */}
       {toast && (
@@ -473,6 +370,157 @@ export default function Home() {
       />
       <AuthModal open={authOpen} onOpenChange={setAuthOpen} />
       <OnboardingModal open={onboardingOpen} onOpenChange={setOnboardingOpen} />
-    </div>
+      </div>
+      <GlassStage.Chrome>
+        <div style={glassOverlay(glassTier)}>
+          <GlassScrollEdge position="top" tintColor="var(--s-page)" />
+          {/* 顶栏：液态玻璃面（radius 0 全宽条），AppBar 本体透明、阴影由玻璃提供 */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              // 高于 GlassScrollEdge 的 z-45：滚动边缘只应淡化内容，不能盖住/模糊顶栏
+              zIndex: 50,
+              paddingTop: "env(safe-area-inset-top)",
+            }}
+          >
+            <GlassSurface variant="regular" adaptiveContrast radius={0}>
+              <div className="glass-topbar">
+              <AppBar
+                className="bg-transparent"
+                title="GlucoFit"
+                leading={
+                  <div className="flex h-8 w-8 items-center justify-center rounded-s-md border-s-xs border-s-blue-500 s-grad-primary text-white">
+                    <SIcon name="activity" size={16} />
+                  </div>
+                }
+                actions={
+                  <>
+                    <div className="hidden items-center gap-1.5 text-xs tabular text-s-grey-700 lg:flex">
+                      <SIcon name="calendar" size={16} className="text-s-icon" />
+                      <span className="whitespace-nowrap">{todayLabel}</span>
+                    </div>
+
+                    {/* 云同步：仅登录后显示（游客数据仅存本机，无同步语义） */}
+                    {user && (
+                      <button
+                        type="button"
+                        onClick={handleSync}
+                        disabled={syncing}
+                        aria-label="同步数据"
+                        title={
+                          lastSyncAt
+                            ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
+                            : "同步数据至云端"
+                        }
+                        className="hidden h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 disabled:opacity-40 sm:flex"
+                      >
+                        {syncing ? (
+                          <SIcon name="loader" size={18} className="animate-spin" />
+                        ) : (
+                          <SIcon name="upload-cloud" size={18} />
+                        )}
+                      </button>
+                    )}
+
+                    <ThemeToggle />
+
+                    <button
+                      type="button"
+                      aria-label="设置"
+                      title="设置"
+                      onClick={() => setSettingsOpen(true)}
+                      className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800"
+                    >
+                      <SIcon name="gear" size={18} />
+                    </button>
+
+                    {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
+                    {user ? (
+                      <>
+                        <div className="hidden h-[30px] items-center gap-1 rounded-s-pill border-s-xs border-s-chip-grey-border bg-s-chip-grey-bg pl-3 pr-1 sm:flex">
+                          <span
+                            className="max-w-[140px] truncate text-xs font-medium text-s-grey-700"
+                            title={user.email}
+                          >
+                            {user.email}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="退出登录"
+                            title="退出登录"
+                            onClick={handleSignOut}
+                            className="flex h-6 w-6 items-center justify-center rounded-full text-s-icon transition-colors duration-s-press active:text-s-grey-800"
+                          >
+                            <SIcon name="sign-in" size={16} className="rotate-180" />
+                          </button>
+                        </div>
+                        <div className="relative sm:hidden">
+                          <button
+                            type="button"
+                            aria-label={`账户 ${user.email}`}
+                            aria-expanded={accountMenuOpen}
+                            onClick={() => setAccountMenuOpen((v) => !v)}
+                            className="flex h-9 w-9 items-center justify-center rounded-full border-s-xs border-s-grey-400 bg-s-grey-100 text-xs font-bold uppercase text-s-grey-700 active:bg-s-grey-200"
+                          >
+                            {user.email.trim().charAt(0) || "U"}
+                          </button>
+                          {accountMenuOpen && (
+                            <>
+                              <button
+                                type="button"
+                                aria-label="关闭账户菜单"
+                                className="fixed inset-0 z-40 cursor-default"
+                                onClick={() => setAccountMenuOpen(false)}
+                              />
+                              <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-1.5 shadow-s-card">
+                                <div className="truncate px-2 py-1 text-xs text-s-grey-700" title={user.email}>
+                                  {user.email}
+                                </div>
+                                <button
+                                  type="button"
+                                  className="flex w-full items-center gap-2 rounded-s-sm px-2 py-2.5 text-[13px] font-medium text-s-grey-800 active:bg-s-grey-200"
+                                  onClick={() => {
+                                    setAccountMenuOpen(false);
+                                    void handleSignOut();
+                                  }}
+                                >
+                                  <SIcon name="sign-in" size={16} className="rotate-180" />
+                                  退出登录
+                                </button>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <Button
+                        size="sm"
+                        className="h-9 px-3"
+                        onClick={() => setAuthOpen(true)}
+                        disabled={checking}
+                      >
+                        <SIcon name="sign-in" size={16} />
+                        <span className="hidden sm:inline">登录 / 注册</span>
+                      </Button>
+                    )}
+                  </>
+                }
+              />
+              </div>
+            </GlassSurface>
+          </div>
+          <FloatingActionCapsule
+            onOpenMeal={() => openMealDialog()}
+            onOpenExercise={() => setExerciseDialogOpen(true)}
+            onOpenBody={() => setBodyDialogOpen(true)}
+            onOpenSos={() => setSosOpen(true)}
+          />
+          <GlassScrollEdge position="bottom" tintColor="var(--s-page)" />
+        </div>
+      </GlassStage.Chrome>
+    </GlassStage>
   );
 }

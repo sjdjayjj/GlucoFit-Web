@@ -460,6 +460,11 @@
     pointer-events: none;
   }
 
+  /* 液态玻璃顶栏：玻璃自带边缘光与阴影，隐藏 AppBar 原有的渐隐阴影，避免双重阴影打架 */
+  .glass-topbar .s-appbar-shadow::after {
+    display: none;
+  }
+
   /* ── 滑块（Slide Bar 253:165）── */
   .s-slider {
     -webkit-appearance: none;

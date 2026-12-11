@@ -13,6 +13,7 @@
     "node": ">=18.17.0"
   },
   "dependencies": {
+    "@pavlonekrasov/liquid-glass-web": "^2.1.0",
     "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-label": "^2.1.0",
