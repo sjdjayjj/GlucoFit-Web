@@ -154,7 +154,7 @@ export function VirtualMetabolicWave() {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-2">
         {/* 反应性低血糖提前预警 */}
         {projectedCrash && (
           <div className="flex items-start gap-2 rounded-s-md border-s-xs border-s-warning-border bg-s-warning-bg p-2.5 text-xs text-s-warning-text">
@@ -196,8 +196,8 @@ export function VirtualMetabolicWave() {
         )}
 
         {/* 双波浪潮汐图：图表区用半透明面板（第三轮），透出一点玻璃纵深；图表本身保持实色刻度/线条，可读不受影响 */}
-        <div className="s-panel-white rounded-s-lg border-s-sm border-s-grey-200 p-2 pt-3">
-          <div className="h-[200px] sm:h-[240px]">
+        <div className="s-panel-white rounded-s-lg border-s-sm border-s-grey-200 p-2 pt-2">
+          <div className="h-[180px] sm:h-[184px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 4, right: narrow ? 0 : 6, bottom: 0, left: narrow ? -8 : -18 }}>
               <defs>

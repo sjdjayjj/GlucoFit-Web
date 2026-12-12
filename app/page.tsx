@@ -58,7 +58,7 @@ function ChartSkeleton({ className }: { className?: string }) {
 const VirtualMetabolicWave = dynamic(
   () =>
     import("@/components/VirtualMetabolicWave").then((m) => m.VirtualMetabolicWave),
-  { ssr: false, loading: () => <ChartSkeleton className="min-h-[360px] sm:min-h-[410px]" /> }
+  { ssr: false, loading: () => <ChartSkeleton className="min-h-[332px] sm:min-h-[346px]" /> }
 );
 
 const CompositionCharts = dynamic(
@@ -259,16 +259,16 @@ export default function Home() {
       <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-x-0 top-0 h-[480px]" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+1.25rem)]">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)]">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
-          <div className="mb-3.5 animate-fade-up">
+          <div className="mb-2.5 animate-fade-up">
             <MilestoneBar />
           </div>
         )}
 
         {/* v3.0 核心：虚拟血糖/胰岛素潮汐引擎（代谢数字孪生） */}
-        <div className="mb-3.5 animate-fade-up [animation-delay:60ms]">
+        <div className="mb-2.5 animate-fade-up [animation-delay:60ms]">
           <VirtualMetabolicWave />
         </div>
 
