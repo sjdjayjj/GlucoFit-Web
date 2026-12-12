@@ -159,7 +159,7 @@ const DialogContent = React.forwardRef<
           frost={16}
           optics={{
             tintColor: isDark ? "#171f35" : "#ffffff",
-            bodyOpacity: isDark ? 0.78 : 0.85,
+            bodyOpacity: isDark ? 0.84 : 0.9,
             edgeRingAlpha: 0.35,
             specular: 0.9,
             foreground: isDark ? "light" : "dark",
@@ -218,7 +218,7 @@ const DialogBody = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain",
+      "s-dialog-scroll -my-3.5 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain py-3.5",
       className
     )}
     {...props}

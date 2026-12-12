@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
@@ -15,7 +15,7 @@ import {
 const PROTOCOL_OPTIONS = ["16:8", "14:10", "12:12"] as const;
 const START_HOUR_OPTIONS = [8, 9, 10, 11, 12];
 
-const RING_RADIUS = 52;
+const RING_RADIUS = 47;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 function fmtCountdown(ms: number): string {
@@ -106,14 +106,14 @@ export function FastingTracker() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col items-center justify-center gap-1.5">
+      <CardContent className="flex flex-1 flex-col items-center justify-center gap-1">
         {/* 进度环 */}
         <div className="relative">
-          <svg width={128} height={128} viewBox="0 0 128 128" className="-rotate-90">
+          <svg width={116} height={116} viewBox="0 0 116 116" className="-rotate-90">
             {/* 环语言与能量卡一致：浅色轨道 + accent 弧 + 圆角端点，线宽 9 */}
             <circle
-              cx="64"
-              cy="64"
+              cx="58"
+              cy="58"
               r={RING_RADIUS}
               fill="none"
               strokeWidth={10}
@@ -121,8 +121,8 @@ export function FastingTracker() {
               style={{ stroke: "var(--s-ring-track)" }}
             />
             <circle
-              cx="64"
-              cy="64"
+              cx="58"
+              cy="58"
               r={RING_RADIUS}
               fill="none"
               strokeWidth={10}
@@ -134,14 +134,14 @@ export function FastingTracker() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {phase.eating ? (
-              <SIcon name="utensils" size={20} className="text-s-accent-text" />
+              <SIcon name="utensils" size={18} className="text-s-accent-text" />
             ) : (
-              <SIcon name="waves" size={20} className="text-s-accent-text" />
+              <SIcon name="waves" size={18} className="text-s-accent-text" />
             )}
             {/* 环中心文字：两行排布 + 限宽，避免 10 个字一排贴到圆环弧线（第三轮） */}
             <div
               className={cn(
-                "mt-1 max-w-[100px] px-2 text-center text-[11px] font-semibold leading-tight tracking-wide",
+                "mt-0.5 max-w-[88px] px-1 text-center text-[11px] font-semibold leading-tight tracking-wide",
                 phase.eating ? "text-s-grey-700" : "text-s-accent-text"
               )}
             >
@@ -179,7 +179,7 @@ export function FastingTracker() {
         {/* 模式与窗口时间设置 */}
         <div className="w-full min-w-0 space-y-1.5">
           {weeklySchedule?.enabled ? (
-            <div className="s-tile p-3 text-center text-xs leading-relaxed text-s-grey-700 break-words">
+            <div className="s-tile p-2.5 text-center text-xs leading-relaxed text-s-grey-700 break-words">
               双模引擎已开启：工作日{" "}
               <span className="font-semibold text-s-grey-900">{weeklySchedule.weekdayProtocol}</span>
               {" · "}周末{" "}

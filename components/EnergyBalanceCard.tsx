@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo } from "react";
 import { SIcon, type SIconName } from "@/components/ui/smartisan/s-icon";
@@ -10,7 +10,7 @@ import { TARGET_DEFICIT, sumDayNutrition } from "@/lib/nutrition";
 import { EXERCISE_CATEGORY_LABEL } from "@/types";
 import { cn, fmtDate, shortTime } from "@/lib/utils";
 
-const RING_RADIUS = 52;
+const RING_RADIUS = 47;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 /** 运动消耗过大预警阈值：警惕反跳性碳水渴望 */
@@ -90,10 +90,10 @@ export function EnergyBalanceCard() {
           {/* 收支环 */}
           <div className="relative shrink-0">
             {/* 环语言与断食环一致：浅色轨道 + accent 弧（盈余转橙）+ 圆角端点，线宽 9 */}
-            <svg width={128} height={128} viewBox="0 0 128 128" className="-rotate-90">
+            <svg width={116} height={116} viewBox="0 0 116 116" className="-rotate-90">
               <circle
-                cx="64"
-                cy="64"
+                cx="58"
+                cy="58"
                 r={RING_RADIUS}
                 fill="none"
                 strokeWidth={10}
@@ -101,8 +101,8 @@ export function EnergyBalanceCard() {
                 style={{ stroke: "var(--s-ring-track)" }}
               />
               <circle
-                cx="64"
-                cy="64"
+                cx="58"
+                cy="58"
                 r={RING_RADIUS}
                 fill="none"
                 strokeWidth={10}
@@ -123,7 +123,7 @@ export function EnergyBalanceCard() {
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div
                 className={cn(
-                  "text-lg font-semibold tabular-nums tracking-tight",
+                  "text-base font-semibold tabular-nums tracking-tight",
                   // 赤字 = 达成目标（绿），盈余才橙提醒
                   net == null
                     ? "text-s-grey-700"
@@ -134,7 +134,7 @@ export function EnergyBalanceCard() {
               >
                 {centerLabel}
               </div>
-              <div className="text-[11px] font-medium tabular-nums text-s-grey-700">
+              <div className="whitespace-nowrap text-[10px] font-medium tabular-nums text-s-grey-700">
                 目标赤字 {TARGET_DEFICIT} kcal
               </div>
             </div>

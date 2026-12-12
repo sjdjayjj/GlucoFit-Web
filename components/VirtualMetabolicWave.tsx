@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
@@ -149,7 +149,7 @@ export function VirtualMetabolicWave() {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-2">
+      <CardContent className="space-y-1.5">
         {/* 反应性低血糖提前预警 */}
         {projectedCrash && (
           <div className="s-insight s-insight-orange">
@@ -193,7 +193,7 @@ export function VirtualMetabolicWave() {
 
         {/* 双波浪潮汐图：半透明瓷砖面板（.s-tile，16 圆角），深色不纯黑 */}
         <div className="s-tile p-1.5">
-          <div className="h-[180px] sm:h-[184px]">
+          <div className="h-[160px] sm:h-[164px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 4, right: narrow ? 0 : 6, bottom: 0, left: narrow ? -8 : -18 }}>
               <defs>

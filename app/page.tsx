@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
@@ -59,7 +59,7 @@ function ChartSkeleton({ className }: { className?: string }) {
 const VirtualMetabolicWave = dynamic(
   () =>
     import("@/components/VirtualMetabolicWave").then((m) => m.VirtualMetabolicWave),
-  { ssr: false, loading: () => <ChartSkeleton className="min-h-[332px] sm:min-h-[346px]" /> }
+  { ssr: false, loading: () => <ChartSkeleton className="min-h-[306px] sm:min-h-[316px]" /> }
 );
 
 const CompositionCharts = dynamic(
@@ -261,16 +261,16 @@ export default function Home() {
       <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-0" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)]">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.375rem)]">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
-          <div className="mb-2.5 animate-fade-up">
+          <div className="mb-2 animate-fade-up">
             <MilestoneBar />
           </div>
         )}
 
         {/* v3.0 核心：虚拟血糖/胰岛素潮汐引擎（代谢数字孪生） */}
-        <div className="mb-2.5 animate-fade-up [animation-delay:60ms]">
+        <div className="mb-2 animate-fade-up [animation-delay:60ms]">
           <VirtualMetabolicWave />
         </div>
 
@@ -409,8 +409,8 @@ export default function Home() {
               applyScrim={false}
               radius={0}
               refraction={1.25}
-              frost={12}
-              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+              frost={16}
+              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.56, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
             >
               <div className="glass-topbar">
               <AppBar

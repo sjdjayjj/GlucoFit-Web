@@ -1070,3 +1070,47 @@ body {
     -webkit-backdrop-filter: var(--s-mat-blur);
   }
 }
+
+/* ============================================================
+   第九轮 · 材质残留收敛（仍是两档，不引入第三档）
+   线上登录态验证：顶栏/Dock/回顶球比卡面更透（真玻璃 bodyOpacity .45
+   vs 表面层 .64），卡面接近不透明；浅蓝信息条饱和度更高更透；
+   虚线空状态瓷砖比实心瓷砖更浅。收敛办法：表面层 .64→.60 略透，
+   真玻璃面 bodyOpacity .45→.56、frost 12→16 更磨砂（page.tsx /
+   FloatingActionCapsule.tsx），两边向中间靠，感知同一档；
+   语义 tint 色相混比下调（浅 26%→18%、深 34%→26%），alpha 不变，
+   信息条不再比邻居更艳更透；空状态补高光影 + 表面层边框色，
+   不再比实心瓷砖浅一截。
+   弹窗：体 bodyOpacity 浅 .85→.90 / 深 .78→.84，顶部说明条下不再
+   透出背景残字；滚动区 .s-dialog-scroll 上下 14px 渐隐遮罩，
+   内容在页眉/页脚横条边缘干净淡出，不再半行硬切。
+   ============================================================ */
+:root {
+  --s-mat-surface: rgba(255, 255, 255, 0.6);
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #3563e8 18%, #ffffff) 40%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #3d8b1e 18%, #ffffff) 40%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #d97706 18%, #ffffff) 40%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #c62f27 18%, #ffffff) 40%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #3563e8 34%, #ffffff) 52%, transparent);
+}
+.dark {
+  --s-mat-surface: rgba(23, 31, 53, 0.6);
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 26%, #232f4d) 52%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 26%, #232f4d) 52%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 26%, #232f4d) 52%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 26%, #232f4d) 52%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 40%, #232f4d) 62%, transparent);
+}
+@layer utilities {
+  .s-empty {
+    border-color: var(--s-mat-border);
+    box-shadow: var(--s-mat-highlight);
+  }
+  /* 弹窗滚动区边缘渐隐：与 DialogBody 的 -my-3.5/py-3.5 配合，
+     静止时首尾内容在渐隐带之外完整可见，滚动时在横条边缘淡出 */
+  .s-dialog-scroll {
+    mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+    scroll-padding-block: 14px;
+  }
+}

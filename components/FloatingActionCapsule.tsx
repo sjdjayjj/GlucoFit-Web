@@ -68,8 +68,8 @@ export function FloatingActionCapsule({
         <GlassOrb
           type="button"
           size="sm"
-          frost={12}
-          optics={{ tintColor: glassTint, bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+          frost={16}
+          optics={{ tintColor: glassTint, bodyOpacity: 0.56, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
           onClick={scrollToTop}
           title="回到顶部"
           aria-label="回到顶部"
@@ -87,8 +87,8 @@ export function FloatingActionCapsule({
         applyScrim={false}
         radius={28}
         refraction={1.25}
-        frost={12}
-        optics={{ tintColor: glassTint, bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+        frost={16}
+        optics={{ tintColor: glassTint, bodyOpacity: 0.56, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
         className="flex h-[60px] w-full max-w-[520px] items-stretch gap-1 overflow-hidden p-1.5"
         role="group"
         aria-label="快捷操作"

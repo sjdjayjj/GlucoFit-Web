@@ -19,7 +19,7 @@ export function MilestoneBar() {
 
   return (
     <Card>
-      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+      <CardContent className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4">
         <div className="flex items-center gap-2">
           <div
             aria-hidden
