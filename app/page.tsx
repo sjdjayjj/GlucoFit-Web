@@ -254,9 +254,9 @@ export default function Home() {
   return (
     <GlassStage engine="svg-backdrop" onTierChange={setGlassTier}>
       <div className="relative min-h-dvh">
-      {/* 顶部氛围光（第三轮）：一层非常淡的蓝色光晕，只在页面顶部约 420px，
+      {/* 顶部氛围光（第三轮，第四轮加强）：一层蓝色光晕，只在页面顶部约 480px，
           给静止的顶栏玻璃一点可折射的内容变化；随页面滚动，不影响可读性 */}
-      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
+      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-x-0 top-0 h-[480px]" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
       <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+1.25rem)]">

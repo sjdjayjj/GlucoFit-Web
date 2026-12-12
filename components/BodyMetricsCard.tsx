@@ -92,7 +92,7 @@ export function BodyMetricsCard() {
 
   return (
     <GlassCard>
-      <CardHeader className="flex-row items-start justify-between space-y-0">
+      <CardHeader className="flex-row items-start justify-between space-y-0 pb-4">
         <div className="flex min-w-0 items-start gap-3">
           <div
             aria-hidden
@@ -111,7 +111,7 @@ export function BodyMetricsCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-2.5">
         {latest ? (
           <>
             {/* 核心指标 */}
@@ -121,7 +121,7 @@ export function BodyMetricsCard() {
                 return (
                   <div
                     key={m.key}
-                    className="s-panel-grey min-w-0 rounded-s-md border-s-md border-s-grey-400 p-3.5"
+                    className="s-panel-grey min-w-0 rounded-s-md border-s-md border-s-grey-400 p-3"
                   >
                     <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-s-grey-700">
                       <SIcon name={m.icon} size={16} className="shrink-0 text-s-icon" />
@@ -156,7 +156,7 @@ export function BodyMetricsCard() {
                 return (
                   <div
                     key={m.key}
-                    className="s-panel-white flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 p-2.5"
+                    className="s-panel-white flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 p-2"
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-grey-200 text-s-blue-600">
                       <SIcon name={m.icon} size={16} />
@@ -179,16 +179,17 @@ export function BodyMetricsCard() {
                   <div
                     key={insight.id}
                     className={cn(
-                      "rounded-s-md border-s-xs p-3 text-xs leading-relaxed break-words",
+                      "rounded-s-md border-s-xs p-2 text-xs leading-relaxed break-words",
                       insight.tone === "good" &&
-                        "border-s-chip-blue-border bg-s-chip-blue-bg text-s-info-text",
+                        "border-s-chip-blue-border s-panel-blue text-s-blue-600 dark:text-s-info-text",
                       insight.tone === "warn" &&
-                        "border-s-warning-border bg-s-chip-yellow-bg text-s-warning-text",
+                        "border-s-warning-border s-panel-yellow text-s-warning-text",
                       insight.tone === "info" &&
-                        // 第三轮：info 语气原用 text-s-grey-700（#7f7f7f，浅底对比约 4.0:1，
-                        // 低于 WCAG AA 4.5:1）；good 语气原用淡蓝 text-s-chip-blue-text
-                        //（#6393ff，约 2.9:1）正是“优质减脂”那行发淡的原因，改深蓝
-                        "border-s-grey-400 bg-s-grey-100 text-s-grey-800"
+                        // 第四轮：good 语气文字再加深（text-s-info-text #3f6ad4 在 12px 下
+                        // 仍显淡，改用 text-s-blue-600 #2f54d7，白底对比约 6.6:1）；盒子底色
+                        // 由实色（白/#fafafa）改半透明 tint，不再是死白一块；同时收紧卡内
+                        // 间距，让“优质减脂”行在初始视口不再紧贴底边
+                        "border-s-grey-400 s-panel-grey text-s-grey-800"
                     )}
                   >
                     <span className="font-semibold">{insight.title}：</span>

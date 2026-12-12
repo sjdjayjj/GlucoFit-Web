@@ -84,7 +84,7 @@ export function EnergyBalanceCard() {
 
       <CardContent className="flex flex-1 flex-col gap-4">
         {baseline == null && (
-          <div className="flex min-w-0 items-start gap-2 rounded-s-md border-s-xs border-s-warning-border bg-s-chip-yellow-bg p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
+          <div className="flex min-w-0 items-start gap-2 rounded-s-md border-s-xs border-s-warning-border s-panel-yellow p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
             <SIcon name="info" size={16} className="mt-0.5 shrink-0" />
             暂无代谢基准：请完成初始档案建档或录入一次体脂秤数据，即可计算 BMR/TDEE 与净热量平衡。
           </div>
@@ -153,7 +153,7 @@ export function EnergyBalanceCard() {
         </div>
 
         {activeBurn > OVERBURN_WARN_KCAL && (
-          <p className="flex min-w-0 items-start gap-1.5 rounded-s-md border-s-xs border-s-warning-border bg-s-chip-yellow-bg p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
+          <p className="flex min-w-0 items-start gap-1.5 rounded-s-md border-s-xs border-s-warning-border s-panel-yellow p-2.5 text-[11px] leading-relaxed text-s-warning-text break-words">
             <SIcon name="flame" size={16} className="mt-0.5 shrink-0" />
             今日运动消耗已超 {OVERBURN_WARN_KCAL} kcal，注意热量补给与睡眠，防范剧烈代偿性食欲（反跳性碳水渴望）。
           </p>

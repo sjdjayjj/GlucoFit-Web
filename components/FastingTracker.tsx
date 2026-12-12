@@ -153,13 +153,18 @@ export function FastingTracker() {
                 </>
               )}
             </div>
-            <div className="text-[10px] text-s-grey-700">
-              {phase.eating ? "距窗口关闭" : "距开窗进食"}
-            </div>
-            <div className="text-sm font-semibold tabular-nums tracking-tight text-s-grey-900">
-              {fmtCountdown(phase.remaining)}
-            </div>
           </div>
+        </div>
+
+        {/* 倒计时移出环心（第四轮）：环内 4 行叠起来太高，倒计时底部会压到环形
+            弧线（实测超出内沿 6.8px）；改放环下方一行，标签 + 时间，彻底避开弧线 */}
+        <div className="text-center text-sm">
+          <span className="text-s-grey-700">
+            {phase.eating ? "距窗口关闭 " : "距开窗进食 "}
+          </span>
+          <span className="font-semibold tabular-nums tracking-tight text-s-grey-900">
+            {fmtCountdown(phase.remaining)}
+          </span>
         </div>
 
         <p className="text-center text-xs text-s-grey-700">
@@ -196,7 +201,7 @@ export function FastingTracker() {
                       "min-h-10 flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
                       selected
                         ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
-                        : "border-transparent bg-s-white text-s-grey-700 active:bg-s-grey-200"
+                        : "border-transparent s-panel-white text-s-grey-700 active:bg-s-grey-200"
                     )}
                   >
                     {p}
@@ -217,7 +222,7 @@ export function FastingTracker() {
                     "min-h-[34px] flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
                     selected
                       ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
-                      : "border-transparent bg-s-white text-s-grey-700 active:bg-s-grey-200"
+                      : "border-transparent s-panel-white text-s-grey-700 active:bg-s-grey-200"
                   )}
                 >
                   {fmtClock(h)}

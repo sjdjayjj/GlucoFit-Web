@@ -141,7 +141,7 @@ export function VirtualMetabolicWave() {
             <CardDescription>虚拟 CGM 实时推演 · 未来 3 小时预测（虚线）</CardDescription>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border-s-xs border-s-grey-200 bg-s-grey-100 px-2.5 py-1 text-[11px] font-medium text-s-grey-700">
+        <div className="s-panel-grey flex items-center gap-1.5 rounded-full border-s-xs border-s-grey-200 px-2.5 py-1 text-[11px] font-medium text-s-grey-700">
           <span
             className={cn(
               "h-1.5 w-1.5 rounded-full",
