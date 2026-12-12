@@ -383,7 +383,10 @@ export default function Home() {
       </div>
       <GlassStage.Chrome>
         <div style={glassOverlay(glassTier)}>
-          <GlassScrollEdge position="top" tintColor="var(--s-page)" />
+          {/* 第十一轮：顶栏下沿过渡带收窄（库默认 height 112 / fadeDistance 72
+              太宽，缓慢滚动时带内文字模糊但可辨认）；与底部同档 56/28，
+              文字在过渡带内也不可辨认。只影响渐隐带，不动布局高度。 */}
+          <GlassScrollEdge position="top" tintColor="var(--s-page)" height={56} fadeDistance={28} />
           {/* 顶栏：液态玻璃面（radius 0 全宽条），AppBar 本体透明、阴影由玻璃提供 */}
           <div
             style={{
@@ -543,8 +546,10 @@ export default function Home() {
           />
           {/* 第五轮：底部渐隐带收窄（默认 height 112 / fadeDistance 72 会把折叠线
               附近的行遮掉一半），height 56 / fadeDistance 28 让渐隐从更靠近 Dock
-              的位置开始，折叠线附近内容不再半隐半现 */}
-          <GlassScrollEdge position="bottom" tintColor="var(--s-page)" height={56} fadeDistance={28} />
+              的位置开始，折叠线附近内容不再半隐半现。
+              第十一轮：再收一档 44/20，Dock 上沿过渡带内文字同样不可辨认；
+              只影响渐隐带，时间行/页脚布局高度不动。 */}
+          <GlassScrollEdge position="bottom" tintColor="var(--s-page)" height={44} fadeDistance={20} />
         </div>
       </GlassStage.Chrome>
     </GlassStage>

@@ -1141,3 +1141,31 @@ body {
   --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 18%, #232f4d) 52%, transparent);
   --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 32%, #232f4d) 62%, transparent);
 }
+
+/* ============================================================
+   第十一轮 · 材质收尾三小项（仍是两档，不引入第三档）
+   线上登录态：顶栏静止已与卡面/Dock 同档，只剩三处——
+   ① 对话框遮罩只压暗不模糊、背景文字锐利可读：dialog.tsx
+      遮罩加表面层同级磨砂（blur 16 / saturate 1.6）+ 压暗
+      .60→.65；reduced-transparency 下遮罩更不透明、无模糊。
+   ② 深色浅蓝信息条仍偏蓝一档：深色语义 tint 色相混比再降
+      一档（18%→12%、strong 32%→26%），alpha 不变，全部 tint
+      同步（信息条/洞察块/图标块/Badge 一起收）；浅色已极淡
+      安静，保持 12%/26% 不动。
+   ③ 顶栏/Dock 边缘过渡带拖影可辨认：page.tsx 滚动边缘带
+      收窄（顶 112/72→56/28，底 56/28→44/20），只动渐隐带，
+      不动时间行/页脚布局高度。
+   ============================================================ */
+.dark {
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 12%, #232f4d) 52%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 12%, #232f4d) 52%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 12%, #232f4d) 52%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 12%, #232f4d) 52%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 26%, #232f4d) 62%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .s-dialog-overlay {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}

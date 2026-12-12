@@ -14,7 +14,10 @@ const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
-/* Smartisan 遮罩：纯 rgba(0,0,0,.6)，无毛玻璃 */
+/* 遮罩：压暗 + 与表面层同级磨砂（blur 16 / saturate 1.6）。
+   第十一轮：此前只有 bg-black/60 压暗、无模糊，背景文字锐利可读；
+   加磨砂并加深一档，弹窗打开全程（入场 + 稳定态）背景不可读。
+   reduced-transparency 下由 globals.css .s-dialog-overlay 改为更不透明。 */
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
@@ -24,7 +27,7 @@ const DialogOverlay = React.forwardRef<
     className={cn(
       // 第十轮：入场起始透明度抬高（原 fade-in-0 从 0 淡入，动画瞬间
       // 遮罩太薄、背景文字透出）；0.55 起步 + 200ms 不变，不迟钝。
-      "fixed inset-0 z-50 bg-black/60 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.65]",
+      "s-dialog-overlay fixed inset-0 z-50 bg-black/65 backdrop-blur-[16px] backdrop-saturate-[1.6] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.65]",
       className
     )}
     {...props}
