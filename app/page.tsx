@@ -540,7 +540,10 @@ export default function Home() {
             onOpenBody={() => setBodyDialogOpen(true)}
             onOpenSos={() => setSosOpen(true)}
           />
-          <GlassScrollEdge position="bottom" tintColor="var(--s-page)" />
+          {/* 第五轮：底部渐隐带收窄（默认 height 112 / fadeDistance 72 会把折叠线
+              附近的行遮掉一半），height 56 / fadeDistance 28 让渐隐从更靠近 Dock
+              的位置开始，折叠线附近内容不再半隐半现 */}
+          <GlassScrollEdge position="bottom" tintColor="var(--s-page)" height={56} fadeDistance={28} />
         </div>
       </GlassStage.Chrome>
     </GlassStage>

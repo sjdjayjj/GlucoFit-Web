@@ -92,7 +92,7 @@ export function BodyMetricsCard() {
 
   return (
     <GlassCard>
-      <CardHeader className="flex-row items-start justify-between space-y-0 pb-4">
+      <CardHeader className="flex-row items-start justify-between space-y-0 pb-1">
         <div className="flex min-w-0 items-start gap-3">
           <div
             aria-hidden
@@ -111,23 +111,23 @@ export function BodyMetricsCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-2.5">
+      <CardContent className="space-y-1">
         {latest ? (
           <>
             {/* 核心指标 */}
-            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
               {PRIMARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (
                   <div
                     key={m.key}
-                    className="s-panel-grey min-w-0 rounded-s-md border-s-md border-s-grey-400 p-3"
+                    className="s-panel-grey min-w-0 rounded-s-md border-s-md border-s-grey-400 p-2"
                   >
                     <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-s-grey-700">
                       <SIcon name={m.icon} size={16} className="shrink-0 text-s-icon" />
                       <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-s-grey-900">
+                    <div className="mt-1 text-xl font-semibold tabular-nums tracking-tight text-s-grey-900">
                       {fmtNum(value, m.digits)}
                       <span className="ml-0.5 text-xs font-medium text-s-grey-700">
                         {m.unit}
@@ -150,13 +150,13 @@ export function BodyMetricsCard() {
             <div className="border-t border-s-grey-200 -mx-5 sm:-mx-6" />
 
             {/* 次级体成分指标 */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               {SECONDARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (
                   <div
                     key={m.key}
-                    className="s-panel-white flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 p-2"
+                    className="s-panel-white flex min-w-0 items-center gap-2.5 rounded-s-md border-s-md border-s-grey-400 p-1.5"
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-grey-200 text-s-blue-600">
                       <SIcon name={m.icon} size={16} />
@@ -174,12 +174,12 @@ export function BodyMetricsCard() {
 
             {/* 代谢导向提示 (4.2) */}
             {(compositionInsights.length > 0 || insulinInsight) && (
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {[...compositionInsights, ...(insulinInsight ? [insulinInsight] : [])].map((insight) => (
                   <div
                     key={insight.id}
                     className={cn(
-                      "rounded-s-md border-s-xs p-2 text-xs leading-relaxed break-words",
+                      "rounded-s-md border-s-xs p-1 text-xs leading-relaxed break-words",
                       insight.tone === "good" &&
                         "border-s-chip-blue-border s-panel-blue text-s-blue-600 dark:text-s-info-text",
                       insight.tone === "warn" &&

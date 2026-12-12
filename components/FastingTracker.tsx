@@ -16,7 +16,7 @@ import {
 const PROTOCOL_OPTIONS = ["16:8", "14:10", "12:12"] as const;
 const START_HOUR_OPTIONS = [8, 9, 10, 11, 12];
 
-const RING_RADIUS = 56;
+const RING_RADIUS = 42;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 function fmtCountdown(ms: number): string {
@@ -106,21 +106,21 @@ export function FastingTracker() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col items-center justify-center gap-4">
+      <CardContent className="flex flex-1 flex-col items-center justify-center gap-2">
         {/* 进度环 */}
         <div className="relative">
-          <svg width={150} height={150} viewBox="0 0 150 150" className="-rotate-90">
+          <svg width={120} height={120} viewBox="0 0 120 120" className="-rotate-90">
             <circle
-              cx="75"
-              cy="75"
+              cx="60"
+              cy="60"
               r={RING_RADIUS}
               fill="none"
               className="stroke-s-grey-400"
               strokeWidth={10}
             />
             <circle
-              cx="75"
-              cy="75"
+              cx="60"
+              cy="60"
               r={RING_RADIUS}
               fill="none"
               className="stroke-s-blue-500"
@@ -158,7 +158,7 @@ export function FastingTracker() {
 
         {/* 倒计时移出环心（第四轮）：环内 4 行叠起来太高，倒计时底部会压到环形
             弧线（实测超出内沿 6.8px）；改放环下方一行，标签 + 时间，彻底避开弧线 */}
-        <div className="text-center text-sm">
+        <div className="text-center text-xs">
           <span className="text-s-grey-700">
             {phase.eating ? "距窗口关闭 " : "距开窗进食 "}
           </span>
@@ -189,7 +189,7 @@ export function FastingTracker() {
               <span className="font-semibold text-s-blue-600">{PROTOCOL_LABEL[protocol]}</span>
             </div>
           ) : (
-            <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-1">
+            <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-0.5">
               {PROTOCOL_OPTIONS.map((p) => {
                 const selected = goal.fastingProtocol === p;
                 return (
@@ -198,7 +198,7 @@ export function FastingTracker() {
                     type="button"
                     onClick={() => updateGoal({ fastingProtocol: p })}
                     className={cn(
-                      "min-h-10 flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
+                      "min-h-8 flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
                       selected
                         ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
                         : "border-transparent s-panel-white text-s-grey-700 active:bg-s-grey-200"
@@ -210,7 +210,7 @@ export function FastingTracker() {
               })}
             </div>
           )}
-          <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-1">
+          <div className="s-panel-grey flex gap-1 rounded-s-md border-s-xs border-s-grey-400 p-0.5">
             {START_HOUR_OPTIONS.map((h) => {
               const selected = startHour === h;
               return (
@@ -219,7 +219,7 @@ export function FastingTracker() {
                   type="button"
                   onClick={() => setStartHour(h)}
                   className={cn(
-                    "min-h-[34px] flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
+                    "min-h-8 flex-1 rounded-s-sm border-s-md px-1 py-1.5 text-xs font-medium tabular-nums",
                     selected
                       ? "s-grad-primary border-s-blue-500 text-white shadow-s-btn"
                       : "border-transparent s-panel-white text-s-grey-700 active:bg-s-grey-200"
