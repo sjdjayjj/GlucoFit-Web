@@ -22,7 +22,9 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/60 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      // 第十轮：入场起始透明度抬高（原 fade-in-0 从 0 淡入，动画瞬间
+      // 遮罩太薄、背景文字透出）；0.55 起步 + 200ms 不变，不迟钝。
+      "fixed inset-0 z-50 bg-black/60 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.65]",
       className
     )}
     {...props}
@@ -136,7 +138,9 @@ const DialogContent = React.forwardRef<
           //（玻璃面的外阴影若被根的 overflow-hidden 裁掉会丢 elevation）；
           // 视觉面板由内嵌的 GlassSurface 提供。
           "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col overscroll-contain duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
-          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
+          // 第十轮：入场起始透明度 0.85（原 fade-in-0 从 0 淡入，打开瞬间
+          // 弹窗体磨砂未建立、背景文字短暂透出）；缩放/上滑动画与时长不变。
+          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.92] data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
           "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[520px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
           className
         )}

@@ -1114,3 +1114,30 @@ body {
     scroll-padding-block: 14px;
   }
 }
+
+/* ============================================================
+   第十轮 · 顶栏材质收尾（仍是两档，不引入第三档）
+   线上登录态：卡面与 Dock 已同档，只剩顶栏明显更透更偏蓝
+   （全宽大面 + 顶部极光最强），滚动拖影可辨认。根源实测：顶栏
+   radius=0，库在 outerRadius<2 时 return，玻璃面从未点亮（无体色、
+   backdrop 仅默认 blur(2px)）。page.tsx 改 radius=2 真正点亮，
+   bodyOpacity .66 + frost 16（库上限）与表面层同档；日期胶囊/圆形按钮仍是控件层，随顶栏同材质。
+   浅蓝信息条仍是首屏最蓝一块：语义 tint 色相混比再降一档
+   （浅 18%→12%、深 26%→18%，strong 浅 34%→26%、深 40%→32%），
+   alpha 不变，仍是控件层染色版；全部 tint 同步下调，
+   洞察块/图标块/Badge 一起收，不单独改一条。
+   ============================================================ */
+:root {
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #3563e8 12%, #ffffff) 40%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #3d8b1e 12%, #ffffff) 40%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #d97706 12%, #ffffff) 40%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #c62f27 12%, #ffffff) 40%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #3563e8 26%, #ffffff) 52%, transparent);
+}
+.dark {
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 18%, #232f4d) 52%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 18%, #232f4d) 52%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 18%, #232f4d) 52%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 18%, #232f4d) 52%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 32%, #232f4d) 62%, transparent);
+}

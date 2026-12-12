@@ -396,21 +396,21 @@ export default function Home() {
               paddingTop: "env(safe-area-inset-top)",
             }}
           >
-            {/* 顶栏：液态玻璃面（radius 0 全宽条），AppBar 本体透明、阴影由玻璃提供。
-                静止时玻璃感：默认 regular 在均匀底色上几乎看不出折射（像纯白实色条），
-                所以折射拉满 1.3、bodyOpacity 降到 0.10 去 milky 白、edgeRing 加到 0.45
-                让底部边缘光圈在静止时也可见、specular 拉满、frost 2.0 让滑过内容时
-                的重影更柔和；文字可读仍由 adaptiveContrast（WCAG AA）兜底。
-                注意：顶栏静止时背后是均匀底色，物理上没有任何东西可折射，
-                玻璃感只能靠边缘光圈 + 半透明 + 阴影体现；折射弯曲只在内容从
-                栏下滑过时才看得见。 */}
+            {/* 顶栏：液态玻璃面（全宽条），AppBar 本体透明、阴影由玻璃提供。
+                第十轮根源：此前 radius=0，库在 outerRadius<2 时直接 return，
+                顶栏玻璃面从未被点亮（无体色、无磨砂、backdrop 只有默认
+                blur(2px)）——这就是它一直比卡片/Dock 更透更蓝、滚动拖影
+                可辨认的原因，调 bodyOpacity/frost 毫无作用。radius 改 2
+                （全宽条上不可见）后真正点亮；bodyOpacity .66 + frost 16
+                （库 frost 上限 16）与表面层 .60/Dock .56 同档磨砂，静止与
+                卡片/Dock 同色，滚动栏下文字不可辨；仍是磨砂玻璃非实色条。 */}
             <GlassSurface
               variant="regular"
               applyScrim={false}
-              radius={0}
+              radius={2}
               refraction={1.25}
               frost={16}
-              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.56, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.66, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
             >
               <div className="glass-topbar">
               <AppBar
