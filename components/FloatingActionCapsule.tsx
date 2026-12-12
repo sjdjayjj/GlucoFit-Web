@@ -6,6 +6,7 @@ import {
   GlassSurface,
 } from "@pavlonekrasov/liquid-glass-web";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
+import { useIsDark } from "@/lib/use-is-dark";
 
 /**
  * Smartisan 底部动作条（B1 决策 5）的液态玻璃版：
@@ -35,6 +36,8 @@ export function FloatingActionCapsule({
   onOpenSos: () => void;
 }) {
   const [showTop, setShowTop] = useState(false);
+  const isDark = useIsDark();
+  const glassTint = isDark ? "#171f35" : "#ffffff";
 
   useEffect(() => {
     const onScroll = () => {
@@ -65,6 +68,8 @@ export function FloatingActionCapsule({
         <GlassOrb
           type="button"
           size="sm"
+          frost={12}
+          optics={{ tintColor: glassTint, bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
           onClick={scrollToTop}
           title="回到顶部"
           aria-label="回到顶部"
@@ -79,10 +84,11 @@ export function FloatingActionCapsule({
           录体脂最宽（flex-[1.4]）以突出主操作；各按钮内容与之前一致。 */}
       <GlassSurface
         variant="regular"
-        adaptiveContrast
+        applyScrim={false}
         radius={28}
-        refraction={1.2}
-        optics={{ bodyOpacity: 0.12, edgeRingAlpha: 0.25, specular: 0.85 }}
+        refraction={1.25}
+        frost={12}
+        optics={{ tintColor: glassTint, bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
         className="flex h-[60px] w-full max-w-[520px] items-stretch gap-1 overflow-hidden p-1.5"
         role="group"
         aria-label="快捷操作"

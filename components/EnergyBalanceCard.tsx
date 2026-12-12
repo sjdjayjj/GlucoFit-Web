@@ -10,7 +10,7 @@ import { TARGET_DEFICIT, sumDayNutrition } from "@/lib/nutrition";
 import { EXERCISE_CATEGORY_LABEL } from "@/types";
 import { cn, fmtDate, shortTime } from "@/lib/utils";
 
-const RING_RADIUS = 56;
+const RING_RADIUS = 52;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 /** 运动消耗过大预警阈值：警惕反跳性碳水渴望 */
@@ -90,22 +90,22 @@ export function EnergyBalanceCard() {
           {/* 收支环 */}
           <div className="relative shrink-0">
             {/* 环语言与断食环一致：浅色轨道 + accent 弧（盈余转橙）+ 圆角端点，线宽 9 */}
-            <svg width={130} height={130} viewBox="0 0 130 130" className="-rotate-90">
+            <svg width={128} height={128} viewBox="0 0 128 128" className="-rotate-90">
               <circle
-                cx="65"
-                cy="65"
+                cx="64"
+                cy="64"
                 r={RING_RADIUS}
                 fill="none"
-                strokeWidth={9}
+                strokeWidth={10}
                 strokeLinecap="round"
                 style={{ stroke: "var(--s-ring-track)" }}
               />
               <circle
-                cx="65"
-                cy="65"
+                cx="64"
+                cy="64"
                 r={RING_RADIUS}
                 fill="none"
-                strokeWidth={9}
+                strokeWidth={10}
                 strokeLinecap="round"
                 strokeDasharray={RING_CIRCUMFERENCE}
                 strokeDashoffset={RING_CIRCUMFERENCE * (1 - ringProgress)}
@@ -142,7 +142,7 @@ export function EnergyBalanceCard() {
 
           {/* 三项结算 */}
           <div className="flex min-w-0 flex-1 flex-col divide-y divide-[var(--s-mat-hairline)]">
-            <StatRow icon="utensils" iconClass="text-s-orange" label="饮食摄入" value={intake} unit="kcal" />
+            <StatRow icon="utensils" iconClass="text-s-accent-text" label="饮食摄入" value={intake} unit="kcal" />
             <StatRow
               icon="activity"
               iconClass="text-s-accent-text"
@@ -150,7 +150,7 @@ export function EnergyBalanceCard() {
               value={tdee}
               unit="kcal"
             />
-            <StatRow icon="flame" iconClass="text-s-success-text" label="运动消耗" value={activeBurn} unit="kcal" />
+            <StatRow icon="flame" iconClass="text-s-accent-text" label="运动消耗" value={activeBurn} unit="kcal" />
           </div>
         </div>
 

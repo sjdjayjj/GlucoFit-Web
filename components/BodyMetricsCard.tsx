@@ -25,9 +25,9 @@ interface PrimaryMetric {
 
 const PRIMARY_METRICS: PrimaryMetric[] = [
   { key: "weightKg", label: "体重", unit: "kg", icon: "dumbbell", iconClass: "text-s-accent-text", digits: 1, lowerIsBetter: true },
-  { key: "bmi", label: "BMI", unit: "", icon: "scales", iconClass: "text-s-teal", digits: 1, lowerIsBetter: true },
-  { key: "bodyFatRate", label: "体脂率", unit: "%", icon: "activity", iconClass: "text-s-orange", digits: 1, lowerIsBetter: true },
-  { key: "fatMassKg", label: "脂肪量", unit: "kg", icon: "trend-down", iconClass: "text-s-violet", digits: 1, lowerIsBetter: true },
+  { key: "bmi", label: "BMI", unit: "", icon: "scales", iconClass: "text-s-accent-text", digits: 1, lowerIsBetter: true },
+  { key: "bodyFatRate", label: "体脂率", unit: "%", icon: "activity", iconClass: "text-s-accent-text", digits: 1, lowerIsBetter: true },
+  { key: "fatMassKg", label: "脂肪量", unit: "kg", icon: "trend-down", iconClass: "text-s-accent-text", digits: 1, lowerIsBetter: true },
 ];
 
 interface SecondaryMetric {
@@ -40,10 +40,10 @@ interface SecondaryMetric {
 }
 
 const SECONDARY_METRICS: SecondaryMetric[] = [
-  { key: "waterWeightKg", label: "体水分量", unit: "kg", icon: "drop", iconClass: "text-s-teal", digits: 1 },
-  { key: "proteinWeightKg", label: "蛋白质量", unit: "kg", icon: "dumbbell", iconClass: "text-s-success-text", digits: 1 },
-  { key: "boneMassKg", label: "骨盐量", unit: "kg", icon: "bone", iconClass: "text-s-orange", digits: 1 },
-  { key: "bodyScore", label: "身体得分", unit: "分", icon: "target", iconClass: "text-s-violet", digits: 0 },
+  { key: "waterWeightKg", label: "体水分量", unit: "kg", icon: "drop", iconClass: "text-s-accent-text", digits: 1 },
+  { key: "proteinWeightKg", label: "蛋白质量", unit: "kg", icon: "dumbbell", iconClass: "text-s-accent-text", digits: 1 },
+  { key: "boneMassKg", label: "骨盐量", unit: "kg", icon: "bone", iconClass: "text-s-accent-text", digits: 1 },
+  { key: "bodyScore", label: "身体得分", unit: "分", icon: "target", iconClass: "text-s-accent-text", digits: 0 },
 ];
 
 function DeltaChip({
@@ -119,7 +119,7 @@ export function BodyMetricsCard() {
               {PRIMARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (
-                  <div key={m.key} className="s-tile min-w-0 p-2">
+                  <div key={m.key} className="s-tile min-h-[84px] min-w-0 p-2">
                     <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium leading-tight text-s-grey-700">
                       <SIcon name={m.icon} size={16} className={cn("shrink-0", m.iconClass)} />
                       <span className="truncate">{m.label}</span>
@@ -148,16 +148,16 @@ export function BodyMetricsCard() {
 
             {/* 次级体成分指标 */}
             {/* 次级块与上方同一种瓷砖：同材质/圆角/图标行，仅数值字号小一档 */}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
               {SECONDARY_METRICS.map((m) => {
                 const value = latest[m.key];
                 return (
-                  <div key={m.key} className="s-tile min-w-0 p-2">
+                  <div key={m.key} className="s-tile min-h-[84px] min-w-0 p-2">
                     <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium leading-tight text-s-grey-700">
                       <SIcon name={m.icon} size={16} className={cn("shrink-0", m.iconClass)} />
                       <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="mt-0.5 truncate text-base font-semibold leading-tight tabular-nums tracking-tight text-s-grey-900">
+                    <div className="mt-0.5 truncate text-xl font-semibold leading-tight tabular-nums tracking-tight text-s-grey-900">
                       {value != null ? (
                         <>
                           {fmtNum(value, m.digits)}

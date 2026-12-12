@@ -7,17 +7,17 @@ import { cn } from "@/lib/utils";
  * 五色来自 Kit；success/warning/danger/info 映射到框架语义色的低饱和版本。
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-s-pill border px-2.5 py-1 text-xs font-semibold leading-none backdrop-blur-sm",
+  "inline-flex items-center gap-1 rounded-s-pill border px-2.5 py-1 text-xs font-semibold leading-none backdrop-blur-[16px] backdrop-saturate-[1.6]",
   {
     variants: {
       variant: {
         default: "bg-[var(--s-mat-panel)] text-s-grey-800 border-[var(--s-mat-hairline)]",
         secondary: "bg-[var(--s-mat-panel)] text-s-grey-700 border-[var(--s-mat-hairline)]",
         outline: "bg-transparent text-s-grey-700 border-s-grey-400",
-        success: "bg-s-success-bg text-s-success-text border-s-success-border",
-        warning: "bg-s-warning-bg text-s-warning-text border-s-warning-border",
-        danger: "bg-s-danger-bg text-s-danger-text border-s-danger-border",
-        info: "bg-s-accent-soft text-s-accent-text border-transparent",
+        success: "bg-[var(--s-tint-green)] text-s-success-text border-[var(--s-mat-hairline)]",
+        warning: "bg-[var(--s-tint-orange)] text-s-warning-text border-[var(--s-mat-hairline)]",
+        danger: "bg-[var(--s-tint-red)] text-s-danger-text border-[var(--s-mat-hairline)]",
+        info: "bg-[var(--s-tint-accent)] text-s-accent-text border-[var(--s-mat-hairline)]",
       },
     },
     defaultVariants: {

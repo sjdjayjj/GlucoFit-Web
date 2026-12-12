@@ -15,7 +15,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       ref={ref}
       role="status"
       className={cn(
-        "s-dialog-bar inline-flex items-center justify-center whitespace-nowrap rounded-s-pill border border-[var(--s-mat-hairline)] px-5 py-3 text-sm font-semibold text-s-grey-900 shadow-[var(--s-mat-shadow)]",
+        "s-mat-card inline-flex items-center justify-center whitespace-nowrap rounded-s-pill border border-[var(--s-mat-hairline)] px-5 py-3 text-sm font-semibold text-s-grey-900 shadow-[var(--s-mat-shadow)]",
         tone === "danger" && "text-s-danger-text",
         className
       )}

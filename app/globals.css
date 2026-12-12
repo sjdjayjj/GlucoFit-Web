@@ -935,3 +935,138 @@ select.s-field, select.s-select {
   --s-icon: #a7b0c2;
   --s-icon-chevron: #8b94a7;
 }
+
+/* ============================================================
+   第八轮 · 材质一致性：全站只用一套玻璃配方（两档）
+   用户反馈「有的地方透明，有的地方不透明」。第七轮前实测打架的档位：
+   真玻璃卡/顶栏/Dock bodyOpacity 0.10–0.12 清玻璃、CSS 卡 0.58 blur14、
+   瓷砖/分段 0.42 无 blur、输入 0.55、图标钮/次按钮/弹窗条 0.62、
+   图标块/洞察 tint 0.12、Badge 语义色不透明、弹窗体 0.55/frost3 中段过透。
+   收敛为两档，alpha/blur/边框/高光/阴影全站同一配方：
+   · 表面层 --s-mat-surface：内容卡、弹窗体、顶栏、Dock、回顶球、Toast、
+     弹窗页眉/页脚条。浅 rgba(255,255,255,.64) / 深 rgba(23,31,53,.64)，
+     blur(16px) saturate(1.6)。真玻璃面 bodyOpacity/frost 调到同等奶感
+     （顶栏/Dock/Orb 0.52/frost12，弹窗 0.64/frost16 磨砂防透字）。
+   · 控件层 --s-mat-control：瓷砖、面板、输入、分段容器、chips 未选、
+     图标钮、次按钮、空状态。浅 rgba(255,255,255,.40) /
+     深 rgba(46,62,98,.52)，同 blur/边框/高光，只比表面层透一档。
+   · 语义 tint（accent/green/orange/red-soft、洞察、图标块、Badge）不是
+     第三档：color-mix 把色相混进控件层同 alpha（浅 .40 / 深 .52），
+     只是控件层的染色版，透明感与中性控件一致。
+   内容卡（含四张主卡）统一走 CSS 表面材质；真玻璃只留控制层
+   （顶栏/Dock/弹窗/回顶球，符合 skill：玻璃是控制层不是内容层），
+   玻璃面常驻 3 + 弹窗 1，远在 ≤8 预算内。
+   ============================================================ */
+:root {
+  --s-mat-surface: rgba(255, 255, 255, 0.64);
+  --s-mat-control: rgba(255, 255, 255, 0.4);
+  --s-mat-blur: blur(16px) saturate(1.6);
+  /* 旧 token 全部指向两档，不再各行其是 */
+  --s-mat-card: var(--s-mat-surface);
+  --s-mat-panel: var(--s-mat-control);
+  --s-mat-panel-strong: var(--s-mat-control);
+  --s-mat-input: var(--s-mat-control);
+  /* 语义 tint = 控件层染色版（同 alpha） */
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #3563e8 26%, #ffffff) 40%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #3d8b1e 26%, #ffffff) 40%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #d97706 26%, #ffffff) 40%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #c62f27 26%, #ffffff) 40%, transparent);
+  --s-accent-soft: var(--s-tint-accent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #3563e8 42%, #ffffff) 52%, transparent);
+  --s-green-soft: var(--s-tint-green);
+  --s-orange-soft: var(--s-tint-orange);
+  --s-red-soft: var(--s-tint-red);
+}
+.dark {
+  --s-mat-surface: rgba(23, 31, 53, 0.64);
+  --s-mat-control: rgba(46, 62, 98, 0.52);
+  --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 34%, #232f4d) 52%, transparent);
+  --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 34%, #232f4d) 52%, transparent);
+  --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 34%, #232f4d) 52%, transparent);
+  --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 34%, #232f4d) 52%, transparent);
+  --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 48%, #232f4d) 62%, transparent);
+}
+
+/* 浅色氛围加强：半透明材质处处看得出透，不再有的透有的像实色 */
+body {
+  background-color: #e8edf7;
+  background-image:
+    radial-gradient(900px 520px at 12% -80px, rgba(53, 99, 232, 0.32), transparent 65%),
+    radial-gradient(820px 520px at 88% 6%, rgba(14, 124, 134, 0.22), transparent 65%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(124, 92, 214, 0.2), transparent 65%),
+    linear-gradient(180deg, #f2f5fb 0%, #e2e9f6 100%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(900px 520px at 12% -80px, rgba(53, 99, 232, 0.42), transparent 65%),
+    radial-gradient(820px 520px at 88% 6%, rgba(14, 124, 134, 0.28), transparent 65%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(124, 92, 214, 0.3), transparent 65%),
+    linear-gradient(180deg, #0d1428 0%, #090e1c 100%);
+  background-attachment: fixed;
+}
+
+@layer utilities {
+  /* 表面层 */
+  .s-mat-card {
+    background: var(--s-mat-surface);
+    backdrop-filter: var(--s-mat-blur);
+    -webkit-backdrop-filter: var(--s-mat-blur);
+  }
+  /* 弹窗页眉/页脚条 = 表面层整条（与弹窗体同配方，不再斑块/透字） */
+  .s-dialog-bar {
+    background: var(--s-mat-surface);
+    backdrop-filter: var(--s-mat-blur);
+    -webkit-backdrop-filter: var(--s-mat-blur);
+  }
+  .dark .s-dialog-bar { background: var(--s-mat-surface); }
+  /* 控件层：同 blur/边框/高光，只透一档 */
+  .s-tile, .s-panel-white, .s-panel-grey, .s-seg, .s-chip-btn,
+  .s-field, .s-icon-btn, .s-btn-secondary, .s-empty {
+    background: var(--s-mat-control);
+    backdrop-filter: var(--s-mat-blur);
+    -webkit-backdrop-filter: var(--s-mat-blur);
+  }
+  .s-panel-blue { background: var(--s-tint-accent); }
+  .s-panel-yellow { background: var(--s-tint-orange); }
+  .s-icon-tile, .s-empty-icon { background: var(--s-tint-accent); }
+  .s-insight { background: var(--s-tint-accent); }
+  .s-insight-green { background: var(--s-tint-green); }
+  .s-insight-orange { background: var(--s-tint-orange); }
+  .s-insight-red { background: var(--s-tint-red); }
+  /* 旧实色底座并入表面层 */
+  .glass { background: var(--s-mat-surface); }
+  .skeleton-sheen {
+    background: linear-gradient(100deg, var(--s-mat-control) 40%, var(--s-mat-surface) 50%, var(--s-mat-control) 60%);
+    background-size: 200% 100%;
+    opacity: 1;
+  }
+}
+
+/* 减弱透明度：两档一起退回不透明 */
+@media (prefers-reduced-transparency: reduce) {
+  .s-mat-card, .s-tile, .s-panel-white, .s-panel-grey, .s-dialog-bar,
+  .s-seg, .s-chip-btn, .s-field, .s-icon-btn, .s-btn-secondary, .s-empty,
+  .s-insight, .s-icon-tile {
+    background: var(--s-white);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  body, .dark body { background-image: none; }
+}
+
+/* 第八轮修正：弹窗页眉/页脚条不再叠第二层表面（双层 alpha 会形成白斑块），
+   弹窗体本身已是表面层磨砂（frost16 + 高 bodyOpacity 抵消遮罩压暗），
+   条只保留同 blur 衬底（移动端吸顶/吸底时滚动内容在条下被磨砂）+ 发丝线，
+   整条与弹窗体同色无斑块。Toast 已改走 .s-mat-card 表面层。 */
+@layer utilities {
+  .s-dialog-bar, .dark .s-dialog-bar {
+    background: transparent;
+    backdrop-filter: var(--s-mat-blur);
+    -webkit-backdrop-filter: var(--s-mat-blur);
+  }
+  /* tint 控件同 blur 配方 */
+  .s-icon-tile, .s-empty-icon, .s-insight, .s-panel-blue, .s-panel-yellow {
+    backdrop-filter: var(--s-mat-blur);
+    -webkit-backdrop-filter: var(--s-mat-blur);
+  }
+}

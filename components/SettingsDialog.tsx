@@ -351,11 +351,13 @@ export function SettingsDialog({
               </div>
 
               <div className="border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3">
                   <div className="min-w-0 space-y-1.5">
                     <Label htmlFor="ai-model">文本模型 *</Label>
                     <Input
                       id="ai-model"
+                      className="text-[13px]"
+                      title={form.model}
                       placeholder="gpt-4o-mini / deepseek-chat"
                       list="ai-model-options"
                       value={form.model}
@@ -366,6 +368,8 @@ export function SettingsDialog({
                     <Label htmlFor="ai-vision-model">视觉模型</Label>
                     <Input
                       id="ai-vision-model"
+                      className="text-[13px]"
+                      title={form.visionModel}
                       placeholder="gpt-4o / qwen-vl-max"
                       list="ai-model-options"
                       value={form.visionModel}

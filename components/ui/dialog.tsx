@@ -5,24 +5,9 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { GlassSurface } from "@pavlonekrasov/liquid-glass-web";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useIsNarrow } from "@/lib/chart-theme";
+import { useIsDark } from "@/lib/use-is-dark";
 import { cn } from "@/lib/utils";
 
-/** 当前是否深色主题：跟随 <html class="dark">（主题切换即时生效）。 */
-function useIsDark(): boolean {
-  const [isDark, setIsDark] = React.useState(false);
-  React.useEffect(() => {
-    const update = () =>
-      setIsDark(document.documentElement.classList.contains("dark"));
-    update();
-    const obs = new MutationObserver(update);
-    obs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    return () => obs.disconnect();
-  }, []);
-  return isDark;
-}
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
@@ -167,16 +152,18 @@ const DialogContent = React.forwardRef<
             表单输入框等内容本身保持实色。 */}
         <GlassSurface
           variant="regular"
-          adaptiveContrast
+          applyScrim={false}
           interactive={false}
           radius={narrow ? "28px 28px 0px 0px" : 24}
           refraction={1.2}
-          frost={3}
+          frost={16}
           optics={{
-            tintColor: isDark ? "#0e121c" : "#ffffff",
-            bodyOpacity: isDark ? 0.28 : 0.55,
-            edgeRingAlpha: 0.25,
-            specular: 0.85,
+            tintColor: isDark ? "#171f35" : "#ffffff",
+            bodyOpacity: isDark ? 0.78 : 0.85,
+            edgeRingAlpha: 0.35,
+            specular: 0.9,
+            foreground: isDark ? "light" : "dark",
+            shadeAlpha: 0.06,
           }}
           className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-s-grey-900 sm:p-6 sm:pb-6"
         >

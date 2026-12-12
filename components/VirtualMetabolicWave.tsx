@@ -209,7 +209,7 @@ export function VirtualMetabolicWave() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--s-mat-hairline)" vertical={false} />
               <XAxis
                 dataKey="time"
-                tick={{ fontSize: 11, fill: "var(--s-grey-700)" }}
+                tick={{ fontSize: 11, fill: "var(--s-grey-800)" }}
                 tickLine={false}
                 axisLine={false}
                 interval="preserveStartEnd"
@@ -219,7 +219,7 @@ export function VirtualMetabolicWave() {
                 yAxisId="glucose"
                 domain={[60, 190]}
                 width={narrow ? 34 : 60}
-                tick={{ fontSize: 11, fill: "var(--s-grey-700)" }}
+                tick={{ fontSize: 11, fill: "var(--s-grey-800)" }}
                 tickLine={false}
                 axisLine={false}
                 />
@@ -228,7 +228,7 @@ export function VirtualMetabolicWave() {
                 orientation="right"
                 domain={[0, 100]}
                 width={narrow ? 18 : 60}
-                tick={narrow ? false : { fontSize: 11, fill: "var(--s-grey-700)" }}
+                tick={narrow ? false : { fontSize: 11, fill: "var(--s-grey-800)" }}
                 tickLine={false}
                 axisLine={false}
                 interval="preserveStartEnd"
@@ -276,7 +276,7 @@ export function VirtualMetabolicWave() {
                 x={nearestTick(nowMinutes)}
                 stroke="var(--s-grey-700)"
                 strokeOpacity={0.55}
-                label={{ value: "现在", fill: "var(--s-grey-700)", fontSize: 11, position: "top" }}
+                label={{ value: "现在", fill: "var(--s-grey-800)", fontSize: 11, position: "top" }}
               />
               {/* 预测区间底色 */}
               <ReferenceArea

@@ -15,7 +15,7 @@ import {
 const PROTOCOL_OPTIONS = ["16:8", "14:10", "12:12"] as const;
 const START_HOUR_OPTIONS = [8, 9, 10, 11, 12];
 
-const RING_RADIUS = 42;
+const RING_RADIUS = 52;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 function fmtCountdown(ms: number): string {
@@ -109,23 +109,23 @@ export function FastingTracker() {
       <CardContent className="flex flex-1 flex-col items-center justify-center gap-1.5">
         {/* 进度环 */}
         <div className="relative">
-          <svg width={120} height={120} viewBox="0 0 120 120" className="-rotate-90">
+          <svg width={128} height={128} viewBox="0 0 128 128" className="-rotate-90">
             {/* 环语言与能量卡一致：浅色轨道 + accent 弧 + 圆角端点，线宽 9 */}
             <circle
-              cx="60"
-              cy="60"
+              cx="64"
+              cy="64"
               r={RING_RADIUS}
               fill="none"
-              strokeWidth={9}
+              strokeWidth={10}
               strokeLinecap="round"
               style={{ stroke: "var(--s-ring-track)" }}
             />
             <circle
-              cx="60"
-              cy="60"
+              cx="64"
+              cy="64"
               r={RING_RADIUS}
               fill="none"
-              strokeWidth={9}
+              strokeWidth={10}
               strokeLinecap="round"
               strokeDasharray={RING_CIRCUMFERENCE}
               strokeDashoffset={RING_CIRCUMFERENCE * (1 - progress)}
@@ -134,14 +134,14 @@ export function FastingTracker() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {phase.eating ? (
-              <SIcon name="utensils" size={20} className="text-s-orange" />
+              <SIcon name="utensils" size={20} className="text-s-accent-text" />
             ) : (
               <SIcon name="waves" size={20} className="text-s-accent-text" />
             )}
             {/* 环中心文字：两行排布 + 限宽，避免 10 个字一排贴到圆环弧线（第三轮） */}
             <div
               className={cn(
-                "mt-1 max-w-[92px] px-2 text-center text-[11px] font-semibold leading-tight tracking-wide",
+                "mt-1 max-w-[100px] px-2 text-center text-[11px] font-semibold leading-tight tracking-wide",
                 phase.eating ? "text-s-grey-700" : "text-s-accent-text"
               )}
             >

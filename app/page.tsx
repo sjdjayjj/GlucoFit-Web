@@ -9,6 +9,7 @@ import {
 import type { ResolvedGlassTier } from "@pavlonekrasov/liquid-glass-web";
 import dynamic from "next/dynamic";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
+import { useIsDark } from "@/lib/use-is-dark";
 import { AIDiagnosisCard } from "@/components/AIDiagnosisCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthModal } from "@/components/AuthModal";
@@ -80,6 +81,7 @@ const glassOverlay = (tier: ResolvedGlassTier | null): CSSProperties => ({
 });
 
 export default function Home() {
+  const isDark = useIsDark();
   const [mounted, setMounted] = useState(false);
   const [bodyDialogOpen, setBodyDialogOpen] = useState(false);
   const [mealDialogOpen, setMealDialogOpen] = useState(false);
@@ -252,7 +254,7 @@ export default function Home() {
   // 回退到 svg-content（Tier 2），所以强制该偏好是跨浏览器安全的。
   // 等上游修好 Tier 0 的背景/滚动问题后，可再改回 "auto"。
   return (
-    <GlassStage engine="svg-backdrop" onTierChange={setGlassTier}>
+    <GlassStage engine="svg-backdrop" adaptiveContrast={false} onTierChange={setGlassTier}>
       <div className="relative min-h-dvh">
       {/* 顶部氛围光（第三轮，第四轮加强）：一层蓝色光晕，只在页面顶部约 480px，
           给静止的顶栏玻璃一点可折射的内容变化；随页面滚动，不影响可读性 */}
@@ -336,7 +338,7 @@ export default function Home() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[11px] leading-relaxed text-s-grey-700 sm:text-xs">
+        <p className="mt-6 text-center text-xs leading-relaxed text-s-grey-800">
           控糖理念：进食顺序 蔬菜 → 蛋白脂肪 → 慢碳 · 餐后 30 分钟内激活肌肉泵（散步 / 提踵）· 热量赤字 300-500 kcal · 关注脂肪量下降与蛋白质量维持
         </p>
       </main>
@@ -404,11 +406,11 @@ export default function Home() {
                 栏下滑过时才看得见。 */}
             <GlassSurface
               variant="regular"
-              adaptiveContrast
+              applyScrim={false}
               radius={0}
-              refraction={1.3}
-              frost={2}
-              optics={{ bodyOpacity: 0.1, edgeRingAlpha: 0.45, specular: 1.0 }}
+              refraction={1.25}
+              frost={12}
+              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.45, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
             >
               <div className="glass-topbar">
               <AppBar
@@ -421,7 +423,7 @@ export default function Home() {
                 }
                 actions={
                   <>
-                    <div className="hidden items-center gap-1.5 text-xs tabular text-s-grey-700 lg:flex">
+                    <div className="hidden h-[38px] items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-control)] px-3.5 text-xs tabular text-s-grey-800 shadow-[var(--s-mat-highlight)] backdrop-blur-[16px] backdrop-saturate-[1.6] lg:flex">
                       <SIcon name="calendar" size={16} className="text-s-icon" />
                       <span className="whitespace-nowrap">{todayLabel}</span>
                     </div>
