@@ -31,8 +31,9 @@ export function Segmented({
   return (
     <div
       role="tablist"
+        data-variant={variant}
       className={cn(
-        "inline-flex h-[30px] items-center rounded-s-md border-s-xs border-s-grey-400 bg-s-grey-100 p-[2px]",
+        "s-seg",
         className
       )}
     >
@@ -45,14 +46,8 @@ export function Segmented({
             role="tab"
             aria-selected={selected}
             onClick={() => onChange(option.value)}
-            className={cn(
-              "flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-s-segment px-3 text-sm font-bold",
-              selected
-                ? variant === "blue"
-                  ? "s-grad-segment border-s-xs border-s-segment-border text-white"
-                  : "bg-s-segment-selected text-white shadow-s-inset-tab"
-                : "text-s-grey-800 active:text-s-grey-900"
-            )}
+            data-selected={selected}
+            className={cn("s-seg-item flex-1 whitespace-nowrap")}
           >
             {option.label}
           </button>

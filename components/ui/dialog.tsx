@@ -152,7 +152,7 @@ const DialogContent = React.forwardRef<
           // 视觉面板由内嵌的 GlassSurface 提供。
           "fixed inset-x-0 bottom-[var(--sheet-bottom)] z-50 mx-auto flex max-h-[var(--sheet-max-h)] w-full flex-col overscroll-contain duration-200 [--sheet-bottom:0px] [--sheet-max-h:85svh]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-[100%] data-[state=closed]:slide-out-to-bottom-[100%]",
-          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[368px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
+          "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:max-h-[85vh] sm:w-[520px] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:zoom-in-90 sm:data-[state=closed]:zoom-out-90",
           className
         )}
         {...props}
@@ -169,7 +169,7 @@ const DialogContent = React.forwardRef<
           variant="regular"
           adaptiveContrast
           interactive={false}
-          radius={narrow ? "20px 20px 0px 0px" : 12}
+          radius={narrow ? "28px 28px 0px 0px" : 24}
           refraction={1.2}
           frost={3}
           optics={{
@@ -182,7 +182,7 @@ const DialogContent = React.forwardRef<
         >
           {children}
         </GlassSurface>
-        <DialogPrimitive.Close className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center text-s-icon focus:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 disabled:pointer-events-none active:opacity-60 sm:right-4 sm:top-4">
+        <DialogPrimitive.Close className="s-icon-btn absolute right-3 top-3 z-20 hit-target focus:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 disabled:pointer-events-none sm:right-4 sm:top-4">
           <SIcon name="close" size={18} />
           <span className="sr-only">关闭</span>
         </DialogPrimitive.Close>
@@ -199,9 +199,9 @@ const DialogHeader = ({
   <div
     className={cn(
       // 移动端：标题区吸顶，长表单滚动时标题常驻（底色透明，玻璃面提供底座）
-      "relative top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet bg-transparent px-5 text-center",
-      "[&>h2]:-mx-5 [&>h2]:flex [&>h2]:h-12 [&>h2]:items-center [&>h2]:justify-center [&>h2]:border-b [&>h2]:border-s-grey-200 [&>h2]:px-5 [&>h2]:text-center [&>h2+p]:pb-3",
-      "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:bg-transparent sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
+      "s-dialog-bar relative top-0 z-10 -mx-5 -mt-5 flex shrink-0 flex-col justify-center rounded-t-s-sheet px-5 text-center",
+      "[&>h2]:-mx-5 [&>h2]:flex [&>h2]:min-h-14 [&>h2]:items-center [&>h2]:justify-center [&>h2]:border-b [&>h2]:border-[var(--s-mat-hairline)] [&>h2]:px-12 [&>h2]:py-2 [&>h2]:text-center [&>h2+p]:pb-3",
+      "sm:static sm:-mx-6 sm:-mt-6 sm:rounded-t-s-dialog sm:px-6 sm:[&>h2]:-mx-6 sm:[&>h2]:px-6",
       className
     )}
     {...props}
@@ -216,8 +216,8 @@ const DialogFooter = ({
   <div
     className={cn(
       // 移动端：操作区吸底（负外边距盖住弹窗内边距，视觉尺寸不变；底色透明）
-      "relative bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] shrink-0 flex-col-reverse justify-center gap-2 rounded-b-none border-t border-s-grey-200 bg-transparent px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
-      "sm:static sm:-mx-6 sm:-mb-6 sm:min-h-[54px] sm:flex-row sm:items-center sm:justify-end sm:rounded-b-s-dialog sm:px-6 sm:pb-3 sm:pt-0",
+      "s-dialog-bar relative bottom-0 z-10 -mx-5 -mb-5 flex min-h-[54px] shrink-0 flex-col-reverse justify-center gap-2 rounded-b-none border-t border-[var(--s-mat-hairline)] px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3",
+      "sm:static sm:-mx-6 sm:-mb-6 sm:min-h-[64px] sm:flex-row sm:items-center sm:justify-end sm:rounded-b-s-dialog sm:px-6 sm:pb-4 sm:pt-3",
       className
     )}
     {...props}
@@ -246,7 +246,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-[18px] font-bold leading-snug text-s-grey-800",
+      "text-lg font-bold leading-snug tracking-tight text-s-grey-900",
       className
     )}
     {...props}
@@ -261,7 +261,7 @@ const DialogDescription = React.forwardRef<
   <DialogPrimitive.Description
     ref={ref}
     className={cn(
-      "text-[16px] leading-6 text-s-grey-700",
+      "text-sm leading-6 text-s-grey-700",
       className
     )}
     {...props}

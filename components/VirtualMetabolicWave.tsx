@@ -6,7 +6,6 @@ import {
   Area,
   CartesianGrid,
   ComposedChart,
-  Legend,
   Line,
   ReferenceArea,
   ReferenceLine,
@@ -15,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { useGlucoFitStore } from "@/lib/storage";
@@ -40,8 +39,8 @@ import {
  * 依据当日打卡推演 24h 血糖与胰岛素双波浪潮汐曲线，
  * 未来 3h 为预测虚线；冲高期提供一键「餐后运动削峰」急救。
  *
- * v5 视觉：白卡底座（Argon）+ Oura 式白卡内嵌深色图表面板，
- * 图内配色（sky 血糖潮 / violet 胰岛素潮）保持深色面板语境不变。
+ * 第七轮视觉：玻璃卡 + 半透明图表面板（.s-tile，深色不纯黑）；
+ * 血糖 accent 蓝实线 / 胰岛素 violet 细线 / 预测虚线更淡，三者可区分。
  */
 export function VirtualMetabolicWave() {
   const mealLogs = useGlucoFitStore((s) => s.mealLogs);
@@ -117,31 +116,27 @@ export function VirtualMetabolicWave() {
 
   const levelDot =
     currentLevel.glucoseLevel === "spike"
-      ? "bg-s-red-icon"
+      ? "bg-[var(--s-red)]"
       : currentLevel.glucoseLevel === "crash"
-        ? "bg-s-chip-yellow-text"
+        ? "bg-s-orange"
         : currentLevel.glucoseLevel === "moderate"
-          ? "bg-s-blue-300"
-          : "bg-s-grey-600";
+          ? "bg-s-accent"
+          : "bg-s-green";
 
-  // 主数据卡片玻璃化：外壳用 GlassCard（玻璃面），图表仍在实色白底面板内，
-  // 密集图表本身保持实色、可读不受影响。
+  // 主数据卡片玻璃化：外壳用 GlassCard（玻璃面），图表在半透明瓷砖面板内。
   return (
     <GlassCard className="relative overflow-hidden">
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-2 space-y-0 pb-2">
         <div className="flex items-start gap-3">
-          <div
-            aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-lg bg-s-blue-100 text-s-info-text"
-          >
-            <SIcon name="waves" size={16} />
+          <div aria-hidden className="s-icon-tile mt-0.5">
+            <SIcon name="waves" size={18} />
           </div>
           <div className="space-y-1">
             <CardTitle>代谢数字孪生 · 血糖/胰岛素潮汐</CardTitle>
             <CardDescription>虚拟 CGM 实时推演 · 未来 3 小时预测（虚线）</CardDescription>
           </div>
         </div>
-        <div className="s-panel-grey flex items-center gap-1.5 rounded-full border-s-xs border-s-grey-200 px-2.5 py-1 text-[11px] font-medium text-s-grey-700">
+        <div className="flex items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-panel)] px-2.5 py-1 text-[11px] font-medium text-s-grey-700 shadow-[var(--s-mat-highlight)]">
           <span
             className={cn(
               "h-1.5 w-1.5 rounded-full",
@@ -149,7 +144,7 @@ export function VirtualMetabolicWave() {
               currentLevel.glucoseLevel === "spike" && "animate-pulse"
             )}
           />
-          <SIcon name="activity" size={16} />
+          <SIcon name="activity" size={14} className="text-s-accent-text" />
           当前 {nowLabel} · {levelLabel(currentLevel.glucoseLevel)}
         </div>
       </CardHeader>
@@ -157,8 +152,8 @@ export function VirtualMetabolicWave() {
       <CardContent className="space-y-2">
         {/* 反应性低血糖提前预警 */}
         {projectedCrash && (
-          <div className="flex items-start gap-2 rounded-s-md border-s-xs border-s-warning-border bg-s-warning-bg p-2.5 text-xs text-s-warning-text">
-            <SIcon name="alarm" size={16} className="mt-0.5 shrink-0" />
+          <div className="s-insight s-insight-orange">
+            <SIcon name="alarm" size={16} className="mt-0.5 shrink-0 text-s-orange" />
             <span>
               <span className="font-semibold">提前预警：</span>
               预计 {projectedCrash.time}（约 {Math.round(projectedCrash.minutesUntil)} 分钟后）迎来反应性低血糖深谷，
@@ -169,24 +164,25 @@ export function VirtualMetabolicWave() {
 
         {/* 餐后急救纠偏：冲高期动态脉冲按钮 */}
         {activeSpike && (
-          <div className="flex flex-col gap-2 rounded-s-md border-s-xs border-s-danger-border bg-s-danger-bg p-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-2 text-xs text-s-danger-text">
-              <SIcon name="warning" size={16} className="mt-0.5 shrink-0 animate-pulse" />
+          <div className="s-insight s-insight-red flex-wrap">
+            <div className="flex min-w-0 flex-1 items-start gap-2">
+              <SIcon name="warning" size={16} className="mt-0.5 shrink-0 animate-pulse text-[var(--s-red)]" />
               <span>
                 <span className="font-semibold">血糖冲高进行中</span>
                 （{activeSpike.foodSummary || "本餐"}）：立即激活肌肉泵可快速消耗血糖、削峰约 35%。
               </span>
             </div>
             {rescued === activeSpike.id ? (
-              <span className="flex shrink-0 items-center gap-1 rounded-full border-s-xs border-s-chip-blue-border bg-s-chip-blue-bg px-3 py-1.5 text-xs font-semibold text-s-info-text">
+              <span className="flex shrink-0 items-center gap-1 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-green-soft)] px-3 py-1.5 text-xs font-semibold text-s-success-text">
                 <SIcon name="check-circle" size={16} />
                 已削峰 · 曲线压平中
               </span>
             ) : (
               <Button
                 size="sm"
+                variant="destructive"
                 onClick={handleRescue}
-                className="shrink-0 animate-pulse border-s-md border-s-red-border-strong text-white s-grad-danger"
+                className="shrink-0 animate-pulse"
               >
                 <SIcon name="zap" size={16} />
                 开启 15 分钟提踵/快走 · 削峰 35%
@@ -195,25 +191,25 @@ export function VirtualMetabolicWave() {
           </div>
         )}
 
-        {/* 双波浪潮汐图：图表区用半透明面板（第三轮），透出一点玻璃纵深；图表本身保持实色刻度/线条，可读不受影响 */}
-        <div className="s-panel-white rounded-s-lg border-s-sm border-s-grey-200 p-2 pt-2">
+        {/* 双波浪潮汐图：半透明瓷砖面板（.s-tile，16 圆角），深色不纯黑 */}
+        <div className="s-tile p-1.5">
           <div className="h-[180px] sm:h-[184px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 4, right: narrow ? 0 : 6, bottom: 0, left: narrow ? -8 : -18 }}>
               <defs>
                 <linearGradient id="glucoseFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={chartTheme.series.blue} stopOpacity={0.18} />
-                  <stop offset="100%" stopColor={chartTheme.series.blue} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="var(--s-accent)" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="var(--s-accent)" stopOpacity={0.02} />
                 </linearGradient>
                 <linearGradient id="insulinFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={chartTheme.series.blueLight} stopOpacity={0.18} />
-                  <stop offset="100%" stopColor={chartTheme.series.blueLight} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="var(--s-violet)" stopOpacity={0.14} />
+                  <stop offset="100%" stopColor="var(--s-violet)" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--s-mat-hairline)" vertical={false} />
               <XAxis
                 dataKey="time"
-                tick={{ fontSize: 10, fill: chartTheme.axis }}
+                tick={{ fontSize: 11, fill: "var(--s-grey-700)" }}
                 tickLine={false}
                 axisLine={false}
                 interval="preserveStartEnd"
@@ -223,7 +219,7 @@ export function VirtualMetabolicWave() {
                 yAxisId="glucose"
                 domain={[60, 190]}
                 width={narrow ? 34 : 60}
-                tick={{ fontSize: 10, fill: chartTheme.axis }}
+                tick={{ fontSize: 11, fill: "var(--s-grey-700)" }}
                 tickLine={false}
                 axisLine={false}
                 />
@@ -232,7 +228,7 @@ export function VirtualMetabolicWave() {
                 orientation="right"
                 domain={[0, 100]}
                 width={narrow ? 18 : 60}
-                tick={narrow ? false : { fontSize: 10, fill: chartTheme.axis }}
+                tick={narrow ? false : { fontSize: 11, fill: "var(--s-grey-700)" }}
                 tickLine={false}
                 axisLine={false}
                 interval="preserveStartEnd"
@@ -250,45 +246,44 @@ export function VirtualMetabolicWave() {
                   return [`${value} / 100`, name];
                 }}
               />
-              <Legend
-                formatter={(value: string) => value}
-                wrapperStyle={{ fontSize: 12, color: chartTheme.legend }}
-              />
               {/* 冲高警戒线（红）与 crash 深谷线（黄）参照线 */}
               <ReferenceLine
                 yAxisId="glucose"
                 y={SPIKE_THRESHOLD}
-                stroke={chartTheme.series.red}
+                stroke="var(--s-red)"
+                strokeWidth={1.5}
                 strokeDasharray="4 4"
-                strokeOpacity={0.9}
+                strokeOpacity={0.85}
               />
               <ReferenceLine
                 yAxisId="glucose"
                 y={CRASH_THRESHOLD}
-                stroke={chartTheme.series.yellow}
+                stroke="var(--s-orange)"
+                strokeWidth={1.5}
                 strokeDasharray="4 4"
-                strokeOpacity={0.9}
+                strokeOpacity={0.85}
               />
               <ReferenceLine
                 yAxisId="glucose"
                 y={GLUCOSE_BASELINE}
-                stroke={chartTheme.series.blueLight}
-                strokeOpacity={0.5}
+                stroke="var(--s-accent)"
+                strokeDasharray="2 4"
+                strokeOpacity={0.35}
               />
               {/* 当前时刻分界 */}
               <ReferenceLine
                 yAxisId="glucose"
                 x={nearestTick(nowMinutes)}
-                stroke={chartTheme.series.grey}
-                strokeOpacity={0.5}
-                label={{ value: "现在", fill: chartTheme.axis, fontSize: 10, position: "top" }}
+                stroke="var(--s-grey-700)"
+                strokeOpacity={0.55}
+                label={{ value: "现在", fill: "var(--s-grey-700)", fontSize: 11, position: "top" }}
               />
               {/* 预测区间底色 */}
               <ReferenceArea
                 yAxisId="glucose"
                 x1={nearestTick(nowMinutes)}
                 x2="24:00"
-                fill={chartTheme.series.blue}
+                fill="var(--s-accent)"
                 fillOpacity={0.05}
               />
               {/* 胰岛素水位（次级潮：历史实线 + 预测虚线） */}
@@ -297,8 +292,8 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="insulinPast"
                 name="胰岛素水位"
-                stroke={chartTheme.series.blueLight}
-                strokeWidth={2}
+                stroke="var(--s-violet)"
+                strokeWidth={1.75}
                 fill="url(#insulinFill)"
                 connectNulls={false}
                 dot={false}
@@ -309,9 +304,10 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="insulinFuture"
                 name="胰岛素预测"
-                stroke={chartTheme.series.blueLight}
-                strokeWidth={2}
+                stroke="var(--s-violet)"
+                strokeWidth={1.5}
                 strokeDasharray="4 4"
+                strokeOpacity={0.55}
                 fill="none"
                 connectNulls={false}
                 dot={false}
@@ -323,8 +319,8 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="glucosePast"
                 name="虚拟血糖"
-                stroke={chartTheme.series.blue}
-                strokeWidth={2}
+                stroke="var(--s-accent)"
+                strokeWidth={2.5}
                 fill="url(#glucoseFill)"
                 connectNulls={false}
                 dot={false}
@@ -335,10 +331,10 @@ export function VirtualMetabolicWave() {
                 type="monotone"
                 dataKey="glucoseFuture"
                 name="血糖预测"
-                stroke={chartTheme.series.blue}
+                stroke="var(--s-accent)"
                 strokeWidth={2}
-                strokeDasharray="4 4"
-                strokeOpacity={0.85}
+                strokeDasharray="5 4"
+                strokeOpacity={0.55}
                 dot={false}
                 connectNulls={false}
                 isAnimationActive={false}
@@ -346,33 +342,37 @@ export function VirtualMetabolicWave() {
             </ComposedChart>
           </ResponsiveContainer>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-2 pb-1 text-[10px] text-s-grey-700">
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-s-blue-300" /> 血糖 (mg/dL) · 蓝潮
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-s-blue-200" /> 胰岛素水位 · 浅蓝潮
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-s-red-icon" /> 140 冲高线
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-sm bg-s-chip-yellow-text" /> 78 深谷线
-            </span>
+          {/* 图例四项：统一胶囊形态（静态 chips，线样色标与曲线一一对应） */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 px-1 pb-0.5 pt-1">
+            {[
+              { label: "血糖 mg/dL · 蓝潮", swatch: "bg-s-accent" },
+              { label: "胰岛素水位 · 紫潮", swatch: "bg-s-violet" },
+              { label: "140 冲高线", swatch: "bg-[var(--s-red)]" },
+              { label: "78 深谷线", swatch: "bg-s-orange" },
+            ].map((item) => (
+              <span
+                key={item.label}
+                className="inline-flex items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-panel)] px-2.5 py-1 text-[11px] font-medium text-s-grey-700 shadow-[var(--s-mat-highlight)]"
+              >
+                <span className={cn("h-[3px] w-3.5 shrink-0 rounded-s-pill", item.swatch)} />
+                {item.label}
+              </span>
+            ))}
           </div>
         </div>
 
         {todayMeals.length === 0 && (
-          <p className="text-center text-xs text-s-grey-700">
-            今日尚无打卡，当前为空腹燃脂基线。打卡第一餐后，曲线将实时推演你的代谢潮汐。
-          </p>
+          <div className="s-insight">
+            <SIcon name="info" size={16} className="mt-0.5 shrink-0 text-s-accent-text" />
+            <span>今日尚无打卡，当前为空腹燃脂基线。打卡第一餐后，曲线将实时推演你的代谢潮汐。</span>
+          </div>
         )}
 
         {activeSpike && rescued === activeSpike.id && (
-          <p className={cn("flex items-center justify-center gap-1 text-xs text-s-info-text")}>
-            <SIcon name="footprints" size={16} />
-            GLUT4 已激活，血糖正被肌肉非胰岛素依赖摄取，预计 30 分钟内回落至燃脂区。
-          </p>
+          <div className="s-insight s-insight-green">
+            <SIcon name="footprints" size={16} className="mt-0.5 shrink-0 text-s-success-text" />
+            <span>GLUT4 已激活，血糖正被肌肉非胰岛素依赖摄取，预计 30 分钟内回落至燃脂区。</span>
+          </div>
         )}
       </CardContent>
     </GlassCard>

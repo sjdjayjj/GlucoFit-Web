@@ -76,7 +76,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       title={label}
       aria-label={label}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200",
+        "s-icon-btn hit-target focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200",
         className
       )}
     >

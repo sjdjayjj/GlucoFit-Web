@@ -75,9 +75,9 @@ export function CravingSosDialog({
           <DialogTitle className="flex items-center gap-2.5">
             <span
               aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-danger-bg text-s-danger-text"
+              className="s-icon-tile bg-[var(--s-red-soft)] text-s-danger-text"
             >
-              <SIcon name="lightbulb" size={16} />
+              <SIcon name="lightbulb" size={20} />
             </span>
             嘴馋急救
             <Chip
@@ -96,9 +96,9 @@ export function CravingSosDialog({
         <DialogBody>
         {step === "triage" && (
           <div className="space-y-4">
-            <div className="rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4 text-sm text-s-grey-800">
+            <div className="s-tile p-4 text-sm text-s-grey-800">
               <div className="mb-2 flex items-center gap-1.5">
-                <SIcon name="brain" size={16} className="shrink-0 text-s-blue-600" />
+                <SIcon name="brain" size={16} className="shrink-0 text-s-accent-text" />
                 <Chip
                   color="blue"
                   tabIndex={-1}
@@ -113,7 +113,7 @@ export function CravingSosDialog({
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="dialog" className="w-full" onClick={() => setStep("fake_hunger")}>
+              <Button className="w-full" onClick={() => setStep("fake_hunger")}>
                 不想吃
               </Button>
               <Button variant="secondary" className="w-full" onClick={() => setStep("real_hunger")}>
@@ -125,9 +125,9 @@ export function CravingSosDialog({
 
         {step === "fake_hunger" && (
           <div className="space-y-4">
-            <div className="break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4 text-sm text-s-grey-800">
+            <div className="break-words s-tile p-4 text-sm text-s-grey-800">
               <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <SIcon name="wind" size={16} className="shrink-0 text-s-blue-600" />
+                <SIcon name="wind" size={16} className="shrink-0 text-s-accent-text" />
                 <span className="font-semibold text-s-grey-900">鉴别结果：</span>
                 <Chip
                   color="grey"
@@ -140,15 +140,15 @@ export function CravingSosDialog({
               <p>这不是身体需要能量，是大脑在索要即时奖赏。执行下方替代处方：</p>
             </div>
 
-            <div className="overflow-hidden rounded-s-md border-s-xs border-s-grey-200 bg-s-white">
-              <div className="divide-y divide-s-grey-200">
+            <div className="s-tile overflow-hidden">
+              <div className="divide-y divide-[color:var(--s-mat-hairline)]">
                 <PrescriptionRow
-                  icon={<SIcon name="coffee" size={16} className="text-s-blue-600" />}
+                  icon={<SIcon name="coffee" size={16} className="text-s-accent-text" />}
                   title="先喝 300ml 气泡水 / 零卡电解质水"
                   desc="胃部机械扩张即可消除约一半假性食欲；想喝甜饮时选零卡电解质水或黑咖啡"
                 />
                 <PrescriptionRow
-                  icon={<SIcon name="carrot" size={16} className="text-s-blue-600" />}
+                  icon={<SIcon name="carrot" size={16} className="text-s-accent-text" />}
                   title="嚼 5 颗巴旦木（约 35 kcal）"
                   desc="咀嚼动作 + 脂肪香气可诱导饱腹信号，给大脑 10 分钟缓冲"
                 />
@@ -156,18 +156,18 @@ export function CravingSosDialog({
             </div>
 
             {/* 60 秒呼吸节律动画 */}
-            <div className="flex flex-col items-center gap-2 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4">
+            <div className="flex flex-col items-center gap-2 s-tile p-4">
               <div className="relative flex h-20 w-20 items-center justify-center">
-                <span className="absolute h-16 w-16 animate-ping rounded-full bg-s-blue-200 opacity-30" />
-                <span className="absolute h-12 w-12 animate-breathe rounded-full bg-s-blue-400 opacity-40" />
-                <SIcon name="wind" size={20} className="text-s-blue-600" />
+                <span className="absolute h-16 w-16 animate-ping rounded-full bg-[var(--s-accent-soft-strong)]" />
+                <span className="absolute h-12 w-12 animate-breathe rounded-full bg-[var(--s-accent-soft)]" />
+                <SIcon name="wind" size={20} className="text-s-accent-text" />
               </div>
               <p className="text-center text-xs text-s-grey-700">
                 60 秒呼吸节律：吸气 4 秒 → 屏息 2 秒 → 缓慢呼气 6 秒，跟随圆圈脉动
               </p>
             </div>
 
-            <Button variant="dialog" className="w-full" onClick={() => setStep("countdown")}>
+            <Button className="w-full" onClick={() => setStep("countdown")}>
               <SIcon name="hourglass" size={16} />
               进入 10 分钟冲动延迟
             </Button>
@@ -176,9 +176,9 @@ export function CravingSosDialog({
 
         {step === "real_hunger" && (
           <div className="space-y-4">
-            <div className="break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4 text-sm text-s-grey-800">
+            <div className="break-words s-tile p-4 text-sm text-s-grey-800">
               <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <SIcon name="fork-knife" size={16} className="shrink-0 text-s-warning-text" />
+                <SIcon name="fork-knife" size={16} className="shrink-0 text-[color:var(--s-orange)]" />
                 <span className="font-semibold text-s-grey-900">鉴别结果：</span>
                 <Chip
                   color="yellow"
@@ -193,21 +193,21 @@ export function CravingSosDialog({
                 正常计入今日进食窗口即可。
               </p>
             </div>
-            <div className="overflow-hidden rounded-s-md border-s-xs border-s-grey-200 bg-s-white">
-              <div className="divide-y divide-s-grey-200">
+            <div className="s-tile overflow-hidden">
+              <div className="divide-y divide-[color:var(--s-mat-hairline)]">
                 <PrescriptionRow
-                  icon={<SIcon name="fork-knife" size={16} className="text-s-warning-text" />}
+                  icon={<SIcon name="fork-knife" size={16} className="text-[color:var(--s-orange)]" />}
                   title="首选：2 个水煮蛋 / 无糖希腊酸奶"
                   desc="蛋白质 20g 内、几乎不升胰岛素，直接关闭饥饿素"
                 />
                 <PrescriptionRow
-                  icon={<SIcon name="carrot" size={16} className="text-s-warning-text" />}
+                  icon={<SIcon name="carrot" size={16} className="text-[color:var(--s-orange)]" />}
                   title="次选：一小把原味坚果 + 黑咖啡"
                   desc="脂肪供能缓释，咖啡因可轻度抑制食欲与提升代谢"
                 />
               </div>
             </div>
-            <Button variant="dialog" className="w-full" onClick={() => onOpenChange(false)}>
+            <Button className="w-full" onClick={() => onOpenChange(false)}>
               <SIcon name="check-circle" size={16} />
               已执行，关闭急救箱
             </Button>
@@ -218,9 +218,9 @@ export function CravingSosDialog({
           <div className="flex flex-col items-center gap-4 py-2">
             <div className="relative flex h-32 w-32 items-center justify-center">
               <svg className="absolute -rotate-90" width={128} height={128}>
-                <circle className="text-s-grey-200" cx="64" cy="64" r="56" fill="none" stroke="currentColor" strokeWidth={8} />
+                <circle className="text-[color:var(--s-ring-track)]" cx="64" cy="64" r="56" fill="none" stroke="currentColor" strokeWidth={8} />
                 <circle
-                  className="text-s-blue-500"
+                  className="text-[color:var(--s-accent)]"
                   cx="64"
                   cy="64"
                   r="56"
@@ -233,7 +233,7 @@ export function CravingSosDialog({
                   style={{ transition: "stroke-dashoffset 1s linear" }}
                 />
               </svg>
-              <span className="text-2xl font-bold tabular-nums tracking-tight text-s-blue-600">
+              <span className="text-2xl font-bold tabular-nums tracking-tight text-s-accent-text">
                 {mm}:{ss}
               </span>
             </div>
@@ -244,7 +244,7 @@ export function CravingSosDialog({
               <span className="font-medium text-s-grey-900">无罪恶感地吃一小份</span>。
             </p>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
               className="w-full sm:w-auto"
               onClick={() => onOpenChange(false)}
@@ -256,9 +256,9 @@ export function CravingSosDialog({
 
         {step === "countdown_done" && (
           <div className="space-y-4">
-            <div className="break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-4 text-sm text-s-grey-800">
+            <div className="break-words s-tile p-4 text-sm text-s-grey-800">
               <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <SIcon name="check-circle" size={16} className="shrink-0 text-s-blue-600" />
+                <SIcon name="check-circle" size={16} className="shrink-0 text-s-accent-text" />
                 <Chip
                   color="blue"
                   tabIndex={-1}
@@ -275,11 +275,10 @@ export function CravingSosDialog({
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="ghost" className="w-full" onClick={() => onOpenChange(false)}>
+              <Button variant="secondary" className="w-full" onClick={() => onOpenChange(false)}>
                 冲动已消退
               </Button>
               <Button
-                variant="dialog"
                 className="w-full"
                 onClick={relaxTomorrowWindow}
                 disabled={adjusted}
@@ -311,7 +310,7 @@ function PrescriptionRow({
 }) {
   return (
     <div className="flex min-h-[56px] min-w-0 items-start gap-3 px-3 py-3">
-      <span className="mt-0.5 shrink-0">{icon}</span>
+      <span className="s-icon-tile shrink-0">{icon}</span>
       <div className="min-w-0">
         <div className="text-sm font-medium text-s-grey-900">{title}</div>
         <div className="mt-0.5 text-xs leading-relaxed text-s-grey-700">{desc}</div>

@@ -166,7 +166,7 @@ export default function Home() {
     // 避免 Zustand persist 在 SSR 水合时产生不匹配
     return (
       <div className="s-page flex min-h-dvh items-center justify-center">
-        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-s-lg border-s-md border-s-blue-500 s-grad-primary text-white">
+        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[20px] s-grad-primary text-white shadow-[0_12px_32px_rgba(53,99,232,0.35)]">
           <SIcon name="activity" size={28} className="text-white" />
         </div>
       </div>
@@ -256,10 +256,10 @@ export default function Home() {
       <div className="relative min-h-dvh">
       {/* 顶部氛围光（第三轮，第四轮加强）：一层蓝色光晕，只在页面顶部约 480px，
           给静止的顶栏玻璃一点可折射的内容变化；随页面滚动，不影响可读性 */}
-      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-x-0 top-0 h-[480px]" />
+      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-0" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto w-full max-w-[1120px] px-3 pb-32 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-28 md:pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)]">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.875rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)]">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
           <div className="mb-2.5 animate-fade-up">
@@ -283,8 +283,8 @@ export default function Home() {
               <CardHeader className="flex-row items-start justify-between space-y-0">
                 <div className="space-y-1.5">
                   <CardTitle className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-s-md bg-s-blue-100 text-s-info-text">
-                      <SIcon name="utensils" size={16} />
+                    <span className="s-icon-tile">
+                      <SIcon name="utensils" size={18} />
                     </span>
                     今日餐食稳糖追踪
                   </CardTitle>
@@ -297,12 +297,13 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex flex-1 flex-col p-0">
                 {todayMeals.length === 0 ? (
-                  <div className="m-5 flex flex-1 flex-col items-center justify-center gap-3 rounded-s-md border-s-xs border-dashed border-s-grey-400 py-10 text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-s-grey-100">
-                      <SIcon name="utensils" size={20} className="text-s-icon" />
+                  <div className="s-empty m-5 flex-1">
+                    <span className="s-empty-icon">
+                      <SIcon name="utensils" size={22} />
                     </span>
-                    <p className="max-w-[260px] text-[13px] leading-relaxed text-s-grey-700">
-                      点击右下角「记饮食」打卡，支持拍照识别与语音快记
+                    <p className="s-empty-title">今日尚无餐食记录</p>
+                    <p className="s-empty-desc">
+                      点击底部「记饮食」打卡，支持拍照识别与语音快记
                     </p>
                   </div>
                 ) : (
@@ -414,8 +415,8 @@ export default function Home() {
                 className="bg-transparent"
                 title="GlucoFit"
                 leading={
-                  <div className="flex h-8 w-8 items-center justify-center rounded-s-md border-s-xs border-s-blue-500 s-grad-primary text-white">
-                    <SIcon name="activity" size={16} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-[12px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
+                    <SIcon name="activity" size={18} />
                   </div>
                 }
                 actions={
@@ -437,7 +438,7 @@ export default function Home() {
                             ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
                             : "同步数据至云端"
                         }
-                        className="hidden h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800 disabled:opacity-40 sm:flex"
+                        className="s-icon-btn hit-target hidden disabled:opacity-40 sm:inline-flex"
                       >
                         {syncing ? (
                           <SIcon name="loader" size={18} className="animate-spin" />
@@ -454,7 +455,7 @@ export default function Home() {
                       aria-label="设置"
                       title="设置"
                       onClick={() => setSettingsOpen(true)}
-                      className="flex h-9 w-9 items-center justify-center rounded-s-md text-s-icon transition-colors duration-s-press active:text-s-grey-800"
+                      className="s-icon-btn hit-target"
                     >
                       <SIcon name="gear" size={18} />
                     </button>
@@ -462,30 +463,28 @@ export default function Home() {
                     {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
                     {user ? (
                       <>
-                        <div className="hidden h-[30px] items-center gap-1 rounded-s-pill border-s-xs border-s-chip-grey-border bg-s-chip-grey-bg pl-3 pr-1 sm:flex">
-                          <span
-                            className="max-w-[140px] truncate text-xs font-medium text-s-grey-700"
-                            title={user.email}
-                          >
-                            {user.email}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label="退出登录"
-                            title="退出登录"
-                            onClick={handleSignOut}
-                            className="flex h-6 w-6 items-center justify-center rounded-full text-s-icon transition-colors duration-s-press active:text-s-grey-800"
-                          >
-                            <SIcon name="sign-in" size={16} className="rotate-180" />
-                          </button>
-                        </div>
+                        <span
+                          className="hidden h-[38px] max-w-[170px] items-center truncate rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-panel-strong)] px-3.5 text-xs font-medium text-s-grey-800 shadow-[var(--s-mat-highlight)] sm:flex"
+                          title={user.email}
+                        >
+                          {user.email}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="退出登录"
+                          title="退出登录"
+                          onClick={handleSignOut}
+                          className="s-icon-btn hit-target hidden hover:!bg-[var(--s-red-soft)] hover:!text-s-danger-text sm:inline-flex"
+                        >
+                          <SIcon name="sign-in" size={18} className="rotate-180" />
+                        </button>
                         <div className="relative sm:hidden">
                           <button
                             type="button"
                             aria-label={`账户 ${user.email}`}
                             aria-expanded={accountMenuOpen}
                             onClick={() => setAccountMenuOpen((v) => !v)}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border-s-xs border-s-grey-400 bg-s-grey-100 text-xs font-bold uppercase text-s-grey-700 active:bg-s-grey-200"
+                            className="s-icon-btn hit-target text-xs font-bold uppercase"
                           >
                             {user.email.trim().charAt(0) || "U"}
                           </button>
@@ -497,13 +496,13 @@ export default function Home() {
                                 className="fixed inset-0 z-40 cursor-default"
                                 onClick={() => setAccountMenuOpen(false)}
                               />
-                              <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-s-md border-s-md border-s-grey-400 bg-s-white p-1.5 shadow-s-card">
+                              <div className="s-mat-card absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-[16px] p-1.5">
                                 <div className="truncate px-2 py-1 text-xs text-s-grey-700" title={user.email}>
                                   {user.email}
                                 </div>
                                 <button
                                   type="button"
-                                  className="flex w-full items-center gap-2 rounded-s-sm px-2 py-2.5 text-[13px] font-medium text-s-grey-800 active:bg-s-grey-200"
+                                  className="flex min-h-11 w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-[13px] font-medium text-s-danger-text hover:bg-[var(--s-red-soft)]"
                                   onClick={() => {
                                     setAccountMenuOpen(false);
                                     void handleSignOut();
@@ -520,7 +519,7 @@ export default function Home() {
                     ) : (
                       <Button
                         size="sm"
-                        className="h-9 px-3"
+                        className="h-[38px] px-4"
                         onClick={() => setAuthOpen(true)}
                         disabled={checking}
                       >

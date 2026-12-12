@@ -186,11 +186,8 @@ export function SettingsDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center justify-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
-            >
-              <SIcon name="gear" size={16} />
+            <span aria-hidden className="s-icon-tile">
+              <SIcon name="gear" size={20} />
             </span>
             设置
           </DialogTitle>
@@ -206,7 +203,7 @@ export function SettingsDialog({
             <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
               代谢初始档案
             </h3>
-            <List>
+            <List className="rounded-2xl border-[color:var(--s-mat-hairline)] bg-[var(--s-mat-panel)] shadow-none">
               <div className="flex min-h-[56px] items-center gap-3 px-4 py-3">
                 <span className="min-w-0 flex-1 break-words text-sm leading-relaxed text-s-grey-700">
                   {profile
@@ -217,7 +214,7 @@ export function SettingsDialog({
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="shrink-0"
+                    className="min-h-11 shrink-0"
                     onClick={() => {
                       onOpenChange(false);
                       onOpenOnboarding();
@@ -235,7 +232,7 @@ export function SettingsDialog({
             <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
               周期双模引擎
             </h3>
-            <List>
+            <List className="rounded-2xl border-[color:var(--s-mat-hairline)] bg-[var(--s-mat-panel)] shadow-none">
               <div className="flex min-h-[56px] items-center gap-3 px-4 py-3">
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <p className="text-sm font-medium text-s-grey-900">工作日/周末双模</p>
@@ -250,40 +247,34 @@ export function SettingsDialog({
               </div>
               {scheduleForm.enabled && (
                 <>
-                  <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                  <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                     <Label>工作日协议（严格）</Label>
-                    <div className="flex gap-1 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-1">
+                    <div className="s-seg flex w-full">
                       {(["16:8", "18:6"] as const).map((p) => (
                         <button
                           key={p}
                           type="button"
+                          aria-pressed={scheduleForm.weekdayProtocol === p}
+                          data-selected={scheduleForm.weekdayProtocol === p}
                           onClick={() => setScheduleForm((s) => ({ ...s, weekdayProtocol: p }))}
-                          className={cn(
-                            "flex-1 rounded-s-sm px-2 py-1.5 text-xs font-medium tabular-nums",
-                            scheduleForm.weekdayProtocol === p
-                              ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                              : "text-s-grey-700 active:bg-s-grey-200"
-                          )}
+                          className="s-seg-item min-h-11 min-w-0 flex-1 px-2 tabular-nums"
                         >
                           {p}
                         </button>
                       ))}
                     </div>
                   </div>
-                  <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+                  <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                     <Label>周末协议（弹性）</Label>
-                    <div className="flex gap-1 rounded-s-md border-s-md border-s-grey-400 bg-s-grey-100 p-1">
+                    <div className="s-seg flex w-full">
                       {(["14:10", "12:12", "flexible"] as const).map((p) => (
                         <button
                           key={p}
                           type="button"
+                          aria-pressed={scheduleForm.weekendProtocol === p}
+                          data-selected={scheduleForm.weekendProtocol === p}
                           onClick={() => setScheduleForm((s) => ({ ...s, weekendProtocol: p }))}
-                          className={cn(
-                            "flex-1 rounded-s-sm px-2 py-1.5 text-xs font-medium tabular-nums",
-                            scheduleForm.weekendProtocol === p
-                              ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                              : "text-s-grey-700 active:bg-s-grey-200"
-                          )}
+                          className="s-seg-item min-h-11 min-w-0 flex-1 px-2 tabular-nums"
                         >
                           {p === "flexible" ? "弹性" : p}
                         </button>
@@ -300,14 +291,16 @@ export function SettingsDialog({
             <h3 className="px-1 text-[13px] font-semibold text-s-grey-700">
               AI 模型 (BYOK)
             </h3>
-            <List>
+            <List className="rounded-2xl border-[color:var(--s-mat-hairline)] bg-[var(--s-mat-panel)] shadow-none">
               <div className="space-y-2 px-4 py-3">
                 <Label>快速填充服务商预设</Label>
                 <div className="flex flex-wrap gap-1.5">
                   {PROVIDER_PRESETS.map((p) => (
                     <Chip
                       key={p.label}
-                      color={form.baseUrl === p.baseUrl ? "blue" : "grey"}
+                      data-selected={form.baseUrl === p.baseUrl}
+                      aria-pressed={form.baseUrl === p.baseUrl}
+                      className="min-h-11"
                       onClick={() =>
                         set({ baseUrl: p.baseUrl, model: p.model, visionModel: p.visionModel })
                       }
@@ -318,7 +311,7 @@ export function SettingsDialog({
                 </div>
               </div>
 
-              <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+              <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <Label htmlFor="ai-base-url">Base URL *</Label>
                 <Input
                   id="ai-base-url"
@@ -328,7 +321,7 @@ export function SettingsDialog({
                 />
               </div>
 
-              <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+              <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <Label htmlFor="ai-api-key" className="flex items-center gap-1">
                   <SIcon name="key" size={16} />
                   API Key *
@@ -340,24 +333,24 @@ export function SettingsDialog({
                     placeholder="sk-..."
                     value={form.apiKey}
                     onChange={(e) => set({ apiKey: e.target.value })}
-                    className="pr-10"
+                    className="pr-12"
                   />
                   <button
                     type="button"
                     onClick={() => setShowKey((v) => !v)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-s-icon transition-colors duration-s-press active:text-s-grey-900"
+                    className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-s-grey-700 transition-opacity active:opacity-60"
                     aria-label={showKey ? "隐藏 Key" : "显示 Key"}
                   >
                     {showKey ? (
-                      <SIcon name="eye-off" size={16} />
+                      <SIcon name="eye-off" size={20} />
                     ) : (
-                      <SIcon name="eye" size={16} />
+                      <SIcon name="eye" size={20} />
                     )}
                   </button>
                 </div>
               </div>
 
-              <div className="border-t border-s-grey-200 px-4 py-3">
+              <div className="border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="min-w-0 space-y-1.5">
                     <Label htmlFor="ai-model">文本模型 *</Label>
@@ -390,7 +383,7 @@ export function SettingsDialog({
                 )}
               </datalist>
 
-              <div className="flex min-h-[56px] items-center gap-3 border-t border-s-grey-200 px-4 py-3">
+              <div className="flex min-h-[56px] items-center gap-3 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <Label htmlFor="ai-deep-thinking">深度思考模式</Label>
                   <p className="break-words text-xs leading-relaxed text-s-grey-700">
@@ -405,10 +398,10 @@ export function SettingsDialog({
                 />
               </div>
 
-              <div className="space-y-2 border-t border-s-grey-200 px-4 py-3">
+              <div className="space-y-2 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-s-grey-700">一键 Ping 验证 API 可用性</span>
-                  <Button variant="secondary" size="sm" onClick={handleTest} disabled={aiTest.loading}>
+                  <Button variant="secondary" size="sm" className="min-h-11" onClick={handleTest} disabled={aiTest.loading}>
                     {aiTest.loading && (
                       <SIcon name="loader" size={16} className="animate-spin" />
                     )}
@@ -421,7 +414,7 @@ export function SettingsDialog({
           </section>
 
           {error && (
-            <p className="break-words rounded-s-md border-s-xs border-s-chip-red-border bg-s-chip-red-bg px-3 py-2 text-sm text-s-chip-red-text">
+            <p className="s-insight s-insight-red break-words text-sm text-s-danger-text">
               {error}
             </p>
           )}
@@ -429,10 +422,10 @@ export function SettingsDialog({
         </DialogBody>
 
         <DialogFooter>
-          <Button variant="ghost" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button variant="dialog" className="w-full sm:w-auto" onClick={handleSaveAI} disabled={savingAI}>
+          <Button className="w-full sm:w-auto" onClick={handleSaveAI} disabled={savingAI}>
             {savingAI && <SIcon name="loader" size={16} className="animate-spin" />}
             保存设置
           </Button>
@@ -448,10 +441,8 @@ function AsyncMessage({ state }: { state: AsyncState }) {
   return (
     <p
       className={cn(
-        "flex items-start gap-1.5 break-words rounded-s-md border-s-xs px-3 py-2 text-xs font-medium tabular-nums",
-        state.ok
-          ? "border-s-chip-blue-border bg-s-chip-blue-bg text-s-chip-blue-text"
-          : "border-s-chip-red-border bg-s-chip-red-bg text-s-chip-red-text"
+        "s-insight break-words text-xs font-medium tabular-nums",
+        state.ok ? "s-insight-green text-[color:var(--s-green)]" : "s-insight-red text-s-danger-text"
       )}
     >
       {state.ok && <SIcon name="badge-check" size={16} className="mt-px shrink-0" />}

@@ -63,16 +63,16 @@ export function BodyImageUploader({
         type="button"
         disabled={recognizing}
         onClick={() => inputRef.current?.click()}
-        className="flex w-full items-center justify-center gap-2 rounded-s-lg border-s-xs border-dashed border-s-grey-400 bg-s-white px-4 py-3 text-sm font-medium text-s-grey-800 active:bg-s-grey-100 disabled:opacity-60"
+        className="s-tile flex min-h-[56px] w-full items-center justify-center gap-2 border-dashed px-4 py-3 text-sm font-semibold text-s-accent-text transition-opacity active:opacity-70 disabled:opacity-50"
       >
         {recognizing ? (
           <>
-            <SIcon name="loader" size={16} className="animate-spin text-s-blue-600" />
+            <SIcon name="loader" size={20} className="animate-spin text-s-accent-text" />
             AI 正在识别报告，请稍候…
           </>
         ) : (
           <>
-            <SIcon name="image-plus" size={16} className="text-s-blue-600" />
+            <SIcon name="image-plus" size={20} className="text-s-accent-text" />
             上传体脂秤截图，AI 一键识别录入
           </>
         )}
@@ -84,15 +84,15 @@ export function BodyImageUploader({
           <img
             src={preview}
             alt="体脂秤报告截图"
-            className="h-12 w-12 shrink-0 rounded-s-lg border-s-xs border-s-grey-200 object-cover"
+            className="h-12 w-12 shrink-0 rounded-xl border border-[color:var(--s-mat-hairline)] object-cover"
           />
           {recognizing && (
-            <Chip color="blue" className="max-w-full">
+            <Chip color="blue" disabled className="pointer-events-none max-w-full">
               识别中…
             </Chip>
           )}
           {!recognizing && success && (
-            <Chip color="blue" className="max-w-full">
+            <Chip color="blue" disabled className="pointer-events-none max-w-full">
               识别完成，请核对下方数据
             </Chip>
           )}
@@ -101,7 +101,7 @@ export function BodyImageUploader({
 
       {error && (
         <div className="flex flex-wrap items-center gap-2">
-          <Chip color="red" className="shrink-0">
+          <Chip color="red" disabled className="pointer-events-none shrink-0">
             识别失败
           </Chip>
           <span className="min-w-0 flex-1 break-words text-xs text-s-grey-700">{error}</span>

@@ -65,7 +65,7 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * 业务图标：统一走 Phosphor fill，保证与系统图标一致的实心圆润观感。
+ * 业务图标：统一走 Phosphor regular 描边，与全站图标同一线宽语言（第七轮）。
  * 只在这里登记一次，业务侧不要直接依赖 @phosphor-icons/react。
  */
 const BUSINESS_ICONS = {
@@ -187,7 +187,7 @@ export interface SIconProps extends React.SVGProps<SVGSVGElement> {
 /**
  * Smartisan 图标入口：
  * - 系统/标记图标走内联 sprite（si-*），保持线框或规范彩色；
- * - 业务图标走 Phosphor fill，统一实心圆润。
+ * - 业务图标走 Phosphor regular 描边，统一线宽。
  */
 export const SIcon = React.forwardRef<SVGSVGElement, SIconProps>(
   ({ name, size = 24, colored = false, title, className, style, ...props }, ref) => {
@@ -197,7 +197,7 @@ export const SIcon = React.forwardRef<SVGSVGElement, SIconProps>(
       return (
         <BusinessIcon
           ref={ref}
-          weight="fill"
+          weight="regular"
           size={size}
           className={cn("s-icon", className)}
           style={style}

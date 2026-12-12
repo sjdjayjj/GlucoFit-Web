@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuthStore } from "@/lib/auth-store";
 import { adoptGuestData, applyAuthScope, hasGuestData, syncAll } from "@/lib/cloud";
-import { cn } from "@/lib/utils";
 
 type Mode = "login" | "register";
 type Step = "form" | "migrate";
@@ -148,7 +147,7 @@ export function AuthModal({
 
             <DialogBody>
             <div className="min-w-0 space-y-4">
-              <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
+              <div className="s-seg flex w-full">
                 {(
                   [
                     { key: "login", label: "登录" },
@@ -159,12 +158,9 @@ export function AuthModal({
                     key={t.key}
                     type="button"
                     onClick={() => setMode(t.key)}
-                    className={cn(
-                      "h-9 flex-1 rounded-s-sm px-2 text-sm font-medium",
-                      mode === t.key
-                        ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                        : "text-s-grey-700 active:bg-s-grey-200"
-                    )}
+                    data-selected={mode === t.key}
+                    aria-pressed={mode === t.key}
+                    className="s-seg-item min-h-11 min-w-0 flex-1 px-2 text-sm"
                   >
                     {t.label}
                   </button>
@@ -198,7 +194,7 @@ export function AuthModal({
               </div>
 
               {error && (
-                <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
+                <div className="s-insight s-insight-red min-w-0 break-words text-[13px] leading-relaxed text-s-danger-text">
                   {error}
                 </div>
               )}
@@ -207,7 +203,6 @@ export function AuthModal({
 
             <DialogFooter>
               <Button
-                variant="dialog"
                 className="w-full"
                 onClick={handleSubmit}
                 disabled={submitting}
@@ -227,7 +222,7 @@ export function AuthModal({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <SIcon name="badge-check" size={20} className="text-s-blue-600" />
+                <span aria-hidden className="s-icon-tile"><SIcon name="badge-check" size={20} /></span>
                 登录成功
               </DialogTitle>
               <DialogDescription>
@@ -236,12 +231,12 @@ export function AuthModal({
             </DialogHeader>
 
             <DialogBody>
-            <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3 text-[13px] leading-relaxed text-s-grey-700">
+            <div className="s-tile min-w-0 break-words p-3 text-[13px] leading-relaxed text-s-grey-700">
               合并规则：按记录 ID 去重，严格按记录更新时间（updatedAt）比较新旧，本地未上行的修改优先保留。
             </div>
 
             {error && (
-              <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
+              <div className="s-insight s-insight-red min-w-0 break-words text-[13px] leading-relaxed text-s-danger-text">
                 {error}
               </div>
             )}
@@ -257,7 +252,6 @@ export function AuthModal({
                 仅使用云端数据
               </Button>
               <Button
-                variant="dialog"
                 className="w-full sm:w-auto"
                 onClick={handleMigrate}
                 disabled={migrating}

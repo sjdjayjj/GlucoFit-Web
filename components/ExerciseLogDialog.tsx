@@ -138,11 +138,8 @@ export function ExerciseLogDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
-            >
-              <SIcon name="dumbbell" size={16} />
+            <span aria-hidden className="s-icon-tile">
+              <SIcon name="dumbbell" size={20} />
             </span>
             记录运动
           </DialogTitle>
@@ -161,8 +158,9 @@ export function ExerciseLogDialog({
               {CATEGORY_ORDER.map((c) => (
                 <Chip
                   key={c}
-                  color={form.category === c ? "blue" : "white"}
+                  data-selected={form.category === c}
                   aria-pressed={form.category === c}
+                  className="min-h-11"
                   onClick={() => set({ category: c })}
                 >
                   {EXERCISE_CATEGORY_LABEL[c]}
@@ -174,12 +172,13 @@ export function ExerciseLogDialog({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1.45fr_1fr]">
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ex-start">开始时间 *</Label>
               <Input
                 id="ex-start"
                 type="datetime-local"
+                className="min-w-0 px-3 text-[13px] tabular-nums"
                 value={form.startAt}
                 onChange={(e) => set({ startAt: e.target.value })}
               />
@@ -218,7 +217,8 @@ export function ExerciseLogDialog({
                 <Button
                   type="button"
                   variant="secondary"
-                  className="shrink-0"
+                  size="sm"
+                  className="min-h-11 shrink-0 self-stretch"
                   onClick={() => set({ caloriesBurned: String(estimated.kcal) })}
                 >
                   <SIcon name="zap" size={16} />
@@ -234,7 +234,7 @@ export function ExerciseLogDialog({
           </div>
 
           {/* 是否餐后 */}
-          <div className="flex items-center justify-between gap-3 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3">
+          <div className="s-tile flex min-h-[56px] items-center justify-between gap-3 p-3">
             <div className="min-w-0">
               <Label htmlFor="ex-post-meal" className="text-sm text-s-grey-900">
                 紧邻餐后（30-45 分钟内）
@@ -257,8 +257,9 @@ export function ExerciseLogDialog({
               {MUSCLE_FEEL_OPTIONS.map((tag) => (
                 <Chip
                   key={tag}
-                  color={form.muscleFeel.includes(tag) ? "blue" : "white"}
+                  data-selected={form.muscleFeel.includes(tag)}
                   aria-pressed={form.muscleFeel.includes(tag)}
+                  className="min-h-11"
                   onClick={() => toggleFeel(tag)}
                 >
                   {tag}
@@ -279,7 +280,7 @@ export function ExerciseLogDialog({
           </div>
 
           {error && (
-            <p className="break-words rounded-s-md border-s-xs border-s-danger-border bg-s-danger-bg px-3 py-2 text-sm text-s-danger-text">
+            <p className="s-insight s-insight-red break-words text-sm text-s-danger-text">
               {error}
             </p>
           )}
@@ -290,7 +291,7 @@ export function ExerciseLogDialog({
           <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button variant="dialog" className="w-full sm:w-auto" onClick={handleSave}>
+          <Button className="w-full sm:w-auto" onClick={handleSave}>
             保存记录
           </Button>
         </DialogFooter>

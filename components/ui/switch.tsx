@@ -15,24 +15,15 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      "group peer relative hit-target inline-flex h-6 w-[52px] shrink-0 cursor-pointer items-center rounded-s-pill border-s-xs border-s-grey-400 bg-s-white shadow-s-inset-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-75",
+      "group peer relative hit-target inline-flex h-8 w-[52px] shrink-0 cursor-pointer items-center rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-ring-track)] transition-colors duration-200 data-[state=checked]:border-transparent data-[state=checked]:bg-s-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
     ref={ref}
   >
-    {/* 指示圆点：关时在右（灰），开时在左（蓝） */}
-    <span
-      aria-hidden
-      className={cn(
-        "pointer-events-none absolute top-1/2 h-[9.6px] w-[9.6px] -translate-y-1/2 rounded-full border-s-xs transition-[left,background-image,border-color] duration-100 ease-linear",
-        "left-[34.5px] border-s-grey-300 bg-s-grey-300",
-        "group-data-[state=checked]:left-[7.9px] group-data-[state=checked]:border-s-switch-dot-border group-data-[state=checked]:s-grad-switch-dot"
-      )}
-    />
     <SwitchPrimitives.Thumb
       className={cn(
-        "pointer-events-none block h-6 w-6 rounded-full s-grad-white border-s-xs border-s-grey-400 shadow-s-thumb transition-transform duration-100 ease-linear data-[state=checked]:translate-x-[27px]"
+        "pointer-events-none ml-[3px] block h-[26px] w-[26px] rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out data-[state=checked]:translate-x-5"
       )}
     />
   </SwitchPrimitives.Root>

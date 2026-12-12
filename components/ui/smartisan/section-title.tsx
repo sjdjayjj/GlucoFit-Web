@@ -9,7 +9,7 @@ export function SectionTitle({
   return (
     <div
       className={cn(
-        "flex h-[30px] items-center bg-s-page pl-3 text-xs text-s-grey-600",
+        "flex h-8 items-center pl-1 text-xs font-semibold uppercase tracking-wide text-s-grey-700",
         className
       )}
       {...props}

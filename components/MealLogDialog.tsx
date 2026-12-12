@@ -42,22 +42,10 @@ const MEAL_TYPE_OPTIONS: Array<{ value: MealType; label: string; icon: SIconName
   { value: "snack", label: "加餐", icon: "cookie" },
 ];
 
-const ENERGY_OPTIONS: Array<{ value: EnergyReaction; label: string; activeClass: string }> = [
-  {
-    value: "energetic",
-    label: "精力充沛",
-    activeClass: "border-s-blue-500 bg-s-blue-100 text-s-blue-700",
-  },
-  {
-    value: "normal",
-    label: "正常平稳",
-    activeClass: "border-s-grey-400 bg-s-grey-100 text-s-grey-800",
-  },
-  {
-    value: "food_coma",
-    label: "明显嗜睡脑雾",
-    activeClass: "border-s-danger-border bg-s-danger-bg text-s-danger-text",
-  },
+const ENERGY_OPTIONS: Array<{ value: EnergyReaction; label: string }> = [
+  { value: "energetic", label: "精力充沛" },
+  { value: "normal", label: "正常平稳" },
+  { value: "food_coma", label: "明显嗜睡脑雾" },
 ];
 
 const SATIETY_OPTIONS: Array<{ value: SatietyDuration; label: string }> = [
@@ -86,24 +74,19 @@ function guessMealType(): MealType {
 function SegmentedButton({
   selected,
   onClick,
-  activeClass,
   children,
 }: {
   selected: boolean;
   onClick: () => void;
-  activeClass?: string;
   children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
+      aria-pressed={selected}
+      data-selected={selected}
       onClick={onClick}
-      className={cn(
-        "flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-s-md border-s-md px-2 py-2 text-[13px] font-medium tabular-nums",
-        selected
-          ? activeClass ?? "border-s-blue-500 bg-s-blue-100 text-s-blue-700"
-          : "border-s-grey-400 bg-s-white text-s-grey-700 active:bg-s-grey-100"
-      )}
+      className="s-chip-btn min-h-11 min-w-0 flex-1 px-2 tabular-nums"
     >
       {children}
     </button>
@@ -348,7 +331,7 @@ export function MealLogDialog({
 
         <DialogBody>
         {/* v3.0 模式切换：灰底轨道 + 规范蓝选中 */}
-        <div className="flex gap-1 rounded-s-md bg-s-grey-100 p-1">
+        <div className="s-seg flex w-full" role="tablist">
           {(
             [
               { key: "plan", label: "吃前规划 · 排雷" },
@@ -359,12 +342,9 @@ export function MealLogDialog({
               key={t.key}
               type="button"
               onClick={() => setMode(t.key)}
-              className={cn(
-                "flex-1 rounded-s-sm px-2 py-1.5 text-[13px] font-medium transition-colors",
-                mode === t.key
-                  ? "s-grad-primary text-white"
-                  : "text-s-grey-700 active:bg-s-grey-200"
-              )}
+              data-selected={mode === t.key}
+              aria-pressed={mode === t.key}
+              className="s-seg-item min-h-11 min-w-0 flex-1 px-2"
             >
               {t.label}
             </button>
@@ -429,7 +409,7 @@ export function MealLogDialog({
 
             {/* 食物与营养 */}
             {nutrition && (
-              <section className="space-y-2 border-t border-s-grey-200 pt-3">
+              <section className="space-y-2 border-t border-[color:var(--s-mat-hairline)] pt-3">
                 <h3 className={sectionTitle}>食物与营养</h3>
                 <div className="space-y-1.5">
                   <Label>热量与宏量营养素 (AI 估算，可修正)</Label>
@@ -443,7 +423,7 @@ export function MealLogDialog({
                           type="number"
                           inputMode="decimal"
                           min="0"
-                          className="h-9 px-1 text-center text-xs tabular-nums"
+                          className="min-h-11 px-1 text-center text-[13px] tabular-nums"
                           value={nutrition[f.key] ?? 0}
                           onChange={(e) => {
                             touchedNutritionRef.current.add(f.key);
@@ -465,7 +445,7 @@ export function MealLogDialog({
             )}
 
             {/* 餐后反应 */}
-            <section className="space-y-2 border-t border-s-grey-200 pt-3">
+            <section className="space-y-2 border-t border-[color:var(--s-mat-hairline)] pt-3">
               <h3 className={sectionTitle}>餐后反应</h3>
 
               <div className="space-y-2">
@@ -492,7 +472,7 @@ export function MealLogDialog({
                 ].map((row) => (
                   <div
                     key={row.title}
-                    className="flex min-h-[56px] items-center justify-between gap-3 rounded-s-md border border-s-grey-200 bg-s-white px-3 py-2.5"
+                    className="s-tile flex min-h-[56px] items-center justify-between gap-3 px-3 py-2.5"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-s-grey-900">{row.title}</div>
@@ -513,7 +493,6 @@ export function MealLogDialog({
                       key={opt.value}
                       selected={energyReaction === opt.value}
                       onClick={() => setEnergyReaction(opt.value)}
-                      activeClass={opt.activeClass}
                     >
                       {opt.label}
                     </SegmentedButton>
@@ -542,22 +521,27 @@ export function MealLogDialog({
               </div>
 
               {/* 实时稳糖分 */}
-              <div className="flex min-h-[52px] items-center justify-between gap-3 rounded-s-md border border-s-grey-200 bg-s-grey-100 px-3 py-2.5">
+              <div className="s-tile flex min-h-[52px] items-center justify-between gap-3 px-3 py-2.5">
                 <div className="min-w-0 break-words text-xs leading-snug text-s-grey-700">
                   单餐稳糖得分实时预估（顺序 30 · 控碳 30 · 餐后活动 20 · 神经状态 20）
                 </div>
-                <Chip
-                  color={tone === "good" ? "blue" : tone === "warn" ? "yellow" : "red"}
-                  disabled
-                  className="pointer-events-none h-9 min-w-[44px] shrink-0 px-3 text-base font-bold tabular-nums"
+                <span
+                  className={cn(
+                    "flex min-h-11 min-w-[52px] shrink-0 items-center justify-center rounded-full px-3 text-base font-bold tabular-nums",
+                    tone === "good"
+                      ? "bg-[var(--s-green-soft)] text-[color:var(--s-green)]"
+                      : tone === "warn"
+                        ? "bg-[var(--s-orange-soft)] text-[color:var(--s-orange)]"
+                        : "bg-[var(--s-red-soft)] text-[color:var(--s-red)]"
+                  )}
                 >
                   {score}
-                </Chip>
+                </span>
               </div>
             </section>
 
             {/* 图片与语音 */}
-            <section className="space-y-2 border-t border-s-grey-200 pt-3">
+            <section className="space-y-2 border-t border-[color:var(--s-mat-hairline)] pt-3">
               <h3 className={sectionTitle}>图片与语音</h3>
 
               <div className="space-y-2">
@@ -578,17 +562,17 @@ export function MealLogDialog({
                   }}
                 />
                 {imageUrl ? (
-                  <div className="flex min-w-0 items-center gap-3 rounded-s-md border border-s-grey-200 bg-s-white p-2">
+                  <div className="s-tile flex min-w-0 items-center gap-3 p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imageUrl}
                       alt="餐食照片"
-                      className="h-16 w-16 shrink-0 rounded-s-sm object-cover"
+                      className="h-16 w-16 shrink-0 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1 text-xs text-s-grey-700">
                       {analyzing ? (
                         <div className="flex items-center gap-1.5">
-                          <SIcon name="loader" size={16} className="shrink-0 animate-spin text-s-blue-600" />
+                          <SIcon name="loader" size={16} className="shrink-0 animate-spin text-s-accent-text" />
                           <Chip
                             color="blue"
                             disabled
@@ -600,10 +584,10 @@ export function MealLogDialog({
                       ) : (
                         <button
                           type="button"
-                          className="flex items-center gap-1 font-medium text-s-blue-600 transition-colors duration-s-press active:opacity-60"
+                          className="flex min-h-11 items-center gap-1.5 font-medium text-s-accent-text transition-opacity active:opacity-60"
                           onClick={() => fileRef.current?.click()}
                         >
-                          <SIcon name="image-plus" size={16} />
+                          <SIcon name="image-plus" size={20} />
                           重新选择照片
                         </button>
                       )}
@@ -611,14 +595,14 @@ export function MealLogDialog({
                     <button
                       type="button"
                       aria-label="移除照片"
-                      className="-m-1 shrink-0 rounded-s-sm p-1 text-s-icon transition-colors duration-s-press active:bg-s-grey-100"
+                      className="s-icon-btn shrink-0"
                       onClick={() => {
                         setImageUrl(undefined);
                         setAnalysisError(null);
                         void deleteFullImage(recordIdRef.current);
                       }}
                     >
-                      <SIcon name="close" size={16} />
+                      <SIcon name="close" size={18} />
                     </button>
                   </div>
                 ) : (
@@ -626,9 +610,9 @@ export function MealLogDialog({
                     type="button"
                     disabled={analyzing}
                     onClick={() => fileRef.current?.click()}
-                    className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-s-md border-s-md border-dashed border-s-blue-200 bg-s-white px-4 py-3 text-sm font-medium text-s-blue-600 active:bg-s-blue-100 disabled:opacity-40"
+                    className="s-tile flex min-h-[56px] w-full items-center justify-center gap-2 border-dashed px-4 py-3 text-sm font-semibold text-s-accent-text transition-opacity active:opacity-70 disabled:opacity-40"
                   >
-                    <SIcon name="camera" size={16} />
+                    <SIcon name="camera" size={20} />
                     拍摄 / 上传餐食照片
                   </button>
                 )}
@@ -644,10 +628,10 @@ export function MealLogDialog({
               </div>
 
               {sequenceAdvice && (
-                <div className="flex min-w-0 items-start gap-2 rounded-s-md border border-s-blue-200 bg-s-blue-100 p-3 text-xs text-s-grey-900">
-                  <SIcon name="sparkles" size={16} className="mt-0.5 shrink-0 text-s-blue-600" />
+                <div className="s-insight min-w-0 text-xs">
+                  <SIcon name="sparkles" size={18} className="mt-0.5 shrink-0 text-s-accent-text" />
                   <span className="min-w-0 break-words">
-                    <span className="font-semibold text-s-blue-600">进食顺序建议：</span>
+                    <span className="font-semibold text-s-accent-text">进食顺序建议：</span>
                     {sequenceAdvice}
                   </span>
                 </div>
@@ -663,14 +647,13 @@ export function MealLogDialog({
         {mode === "log" && (
           <DialogFooter>
             <Button
-              variant="ghost"
+              variant="secondary"
               className="w-full sm:w-auto"
               onClick={() => onOpenChange(false)}
             >
               取消
             </Button>
             <Button
-              variant="dialog"
               className="w-full sm:w-auto"
               onClick={handleSave}
             >

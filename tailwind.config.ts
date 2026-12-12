@@ -56,6 +56,16 @@ const config: Config = {
           "dialog-action-text": "var(--s-dialog-action-text)",
           "appbar-border": "var(--s-appbar-border)",
           "dialog-header-border": "var(--s-dialog-header-border)",
+          accent: {
+            DEFAULT: "var(--s-accent)",
+            strong: "var(--s-accent-strong)",
+            text: "var(--s-accent-text)",
+            soft: "var(--s-accent-soft)",
+          },
+          teal: "var(--s-teal)",
+          violet: "var(--s-violet)",
+          green: "var(--s-green)",
+          orange: "var(--s-orange)",
           blue: {
             100: "var(--s-blue-100)",
             200: "var(--s-blue-200)",

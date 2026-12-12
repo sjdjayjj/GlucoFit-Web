@@ -83,7 +83,7 @@ export function FloatingActionCapsule({
         radius={28}
         refraction={1.2}
         optics={{ bodyOpacity: 0.12, edgeRingAlpha: 0.25, specular: 0.85 }}
-        className="flex h-14 w-full max-w-[560px] items-stretch overflow-hidden"
+        className="flex h-[60px] w-full max-w-[520px] items-stretch gap-1 overflow-hidden p-1.5"
         role="group"
         aria-label="快捷操作"
       >
@@ -92,10 +92,10 @@ export function FloatingActionCapsule({
           onClick={onOpenSos}
           title="嘴馋急救 SOS"
           aria-label="嘴馋急救 SOS"
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[22px] text-s-danger-text transition-[background-color,transform] duration-150 hover:bg-[var(--s-accent-soft)] active:scale-[0.96] active:bg-[var(--s-accent-soft-strong)]"
         >
           <SIcon name="zap" size={18} />
-          <span className="text-[10px] font-bold leading-none">SOS</span>
+          <span className="text-[11px] font-semibold leading-none">SOS</span>
         </button>
 
         <button
@@ -103,10 +103,10 @@ export function FloatingActionCapsule({
           onClick={onOpenMeal}
           title="记饮食"
           aria-label="记饮食"
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[22px] text-s-grey-900 transition-[background-color,transform] duration-150 hover:bg-[var(--s-accent-soft)] active:scale-[0.96] active:bg-[var(--s-accent-soft-strong)]"
         >
           <SIcon name="utensils" size={18} />
-          <span className="text-[10px] font-medium leading-none">记饮食</span>
+          <span className="text-[11px] font-semibold leading-none">记饮食</span>
         </button>
 
         <button
@@ -114,10 +114,10 @@ export function FloatingActionCapsule({
           onClick={onOpenExercise}
           title="记运动"
           aria-label="记运动"
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[22px] text-s-grey-900 transition-[background-color,transform] duration-150 hover:bg-[var(--s-accent-soft)] active:scale-[0.96] active:bg-[var(--s-accent-soft-strong)]"
         >
           <SIcon name="dumbbell" size={18} />
-          <span className="text-[10px] font-medium leading-none">记运动</span>
+          <span className="text-[11px] font-semibold leading-none">记运动</span>
         </button>
 
         <button
@@ -125,12 +125,10 @@ export function FloatingActionCapsule({
           onClick={onOpenBody}
           title="录入体脂秤数据"
           aria-label="录体脂"
-          className="flex min-w-0 flex-[1.4] items-center justify-center gap-1.5 text-s-grey-900 transition-colors active:bg-s-grey-200/60"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[22px] text-s-grey-900 transition-[background-color,transform] duration-150 hover:bg-[var(--s-accent-soft)] active:scale-[0.96] active:bg-[var(--s-accent-soft-strong)]"
         >
           <SIcon name="scales" size={18} />
-          <span className="whitespace-nowrap text-xs font-bold leading-none">
-            录体脂
-          </span>
+<span className="whitespace-nowrap text-[11px] font-semibold leading-none">录体脂</span>
         </button>
       </GlassSurface>
     </div>

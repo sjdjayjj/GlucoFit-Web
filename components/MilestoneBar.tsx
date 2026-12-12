@@ -19,13 +19,13 @@ export function MilestoneBar() {
 
   return (
     <Card>
-      <CardContent className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:gap-4">
+      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
         <div className="flex items-center gap-2">
           <div
             aria-hidden
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-s-md border-s-xs border-s-success-border bg-s-success-bg text-s-success-text"
+            className="s-icon-tile"
           >
-            <SIcon name="flag" size={20} />
+            <SIcon name="flag" size={18} />
           </div>
           <div className="leading-tight">
             <div className="text-sm font-semibold text-s-grey-900">
@@ -56,12 +56,9 @@ export function MilestoneBar() {
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="relative h-1.5 flex-1 overflow-hidden rounded-s-pill bg-s-grey-200 shadow-inset-track">
+            <div className="s-progress relative flex-1">
               <div
-                className={cn(
-                  "h-full rounded-s-pill transition-[width] duration-700 ease-s-decel",
-                  m.achieved ? "bg-s-blue-300" : "bg-s-success"
-                )}
+                className="h-full rounded-s-pill"
                 style={{ width: `${Math.max(2, m.progressPct)}%` }}
               />
             </div>

@@ -44,7 +44,7 @@ export function List({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-s-lg border-s-md border-s-grey-400 bg-s-white shadow-s-card",
+        "s-mat-card overflow-hidden rounded-s-lg",
         className
       )}
       {...props}

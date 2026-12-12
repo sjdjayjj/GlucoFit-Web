@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Chip, type ChipColor } from "@/components/ui/smartisan/chip";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/smartisan/empty-state";
 import { buildWeeklyStats } from "@/lib/scoring";
 import { useAISettingsStore, useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import { useAuthStore } from "@/lib/auth-store";
@@ -19,23 +20,14 @@ import { scopedKey } from "@/lib/persist-scope";
 import type { CachedAIDiagnosis } from "@/types";
 import { fmtDate, shortTime } from "@/lib/utils";
 
-const PLATEAU_BADGE: Record<PlateauStatus, { label: string; color: ChipColor }> = {
-  improving: {
-    label: "代谢向好",
-    color: "blue",
-  },
-  plateau: {
-    label: "代谢平台期",
-    color: "yellow",
-  },
-  regressing: {
-    label: "代谢退步预警",
-    color: "red",
-  },
-  insufficient_data: {
-    label: "数据不足",
-    color: "grey",
-  },
+const PLATEAU_BADGE: Record<
+  PlateauStatus,
+  { label: string; variant: "success" | "warning" | "danger" | "secondary" }
+> = {
+  improving: { label: "代谢向好", variant: "success" },
+  plateau: { label: "代谢平台期", variant: "warning" },
+  regressing: { label: "代谢退步预警", variant: "danger" },
+  insufficient_data: { label: "数据不足", variant: "secondary" },
 };
 
 const CACHE_BASE_KEY = "glucofit-ai-diagnosis-cache";
@@ -216,11 +208,8 @@ export function AIDiagnosisCard() {
     <Card className="flex flex-col">
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-2 space-y-0">
         <div className="flex min-w-0 items-start gap-3">
-          <div
-            aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
-          >
-            <SIcon name="bot" size={16} />
+          <div aria-hidden className="s-icon-tile mt-0.5">
+            <SIcon name="bot" size={18} />
           </div>
           <div className="min-w-0 space-y-1">
             <CardTitle className="truncate">AI 代谢诊断</CardTitle>
@@ -236,7 +225,7 @@ export function AIDiagnosisCard() {
         </div>
         <Button
           className="shrink-0"
-          variant="outline"
+          variant="secondary"
           onClick={handleManualRefresh}
           disabled={generating || !stats || !configured}
           title={!configured ? "请先在设置中配置 AI 模型" : "重新评估当前代谢状态"}
@@ -252,9 +241,9 @@ export function AIDiagnosisCard() {
 
       <CardContent className="flex flex-1 flex-col gap-3">
         {justAutoRun && !generating && (
-          <p className="flex items-start gap-1.5 rounded-s-sm border-s-xs border-s-chip-blue-border bg-s-chip-blue-bg p-2 text-[11px] leading-relaxed break-words text-s-chip-blue-text">
-            <SIcon name="badge-check" size={16} className="mt-px shrink-0" />
-            今日代谢简报已就绪（每日仅自动生成一次）
+          <p className="s-insight s-insight-green break-words">
+            <SIcon name="check-circle" size={18} className="mt-px shrink-0 text-s-green" />
+            <span>今日代谢简报已就绪（每日仅自动生成一次）</span>
           </p>
         )}
 
@@ -269,24 +258,27 @@ export function AIDiagnosisCard() {
             <MiniStat label="7 天稳糖均分" value={`${stats.avgScore} 分 · 嗜睡 ${stats.foodComaCount} 次`} />
           </div>
         ) : (
-          <div className="rounded-s-md border-s-xs border-dashed border-s-grey-400 p-6 text-center text-sm text-s-grey-700">
-            近 7 天暂无记录，请先录入体脂秤数据与饮食打卡
-          </div>
+          <EmptyState
+            icon={<SIcon name="chart-line" size={24} />}
+            title="近 7 天暂无记录"
+            description="请先录入体脂秤数据与饮食打卡，再生成代谢诊断。"
+          />
         )}
 
         {!configured && stats && (
-          <p className="rounded-s-sm border-s-xs border-s-chip-yellow-border bg-s-chip-yellow-bg p-3 text-xs leading-relaxed break-words text-s-chip-yellow-text">
-            请先在「设置 → AI 模型」中配置 API Key 后再生成诊断。
+          <p className="s-insight s-insight-orange break-words">
+            <SIcon name="warning" size={18} className="mt-px shrink-0 text-s-orange" />
+            <span>请先在「设置 → AI 模型」中配置 API Key 后再生成诊断。</span>
           </p>
         )}
 
         {error && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-s-sm border-s-xs border-s-chip-red-border bg-s-chip-red-bg p-3 text-xs leading-relaxed break-words text-s-danger-text">
-            <span className="flex min-w-0 items-start gap-1.5">
-              <SIcon name="warning" size={16} className="mt-px shrink-0" />
+          <div className="s-insight s-insight-red flex-wrap justify-between break-words">
+            <span className="flex min-w-0 items-start gap-2">
+              <SIcon name="warning" size={18} className="mt-px shrink-0 text-[var(--s-red)]" />
               {error}
             </span>
-            <Button size="sm" variant="outline" onClick={handleManualRefresh} disabled={generating}>
+            <Button size="sm" variant="secondary" onClick={handleManualRefresh} disabled={generating}>
               重试
             </Button>
           </div>
@@ -296,15 +288,12 @@ export function AIDiagnosisCard() {
         {report && !generating && (
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <Chip
-                color={PLATEAU_BADGE[report.plateauStatus].color}
-                className="h-auto min-w-0 px-2.5 py-1 text-xs"
-              >
+              <Badge variant={PLATEAU_BADGE[report.plateauStatus].variant}>
                 平台期诊断：{PLATEAU_BADGE[report.plateauStatus].label}
-              </Chip>
+              </Badge>
             </div>
 
-            <div className="-mx-5 divide-y divide-s-grey-200 border-t border-s-grey-200 sm:-mx-6">
+            <div className="-mx-5 divide-y divide-[var(--s-mat-hairline)] border-t border-[var(--s-mat-hairline)] sm:-mx-6">
               <div className="px-5 py-3 sm:px-6">
                 <p className="text-sm leading-relaxed break-words text-s-grey-900">
                   {report.overall}
@@ -313,16 +302,16 @@ export function AIDiagnosisCard() {
 
               {report.muscleStatus && (
                 <div className="px-5 py-3 sm:px-6">
-                  <div className="text-xs font-semibold text-s-warning-text">瘦体重 / 掉肌分析：</div>
-                  <p className="mt-1 text-xs leading-relaxed break-words text-s-grey-700">
+                  <div className="text-[13px] font-semibold text-s-grey-900">瘦体重 / 掉肌分析</div>
+                  <p className="mt-1 text-[13px] leading-relaxed break-words text-s-grey-700">
                     {report.muscleStatus}
                   </p>
                 </div>
               )}
               {report.insulinStatus && (
                 <div className="px-5 py-3 sm:px-6">
-                  <div className="text-xs font-semibold text-s-blue-600">胰岛素敏感度：</div>
-                  <p className="mt-1 text-xs leading-relaxed break-words text-s-grey-700">
+                  <div className="text-[13px] font-semibold text-s-grey-900">胰岛素敏感度</div>
+                  <p className="mt-1 text-[13px] leading-relaxed break-words text-s-grey-700">
                     {report.insulinStatus}
                   </p>
                 </div>
@@ -330,16 +319,16 @@ export function AIDiagnosisCard() {
 
               {report.actions.length > 0 && (
                 <>
-                  <div className="flex items-center gap-1.5 px-5 pb-2 pt-3 text-xs font-semibold text-s-grey-900 sm:px-6">
-                    <SIcon name="waves" size={16} className="shrink-0 text-s-blue-600" />
+                  <div className="flex items-center gap-1.5 px-5 pb-2 pt-3 text-[13px] font-semibold text-s-grey-900 sm:px-6">
+                    <SIcon name="waves" size={18} className="shrink-0 text-s-accent-text" />
                     本周行动建议
                   </div>
                   {report.actions.map((action, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2 px-5 py-2.5 text-xs leading-relaxed break-words text-s-grey-800 sm:px-6"
+                      className="flex items-start gap-2 px-5 py-2.5 text-[13px] leading-relaxed break-words text-s-grey-800 sm:px-6"
                     >
-                      <SIcon name="badge-check" size={16} className="mt-0.5 shrink-0 text-s-blue-600" />
+                      <SIcon name="check-circle" size={18} className="mt-0.5 shrink-0 text-s-green" />
                       <span className="min-w-0 break-words">{action}</span>
                     </div>
                   ))}
@@ -350,15 +339,15 @@ export function AIDiagnosisCard() {
         )}
 
         {!report && !generating && !error && stats && configured && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-s-md border-s-xs border-dashed border-s-grey-400 py-8 text-center">
-            <SIcon name="bot" size={28} className="text-s-icon" />
-            <p className="text-sm text-s-grey-700">
-              点击「重新评估」生成你的第一份周度代谢诊断
-            </p>
-          </div>
+          <EmptyState
+            className="flex-1"
+            icon={<SIcon name="bot" size={24} />}
+            title="暂无周度代谢诊断"
+            description="点击「重新评估」生成你的第一份周度代谢诊断。"
+          />
         )}
 
-        <p className="mt-auto text-[10px] leading-relaxed break-words text-s-grey-700">
+        <p className="mt-auto text-[11px] leading-relaxed break-words text-s-grey-700">
           诊断基于近 7 天体成分与稳糖行为数据；每日首次访问自动更新，其余时间仅读取缓存。
         </p>
       </CardContent>
@@ -368,7 +357,7 @@ export function AIDiagnosisCard() {
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-s-sm border-s-xs border-s-grey-200 bg-s-grey-100 p-2.5">
+    <div className="s-tile min-w-0 p-3">
       <div className="truncate text-[11px] text-s-grey-700">{label}</div>
       <div className="mt-0.5 break-words text-sm font-semibold leading-snug tabular-nums text-s-grey-900">
         {value}
@@ -378,5 +367,5 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 }
 
 function fmtDelta(v: number | null, digits = 1, unit = "kg") {
-  return v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(digits)}${unit}`;
+  return v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(digits)} ${unit}`;
 }

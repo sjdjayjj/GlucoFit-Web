@@ -6,8 +6,8 @@ import { SIcon } from "@/components/ui/smartisan/s-icon";
 export default function NotFound() {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-s-page px-4">
-      <div className="w-full max-w-[368px] rounded-s-dialog border-s-md border-s-grey-400 bg-s-white px-6 py-8 text-center shadow-s-card">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-s-lg border-s-xs border-s-blue-500 s-grad-primary text-s-white">
+      <div className="w-full max-w-[368px] s-mat-card rounded-s-dialog px-6 py-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[16px] s-grad-primary text-white shadow-[0_8px_20px_rgba(53,99,232,0.35)]">
           <SIcon name="activity" size={24} />
         </div>
         <h1 className="mt-4 text-lg font-bold text-s-grey-900">页面不存在</h1>
@@ -16,7 +16,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-s-lg border-s-md border-s-blue-500 s-grad-primary px-4 text-sm font-bold text-s-white shadow-s-btn transition-colors duration-s-press active:border-s-blue-600 active:bg-s-blue-700"
+          className="s-btn s-btn-primary mt-5 w-full"
         >
           返回首页
         </Link>

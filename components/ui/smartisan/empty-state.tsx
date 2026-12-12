@@ -24,21 +24,21 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center px-[60px] py-10 text-center",
+        "s-empty",
         className
       )}
       {...props}
     >
       {icon ? (
-        <div className="text-s-grey-400 [&_svg]:h-24 [&_svg]:w-24">{icon}</div>
+        <div className="s-empty-icon [&_svg]:h-6 [&_svg]:w-6">{icon}</div>
       ) : null}
-      <div className="mt-[18px] text-base font-bold text-s-grey-500">
+      <div className="s-empty-title">
         {title}
       </div>
       {description ? (
-        <div className="mt-[5px] text-xs text-s-grey-400">{description}</div>
+        <div className="s-empty-desc">{description}</div>
       ) : null}
-      {action ? <div className="mt-6">{action}</div> : null}
+      {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
 }

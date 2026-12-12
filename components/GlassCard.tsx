@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * 内容卡片的玻璃外壳（与实色卡片统一的视觉语言）：
- * - 与实色 Card 同为 10px 圆角（rounded-s-lg），圆角/间距/色调与实色卡片一致；
+ * - 与实色 Card 同为 24px 圆角（rounded-s-lg，第七轮圆角阶梯），圆角/间距/色调与实色卡片一致；
  * - 静止时也有可见玻璃质感：略降 bodyOpacity（去 milky 白）、加深 edge ring、
  *   折射 1.2；卡片内的图表、指标、列表等内容本身保持实色底座，不做玻璃。
  * - interactive={false}：内容卡片不是控件，滚动/点按时不触发触摸辉光与按压缩放。
@@ -25,7 +25,7 @@ export function GlassCard({
       variant="regular"
       adaptiveContrast
       interactive={false}
-      radius={10}
+      radius={24}
       refraction={1.2}
       optics={{ bodyOpacity: 0.12, edgeRingAlpha: 0.25, specular: 0.85 }}
       // 与实色 Card 一致的默认墨色（Card 自带 text-s-grey-900，玻璃面不自带）

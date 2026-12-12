@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Smartisan 卡片（List 卡片 248:872）：
- * 白底 + 10px 圆角 + 0.8px #e2e2e2 描边 + 极淡大范围投影 0 10px 16px rgba(0,0,0,.04)。
+ * 第七轮：半透明玻璃材质面 + 24px 圆角 + 高光边，与 GlassCard 同族。
  * 无内高光 ring、无浮起位移。
  */
 const Card = React.forwardRef<
@@ -13,7 +13,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-s-lg border-s-md border-s-grey-400 bg-s-white text-s-grey-900 shadow-s-card",
+      "s-mat-card rounded-s-lg text-s-grey-900",
       className
     )}
     {...props}
@@ -40,7 +40,7 @@ const CardTitle = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "text-[15px] font-semibold leading-snug text-s-grey-900 sm:text-base",
+      "text-base font-bold leading-snug tracking-tight text-s-grey-900",
       className
     )}
     {...props}

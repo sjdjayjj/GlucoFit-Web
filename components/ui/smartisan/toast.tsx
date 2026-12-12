@@ -15,10 +15,8 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       ref={ref}
       role="status"
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-s-md border-s-xs px-4 py-3 text-sm font-bold",
-        tone === "default"
-          ? "border-s-toast-border bg-s-toast-bg text-s-toast-text"
-          : "border-s-danger-border bg-s-danger-bg text-s-danger-text",
+        "s-dialog-bar inline-flex items-center justify-center whitespace-nowrap rounded-s-pill border border-[var(--s-mat-hairline)] px-5 py-3 text-sm font-semibold text-s-grey-900 shadow-[var(--s-mat-shadow)]",
+        tone === "danger" && "text-s-danger-text",
         className
       )}
       {...props}
@@ -35,7 +33,7 @@ export function ToastHost({
   return (
     <div
       className={cn(
-        "pointer-events-none fixed inset-x-0 bottom-[calc(4.875rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4",
+        "pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4",
         className
       )}
       {...props}

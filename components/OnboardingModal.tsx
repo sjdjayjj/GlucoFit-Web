@@ -28,11 +28,14 @@ import { cn } from "@/lib/utils";
 const CURRENT_YEAR = new Date().getFullYear();
 
 /** 三档卡片配色：保守=灰 / 中性=蓝（推荐）/ 激进=黄色警示，全部走 Smartisan token */
+/** 选中态统一 accent 边框 + 浅填充（激进档保留橙色提醒语义） */
 const STRATEGY_CARD_CLASS: Record<TargetOption["type"], string> = {
-  conservative: "border-s-grey-400 bg-s-grey-100 text-s-grey-800",
-  moderate: "border-s-blue-500 bg-s-blue-100 text-s-blue-600",
+  conservative:
+    "border-[color:var(--s-accent)] bg-[var(--s-accent-soft)] text-s-grey-900 shadow-[0_0_0_1px_var(--s-accent)]",
+  moderate:
+    "border-[color:var(--s-accent)] bg-[var(--s-accent-soft)] text-s-grey-900 shadow-[0_0_0_1px_var(--s-accent)]",
   aggressive:
-    "border-s-warning-border bg-s-warning-bg text-s-warning-text",
+    "border-[color:var(--s-orange)] bg-[var(--s-orange-soft)] text-s-grey-900 shadow-[0_0_0_1px_var(--s-orange)]",
 };
 
 const STRATEGY_TIP: Record<TargetOption["type"], string> = {
@@ -228,11 +231,8 @@ export function OnboardingModal({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md border-s-md border-s-blue-500 s-grad-primary text-white"
-            >
-              <SIcon name="sparkles" size={16} />
+            <span aria-hidden className="s-icon-tile">
+              <SIcon name="sparkles" size={20} />
             </span>
             {profile ? "编辑代谢初始档案" : "建立代谢初始档案"}
           </DialogTitle>
@@ -246,18 +246,15 @@ export function OnboardingModal({
           {/* 性别 */}
           <div className="space-y-1.5">
             <Label>性别 *</Label>
-            <div className="flex gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
+            <div className="s-seg flex w-full">
               {(Object.keys(GENDER_LABEL) as Gender[]).map((g) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => set({ gender: g })}
-                  className={cn(
-                    "h-9 flex-1 rounded-s-sm px-2 text-sm font-medium",
-                    form.gender === g
-                      ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                      : "text-s-grey-700 active:bg-s-grey-200"
-                  )}
+                  data-selected={form.gender === g}
+                  aria-pressed={form.gender === g}
+                  className="s-seg-item min-h-11 min-w-0 flex-1 px-2 text-sm"
                 >
                   {GENDER_LABEL[g]}
                 </button>
@@ -320,7 +317,7 @@ export function OnboardingModal({
           {targetOptions.length > 0 && (
             <div className="space-y-2">
               <Label className="flex items-center gap-1.5">
-                <SIcon name="target" size={16} className="text-s-blue-600" />
+                <SIcon name="target" size={16} className="text-s-accent-text" />
                 智能目标推荐（三选一，也可手动微调）
               </Label>
               <div className="grid gap-2">
@@ -329,11 +326,10 @@ export function OnboardingModal({
                     key={opt.type}
                     type="button"
                     onClick={() => applyTarget(opt)}
+                    aria-pressed={form.strategy === opt.type}
                     className={cn(
-                      "min-w-0 rounded-s-md border-s-md p-3 text-left",
-                      form.strategy === opt.type
-                        ? STRATEGY_CARD_CLASS[opt.type]
-                        : "border-s-grey-200 bg-s-white text-s-grey-900 active:bg-s-grey-100"
+                      "s-tile min-h-11 min-w-0 p-3 text-left text-s-grey-900 transition-opacity active:opacity-80",
+                      form.strategy === opt.type && STRATEGY_CARD_CLASS[opt.type]
                     )}
                   >
                     <div className="flex items-center justify-between text-xs font-semibold">
@@ -345,11 +341,11 @@ export function OnboardingModal({
                     <div className="mt-1.5 text-lg font-bold tabular-nums tracking-tight">
                       {opt.targetWeightKg}
                       <span className="ml-0.5 text-xs font-normal">kg</span>
-                      <span className="mx-1 text-s-grey-500">/</span>
+                      <span className="mx-1 text-s-grey-700">/</span>
                       {opt.targetFatRate}
                       <span className="ml-0.5 text-xs font-normal">%体脂</span>
                     </div>
-                    <div className="mt-1 text-[10px] leading-snug opacity-80">
+                    <div className="mt-1 text-[11px] leading-snug text-s-grey-700">
                       {STRATEGY_TIP[opt.type]}
                     </div>
                   </button>
@@ -393,18 +389,15 @@ export function OnboardingModal({
           {/* 活动等级 */}
           <div className="space-y-1.5">
             <Label>日常静息活动等级</Label>
-            <div className="grid grid-cols-4 gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1">
+            <div className="s-seg flex w-full">
               {ACTIVITY_LEVEL_OPTIONS.map((a) => (
                 <button
                   key={a.value}
                   type="button"
                   onClick={() => set({ activityLevel: a.value })}
-                  className={cn(
-                    "min-h-10 rounded-s-sm px-1 py-1.5 text-xs font-medium",
-                    form.activityLevel === a.value
-                      ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                      : "text-s-grey-700 active:bg-s-grey-200"
-                  )}
+                  data-selected={form.activityLevel === a.value}
+                  aria-pressed={form.activityLevel === a.value}
+                  className="s-seg-item min-h-11 min-w-0 flex-1 px-1 text-xs"
                 >
                   {a.label}
                 </button>
@@ -414,7 +407,7 @@ export function OnboardingModal({
 
           {/* 实时衍生指标 */}
           {derived && (
-            <div className="grid grid-cols-3 gap-2 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-3 text-center">
+            <div className="s-tile grid grid-cols-3 gap-2 p-3 text-center">
               <div>
                 <div className="text-[11px] text-s-grey-700">基线 BMI</div>
                 <div className="text-lg font-bold tabular-nums tracking-tight text-s-grey-900">
@@ -429,7 +422,7 @@ export function OnboardingModal({
               </div>
               <div>
                 <div className="text-[11px] text-s-grey-700">初始 TDEE (kcal)</div>
-                <div className="text-lg font-bold tabular-nums tracking-tight text-s-blue-600">
+                <div className="text-lg font-bold tabular-nums tracking-tight text-s-accent-text">
                   {derived.tdee}
                 </div>
               </div>
@@ -437,7 +430,7 @@ export function OnboardingModal({
           )}
 
           {error && (
-            <div className="min-w-0 break-words rounded-s-md border-s-xs border-s-danger-border bg-s-chip-red-bg px-3 py-2 text-[13px] leading-relaxed text-s-danger-text">
+            <div className="s-insight s-insight-red min-w-0 break-words text-[13px] leading-relaxed text-s-danger-text">
               {error}
             </div>
           )}
@@ -446,7 +439,7 @@ export function OnboardingModal({
 
         <DialogFooter className="gap-2">
           <Button
-            variant="ghost"
+            variant="secondary"
             className="w-full sm:w-auto"
             onClick={() => handleClose(false)}
             disabled={saving}
@@ -454,8 +447,7 @@ export function OnboardingModal({
             {profile ? "取消" : "稍后在设置中完善"}
           </Button>
           <Button
-            variant="dialog"
-            className="w-full sm:w-auto"
+                        className="w-full sm:w-auto"
             onClick={handleSave}
             disabled={saving}
           >

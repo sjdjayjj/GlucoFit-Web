@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { Button } from "@/components/ui/button";
-import { Chip } from "@/components/ui/smartisan/chip";
+import { Badge } from "@/components/ui/badge";
 import { useAISettingsStore } from "@/lib/storage";
 import type { EnergyReaction, MealType } from "@/types";
 import { cn } from "@/lib/utils";
@@ -194,31 +194,20 @@ export function MealVoiceInput({
         </Button>
         <div className="min-w-0 flex-1 space-y-1">
           {listening ? (
-            <Chip
-              color="red"
-              tabIndex={-1}
-              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
-            >
+            <Badge variant="danger" className="px-2 text-[11px]">
+              <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-s-pill bg-current" />
               录音中
-            </Chip>
+            </Badge>
           ) : parsing ? (
-            <Chip
-              color="blue"
-              tabIndex={-1}
-              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
-            >
+            <Badge variant="info" className="px-2 text-[11px]">
               转写中
-            </Chip>
+            </Badge>
           ) : error ? (
-            <Chip
-              color="red"
-              tabIndex={-1}
-              className="pointer-events-none h-[20px] min-w-0 px-2 text-[11px]"
-            >
+            <Badge variant="danger" className="px-2 text-[11px]">
               识别失败
-            </Chip>
+            </Badge>
           ) : null}
-          <p className="break-words text-[11px] leading-relaxed text-s-grey-700">
+          <p className="break-words text-xs leading-relaxed text-s-grey-700">
             {listening
               ? "正在听…例如：中午吃了一大碗牛肉面，吃完特别困，没去散步"
               : parsing
@@ -229,13 +218,18 @@ export function MealVoiceInput({
       </div>
 
       {transcript && (
-        <div className="flex min-w-0 items-start gap-2 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-2.5 text-xs text-s-grey-800">
-          <SIcon name="sparkles" size={16} className="mt-0.5 shrink-0 text-s-blue-600" />
+        <div className="s-tile flex min-w-0 items-start gap-2 p-3 text-[13px] text-s-grey-800">
+          <SIcon name="sparkles" size={18} className="mt-0.5 shrink-0 text-s-accent-text" />
           <span className="line-clamp-2 min-w-0 break-words leading-snug">{transcript}</span>
         </div>
       )}
 
-      {error && <p className="break-words text-xs text-s-danger-text">{error}</p>}
+      {error && (
+        <p className="s-insight s-insight-red break-words">
+          <SIcon name="warning" size={18} className="mt-px shrink-0 text-[var(--s-red)]" />
+          <span>{error}</span>
+        </p>
+      )}
     </div>
   );
 }

@@ -21,8 +21,8 @@ export default function ErrorBoundary({
 
   return (
     <div className="s-page flex min-h-dvh items-center justify-center px-6 py-10">
-      <div className="w-full max-w-[368px] rounded-s-dialog border-s-md border-s-grey-400 bg-s-white p-6 text-center shadow-s-card">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-s-lg border-s-md border-s-blue-500 s-grad-primary text-white">
+      <div className="w-full max-w-[368px] s-mat-card rounded-s-dialog p-6 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[16px] s-grad-primary text-white shadow-[0_8px_20px_rgba(53,99,232,0.35)]">
           <SIcon name="activity" size={24} className="text-white" />
         </div>
 

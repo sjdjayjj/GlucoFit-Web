@@ -121,7 +121,7 @@ export function BodyCompositionDialog({
         {field.label}
         {field.required && <span className="text-s-danger-text"> *</span>}
         {field.unit && (
-          <span className="ml-1 text-xs font-normal text-s-grey-700">({field.unit})</span>
+          <span className="ml-1 text-[11px] font-normal tabular-nums text-s-grey-700">{field.unit}</span>
         )}
       </Label>
       <Input
@@ -133,7 +133,7 @@ export function BodyCompositionDialog({
         placeholder={field.label}
         value={values[field.key] ?? ""}
         onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
-        className="tabular-nums"
+        className="min-w-0 tabular-nums"
       />
     </div>
   );
@@ -186,7 +186,7 @@ export function BodyCompositionDialog({
             }}
           />
 
-          <div className="overflow-hidden rounded-s-lg border-s-md border-s-grey-400 bg-s-white shadow-s-card">
+          <div className="s-tile overflow-hidden">
             <div className="space-y-1.5 px-4 py-3">
               <Label htmlFor="body-date">记录日期</Label>
               <Input
@@ -195,25 +195,25 @@ export function BodyCompositionDialog({
                 value={date}
                 max={todayDateStr()}
                 onChange={(e) => setDate(e.target.value)}
-                className="tabular-nums"
+                className="min-w-0 px-3 text-[13px] tabular-nums"
               />
             </div>
 
-            <div className="border-t border-s-grey-200 px-4 py-3">
+            <div className="border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
               <div className="mb-2 text-[13px] font-semibold text-s-grey-700">
                 核心指标（必填）
               </div>
               <div className="grid grid-cols-2 gap-3">{REQUIRED_FIELDS.map(renderField)}</div>
             </div>
 
-            <div className="border-t border-s-grey-200 px-4 py-3">
+            <div className="border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
               <div className="mb-2 text-[13px] font-semibold text-s-grey-700">
                 体成分细分（选填）
               </div>
               <div className="grid grid-cols-2 gap-3">{OPTIONAL_FIELDS.map(renderField)}</div>
             </div>
 
-            <div className="space-y-1.5 border-t border-s-grey-200 px-4 py-3">
+            <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
               <Label htmlFor="body-notes">备注（选填）</Label>
               <Textarea
                 id="body-notes"
@@ -225,13 +225,13 @@ export function BodyCompositionDialog({
           </div>
 
           {ocrWarning && (
-            <p className="break-words rounded-s-md border-s-xs border-s-chip-yellow-border bg-s-chip-yellow-bg px-3 py-2 text-xs leading-relaxed text-s-chip-yellow-text">
+            <p className="s-insight s-insight-orange break-words text-xs leading-relaxed text-[color:var(--s-orange)]">
               {ocrWarning}
             </p>
           )}
 
           {error && (
-            <p className="break-words rounded-s-md border-s-xs border-s-chip-red-border bg-s-chip-red-bg px-3 py-2 text-sm text-s-chip-red-text">
+            <p className="s-insight s-insight-red break-words text-sm text-s-danger-text">
               {error}
             </p>
           )}
@@ -242,7 +242,7 @@ export function BodyCompositionDialog({
           <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button variant="dialog" className="w-full sm:w-auto" onClick={handleSave}>保存记录</Button>
+          <Button className="w-full sm:w-auto" onClick={handleSave}>保存记录</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -8,7 +8,8 @@ import { generateMealPlan, isAIConfigured } from "@/lib/ai-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Chip } from "@/components/ui/smartisan/chip";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/smartisan/empty-state";
 import {
   ACTIVITY_LEVELS,
   NET_CARB_BUDGET_G,
@@ -45,7 +46,7 @@ function BudgetBar({
             size={16}
             className={cn(
               "shrink-0",
-              over && overWarn ? "text-s-danger-text" : "text-s-blue-600"
+              over && overWarn ? "text-[var(--s-red)]" : "text-s-accent-text"
             )}
           />
           <span className="min-w-[140px] break-words leading-snug">{label}</span>
@@ -61,13 +62,12 @@ function BudgetBar({
           {Math.round(value)} / {Math.round(max)} {unit}
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-s-pill bg-s-grey-200">
+      <div className="s-progress" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
         <div
-          className={cn(
-            "h-full rounded-s-pill transition-all duration-700",
-            over && overWarn ? "bg-s-red-500" : "bg-s-blue-500"
-          )}
-          style={{ width: `${pct}%` }}
+          style={{
+            width: `${pct}%`,
+            ...(over && overWarn ? { background: "var(--s-red)" } : null),
+          }}
         />
       </div>
     </div>
@@ -151,33 +151,28 @@ export function MealPlanner({
     <Card>
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-2 space-y-0">
         <div className="flex items-start gap-3">
-          <div
-            aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-s-md bg-s-blue-100 text-s-blue-600"
-          >
-            <SIcon name="chef-hat" size={16} />
+          <div aria-hidden className="s-icon-tile mt-0.5">
+            <SIcon name="chef-hat" size={18} />
           </div>
           <div className="min-w-0 space-y-1">
             <CardTitle className="break-words">今日热量预算与 AI 控糖三餐推荐</CardTitle>
             <CardDescription className="break-words tabular-nums">
               {budget
-                ? `Katch-McArdle：去脂体重 ${budget.ffmKg.toFixed(1)}kg · BMR ${Math.round(budget.bmr)} · TDEE ${Math.round(budget.tdee)} kcal，赤字 ${TARGET_DEFICIT} kcal`
+                ? `Katch-McArdle：去脂体重 ${budget.ffmKg.toFixed(1)} kg · BMR ${Math.round(budget.bmr)} · TDEE ${Math.round(budget.tdee)} kcal，赤字 ${TARGET_DEFICIT} kcal`
                 : "录入体脂秤数据后自动计算动态 TDEE（Katch-McArdle 公式）"}
             </CardDescription>
           </div>
         </div>
-        <div className="flex w-full gap-1 rounded-s-md border-s-xs border-s-grey-200 bg-s-grey-100 p-1 sm:w-auto">
+        <div className="s-seg w-full sm:w-auto" role="tablist" aria-label="活动量">
           {ACTIVITY_LEVELS.map((a) => (
             <button
               key={a.value}
               type="button"
+              role="tab"
+              aria-selected={activityFactor === a.value}
+              data-selected={activityFactor === a.value}
               onClick={() => setActivityFactor(a.value)}
-              className={cn(
-                "min-h-10 flex-1 whitespace-nowrap rounded-s-sm px-2 py-1 text-xs font-medium sm:flex-none sm:px-2.5",
-                activityFactor === a.value
-                  ? "bg-s-white text-s-grey-900 shadow-s-card-sm"
-                  : "text-s-grey-700 active:bg-s-grey-200"
-              )}
+              className="s-seg-item !min-h-11 flex-1 whitespace-nowrap px-2 sm:flex-none sm:px-3"
             >
               {a.label}
             </button>
@@ -206,19 +201,18 @@ export function MealPlanner({
                 overWarn
               />
               {todaySummary.refinedExposureCount > 0 && (
-                <Chip
-                  color="yellow"
-                  className="mt-2 h-7 min-w-0 max-w-full px-2.5 text-[11px] font-medium"
-                >
+                <Badge variant="warning" className="mt-2 max-w-full text-[11px]">
                   今日已有 {todaySummary.refinedExposureCount} 次精制碳水暴露
-                </Chip>
+                </Badge>
               )}
             </div>
           </div>
         ) : (
-          <p className="rounded-s-sm border-s-xs border-dashed border-s-grey-400 p-3 text-xs leading-relaxed break-words text-s-grey-700">
-            暂无体成分数据：录入体脂秤数据后，将基于去脂体重（FFM）计算基础代谢与今日热量预算。
-          </p>
+          <EmptyState
+            icon={<SIcon name="chart-line" size={24} />}
+            title="暂无体成分数据"
+            description="录入体脂秤数据后，将基于去脂体重（FFM）计算基础代谢与今日热量预算。"
+          />
         )}
 
         {/* AI 生成区 */}
@@ -230,7 +224,7 @@ export function MealPlanner({
             className="min-h-[52px]"
           />
           <div className="flex flex-wrap items-center gap-3">
-            <Button onClick={handleGenerate} disabled={generating}>
+            <Button variant="default" onClick={handleGenerate} disabled={generating}>
               {generating ? (
                 <SIcon name="loader" size={16} className="animate-spin" />
               ) : recommendations ? (
@@ -251,9 +245,9 @@ export function MealPlanner({
               </Button>
             )}
             {error && (
-              <span className="flex min-w-0 items-start gap-1 text-xs leading-relaxed break-words text-s-danger-text">
-                <SIcon name="warning" size={16} className="mt-px shrink-0" />
-                {error}
+              <span className="s-insight s-insight-red min-w-0 basis-full break-words">
+                <SIcon name="warning" size={18} className="mt-px shrink-0 text-[var(--s-red)]" />
+                <span>{error}</span>
               </span>
             )}
           </div>
@@ -261,17 +255,17 @@ export function MealPlanner({
 
         {/* 推荐结果 */}
         {recommendations && (
-          <div className="-mx-5 divide-y divide-s-grey-200 border-t border-s-grey-200 sm:-mx-6">
+          <div className="space-y-3">
             {recommendations.map((rec, i) => (
               <div
                 key={`${rec.mealType}-${i}`}
-                className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-start sm:gap-4 sm:px-6"
+                className="s-tile flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:gap-4"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2">
-                    <Chip color="blue" className="h-6 min-w-0 px-2 text-[11px] font-medium">
+                    <Badge variant="info" className="px-2 text-[11px]">
                       {MEAL_TYPE_LABEL[rec.mealType]}
-                    </Chip>
+                    </Badge>
                     <span className="shrink-0 text-xs font-semibold tabular-nums text-s-grey-900">
                       {Math.round(rec.estimatedCalories)} kcal
                     </span>
@@ -280,19 +274,20 @@ export function MealPlanner({
                     {rec.title}
                   </h4>
                   <p className="text-[11px] tabular-nums text-s-grey-700">
-                    碳水 {Math.round(rec.macros.carbs)}g · 蛋白 {Math.round(rec.macros.protein)}g · 脂肪 {Math.round(rec.macros.fat)}g
+                    碳水 {Math.round(rec.macros.carbs)} g · 蛋白 {Math.round(rec.macros.protein)} g · 脂肪 {Math.round(rec.macros.fat)} g
                   </p>
                   <p className="line-clamp-2 break-words text-xs leading-relaxed text-s-grey-700">
                     <span className="font-medium text-s-grey-900">食材：</span>
                     {Array.isArray(rec.ingredients) ? rec.ingredients.join("、") : rec.ingredients}
                   </p>
                   <p className="line-clamp-2 break-words text-[11px] leading-relaxed text-s-grey-700">
-                    <span className="font-semibold text-s-blue-600">顺序：</span>
+                    <span className="font-semibold text-s-accent-text">顺序：</span>
                     {rec.recommendedSequence}
                   </p>
                 </div>
                 <Button
                   size="sm"
+                  variant="secondary"
                   className="w-full shrink-0 sm:w-auto"
                   onClick={() => onAdopt(rec)}
                 >
