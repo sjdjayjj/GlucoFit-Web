@@ -10,7 +10,6 @@ import type { ResolvedGlassTier } from "@pavlonekrasov/liquid-glass-web";
 import dynamic from "next/dynamic";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useIsDark } from "@/lib/use-is-dark";
-import { AIDiagnosisCard } from "@/components/AIDiagnosisCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BodyMetricsCard } from "@/components/BodyMetricsCard";
 import { EnergyBalanceCard } from "@/components/EnergyBalanceCard";
@@ -230,6 +229,66 @@ const SettingsDialog = dynamic(
     import("@/components/SettingsDialog").then((m) => m.SettingsDialog),
   { ssr: false }
 );
+
+/**
+ * AI 洞察卡延后挂载：它的文本块是首屏最大 contentful 元素（实测面积
+ * 16779px²），随真实内容约 2 秒绘制并成为 LCP。改为 dynamic 懒加载 +
+ * requestIdleCallback 空闲时挂载，让它退出首屏关键渲染批次；延后期间
+ * 渲染等高占位（实测高度：移动 411 / 桌面 329，种档案态），占位只放
+ * 小标题文本 + 灰块，不放大文本块，避免占位本身成为 LCP。真实卡有
+ * 缓存报告时可能更高，占位用固定高度、真实卡自然生长（挂载时多在
+ * 首屏下半部/折叠以下，不产生可见跳版）。
+ */
+function AIDiagnosisPlaceholder() {
+  return (
+    <Card className="h-[411px] md:h-[329px]" aria-hidden="true">
+      <div className="p-5 sm:p-6">
+        <CardTitle>AI 代谢诊断</CardTitle>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+        </div>
+        <div className="animate-pulse mt-4 h-24 rounded-s-md bg-s-grey-300" />
+      </div>
+    </Card>
+  );
+}
+
+const AIDiagnosisCard = dynamic(
+  () =>
+    import("@/components/AIDiagnosisCard").then((m) => m.AIDiagnosisCard),
+  // chunk 加载期间继续占位，否则卡片塌陷把下方图表顶进视口产生 CLS
+  { ssr: false, loading: () => <AIDiagnosisPlaceholder /> }
+);
+
+function DeferredAIDiagnosisCard() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const show = () => {
+      if (!cancelled) setReady(true);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(show, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = setTimeout(show, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
+
+  if (ready) return <AIDiagnosisCard />;
+
+  return <AIDiagnosisPlaceholder />;
+}
 
 /** 玻璃浮层：Tier 0（html-in-canvas）下 Chrome 已是视口层，用 absolute；其余 tier 用 fixed。
     zIndex 40（第三轮从 60 下调）：弹窗遮罩与内容都是 z-50，玻璃层必须在弹窗之下，
@@ -491,7 +550,7 @@ export default function Home() {
           {/* 右列：体征趋势与智能分析 */}
           <div className="flex flex-col gap-3.5">
             <BodyMetricsCard />
-            <AIDiagnosisCard />
+            <DeferredAIDiagnosisCard />
             <CompositionCharts />
           </div>
         </div>
