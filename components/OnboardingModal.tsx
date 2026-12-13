@@ -245,7 +245,7 @@ export function OnboardingModal({
         <div className="min-w-0 space-y-4">
           {/* 性别 */}
           <div className="space-y-1.5">
-            <Label>性别 *</Label>
+            <div className="text-[13px] font-medium leading-none text-s-grey-700">性别 *</div>
             <div className="s-seg flex w-full">
               {(Object.keys(GENDER_LABEL) as Gender[]).map((g) => (
                 <button
@@ -316,10 +316,10 @@ export function OnboardingModal({
           {/* 三档智能目标推荐 */}
           {targetOptions.length > 0 && (
             <div className="space-y-2">
-              <Label className="flex items-center gap-1.5">
+              <div className="text-[13px] font-medium leading-none text-s-grey-700 flex items-center gap-1.5">
                 <SIcon name="target" size={16} className="text-s-accent-text" />
                 智能目标推荐（三选一，也可手动微调）
-              </Label>
+              </div>
               <div className="grid gap-2">
                 {targetOptions.map((opt) => (
                   <button
@@ -388,7 +388,7 @@ export function OnboardingModal({
 
           {/* 活动等级 */}
           <div className="space-y-1.5">
-            <Label>日常静息活动等级</Label>
+            <div className="text-[13px] font-medium leading-none text-s-grey-700">日常静息活动等级</div>
             <div className="s-seg flex w-full">
               {ACTIVITY_LEVEL_OPTIONS.map((a) => (
                 <button

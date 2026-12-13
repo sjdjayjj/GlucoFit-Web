@@ -12,20 +12,13 @@ import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useIsDark } from "@/lib/use-is-dark";
 import { AIDiagnosisCard } from "@/components/AIDiagnosisCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { AuthModal } from "@/components/AuthModal";
 import { BodyMetricsCard } from "@/components/BodyMetricsCard";
-import { BodyCompositionDialog } from "@/components/BodyCompositionDialog";
-import { CravingSosDialog } from "@/components/CravingSosDialog";
 import { EnergyBalanceCard } from "@/components/EnergyBalanceCard";
-import { ExerciseLogDialog } from "@/components/ExerciseLogDialog";
 import { FastingTracker } from "@/components/FastingTracker";
 import { FloatingActionCapsule } from "@/components/FloatingActionCapsule";
 import { MealLogCard } from "@/components/MealLogCard";
-import { MealLogDialog } from "@/components/MealLogDialog";
 import { MealPlanner } from "@/components/MealPlanner";
 import { MilestoneBar } from "@/components/MilestoneBar";
-import { OnboardingModal } from "@/components/OnboardingModal";
-import { SettingsDialog } from "@/components/SettingsDialog";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AppBar } from "@/components/ui/smartisan/appbar";
@@ -66,6 +59,55 @@ const CompositionCharts = dynamic(
   () =>
     import("@/components/CompositionCharts").then((m) => m.CompositionCharts),
   { ssr: false, loading: () => <ChartSkeleton className="min-h-[560px] sm:min-h-[620px]" /> }
+);
+
+/**
+ * 弹窗组件关闭时不渲染内容，改为按需加载：首屏 JS 不再包含 7 个弹窗
+ * 及其依赖（图片上传、语音等），降低水合与首绘延迟。ssr:false 与图表一致；
+ * OnboardingModal 首访自动打开时 chunk 加载完即弹出，行为不变。
+ */
+const AuthModal = dynamic(
+  () => import("@/components/AuthModal").then((m) => m.AuthModal),
+  { ssr: false }
+);
+
+const BodyCompositionDialog = dynamic(
+  () =>
+    import("@/components/BodyCompositionDialog").then(
+      (m) => m.BodyCompositionDialog
+    ),
+  { ssr: false }
+);
+
+const CravingSosDialog = dynamic(
+  () =>
+    import("@/components/CravingSosDialog").then((m) => m.CravingSosDialog),
+  { ssr: false }
+);
+
+const ExerciseLogDialog = dynamic(
+  () =>
+    import("@/components/ExerciseLogDialog").then(
+      (m) => m.ExerciseLogDialog
+    ),
+  { ssr: false }
+);
+
+const MealLogDialog = dynamic(
+  () => import("@/components/MealLogDialog").then((m) => m.MealLogDialog),
+  { ssr: false }
+);
+
+const OnboardingModal = dynamic(
+  () =>
+    import("@/components/OnboardingModal").then((m) => m.OnboardingModal),
+  { ssr: false }
+);
+
+const SettingsDialog = dynamic(
+  () =>
+    import("@/components/SettingsDialog").then((m) => m.SettingsDialog),
+  { ssr: false }
 );
 
 /** 玻璃浮层：Tier 0（html-in-canvas）下 Chrome 已是视口层，用 absolute；其余 tier 用 fixed。

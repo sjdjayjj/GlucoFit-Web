@@ -68,10 +68,11 @@ export function PreMealRadar() {
     <div className="space-y-3">
       {/* 输入区：菜单文字 / 照片 */}
       <div className="space-y-2">
-        <Label className="text-[13px] font-semibold text-s-grey-900">
+        <Label htmlFor="pre-meal-menu" className="text-[13px] font-semibold text-s-grey-900">
           眼前这顿饭 <span className="text-[11px] font-normal text-s-grey-700">(外卖截图 / 菜单拍照 / 手动输入)</span>
         </Label>
         <Textarea
+          id="pre-meal-menu"
           rows={2}
           placeholder="如：糖醋排骨、蒜蓉西兰花、番茄蛋汤、白米饭"
           value={menuText}
@@ -80,6 +81,8 @@ export function PreMealRadar() {
         />
         <input
           ref={fileRef}
+          id="pre-meal-photo"
+          aria-label="拍照或上传菜单照片"
           type="file"
           accept="image/*"
           className="hidden"

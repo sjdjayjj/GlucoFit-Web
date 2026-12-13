@@ -153,7 +153,7 @@ export function ExerciseLogDialog({
         <div className="space-y-4">
           {/* 运动类型 */}
           <div className="space-y-2">
-            <Label>运动类型 *</Label>
+            <div className="text-[13px] font-medium leading-none text-s-grey-700">运动类型 *</div>
             <div className="flex flex-wrap gap-2">
               {CATEGORY_ORDER.map((c) => (
                 <Chip
@@ -252,7 +252,7 @@ export function ExerciseLogDialog({
 
           {/* 肌肉刺激体感 */}
           <div className="space-y-2">
-            <Label>肌肉刺激体感（可多选）</Label>
+            <div className="text-[13px] font-medium leading-none text-s-grey-700">肌肉刺激体感（可多选）</div>
             <div className="flex flex-wrap gap-2">
               {MUSCLE_FEEL_OPTIONS.map((tag) => (
                 <Chip

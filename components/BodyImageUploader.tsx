@@ -51,6 +51,8 @@ export function BodyImageUploader({
     <div className="space-y-2">
       <input
         ref={inputRef}
+        id="body-report-image"
+        aria-label="上传体脂秤截图"
         type="file"
         accept="image/*"
         className="hidden"

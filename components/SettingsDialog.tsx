@@ -248,7 +248,7 @@ export function SettingsDialog({
               {scheduleForm.enabled && (
                 <>
                   <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
-                    <Label>工作日协议（严格）</Label>
+                    <div className="text-[13px] font-medium leading-none text-s-grey-700">工作日协议（严格）</div>
                     <div className="s-seg flex w-full">
                       {(["16:8", "18:6"] as const).map((p) => (
                         <button
@@ -265,7 +265,7 @@ export function SettingsDialog({
                     </div>
                   </div>
                   <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
-                    <Label>周末协议（弹性）</Label>
+                    <div className="text-[13px] font-medium leading-none text-s-grey-700">周末协议（弹性）</div>
                     <div className="s-seg flex w-full">
                       {(["14:10", "12:12", "flexible"] as const).map((p) => (
                         <button
@@ -293,7 +293,7 @@ export function SettingsDialog({
             </h3>
             <List className="rounded-2xl border-[color:var(--s-mat-hairline)] bg-[var(--s-mat-panel)] shadow-none">
               <div className="space-y-2 px-4 py-3">
-                <Label>快速填充服务商预设</Label>
+                <div className="text-[13px] font-medium leading-none text-s-grey-700">快速填充服务商预设</div>
                 <div className="flex flex-wrap gap-1.5">
                   {PROVIDER_PRESETS.map((p) => (
                     <Chip

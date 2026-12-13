@@ -360,7 +360,7 @@ export function MealLogDialog({
               <h3 className={sectionTitle}>基础信息</h3>
 
               <div className="space-y-1.5">
-                <Label>用餐时段</Label>
+                <div className="text-[13px] font-medium leading-none text-s-grey-700">用餐时段</div>
                 <div className="flex gap-2">
                   {MEAL_TYPE_OPTIONS.map((opt) => (
                     <SegmentedButton
@@ -412,14 +412,18 @@ export function MealLogDialog({
               <section className="space-y-2 border-t border-[color:var(--s-mat-hairline)] pt-3">
                 <h3 className={sectionTitle}>食物与营养</h3>
                 <div className="space-y-1.5">
-                  <Label>热量与宏量营养素 (AI 估算，可修正)</Label>
+                  <div className="text-[13px] font-medium leading-none text-s-grey-700">热量与宏量营养素 (AI 估算，可修正)</div>
                   <div className="grid grid-cols-3 gap-2 xs:grid-cols-5">
                     {NUTRITION_FIELDS.map((f) => (
                       <div key={String(f.key)} className="min-w-0">
-                        <div className="mb-1 truncate text-center text-xs font-medium text-s-grey-700">
+                        <Label
+                          htmlFor={`meal-nutrition-${f.key}`}
+                          className="mb-1 block truncate text-center text-xs font-medium text-s-grey-700"
+                        >
                           {f.label}
-                        </div>
+                        </Label>
                         <Input
+                          id={`meal-nutrition-${f.key}`}
                           type="number"
                           inputMode="decimal"
                           min="0"
@@ -449,7 +453,7 @@ export function MealLogDialog({
               <h3 className={sectionTitle}>餐后反应</h3>
 
               <div className="space-y-2">
-                <Label>行为自检</Label>
+                <div className="text-[13px] font-medium leading-none text-s-grey-700">行为自检</div>
                 {[
                   {
                     checked: followedSequence,
@@ -486,7 +490,7 @@ export function MealLogDialog({
               </div>
 
               <div className="space-y-1.5">
-                <Label>餐后精力水平</Label>
+                <div className="text-[13px] font-medium leading-none text-s-grey-700">餐后精力水平</div>
                 <div className="flex gap-2">
                   {ENERGY_OPTIONS.map((opt) => (
                     <SegmentedButton
@@ -501,10 +505,10 @@ export function MealLogDialog({
               </div>
 
               <div className="space-y-1.5">
-                <Label>
+                <div className="text-[13px] font-medium leading-none text-s-grey-700">
                   抗饿预期时长{" "}
                   <span className="text-xs font-normal text-s-grey-700">(选填)</span>
-                </Label>
+                </div>
                 <div className="flex gap-2">
                   {SATIETY_OPTIONS.map((opt) => (
                     <SegmentedButton
@@ -545,7 +549,7 @@ export function MealLogDialog({
               <h3 className={sectionTitle}>图片与语音</h3>
 
               <div className="space-y-2">
-                <Label>
+                <Label htmlFor="meal-photo">
                   餐食照片{" "}
                   <span className="text-xs font-normal text-s-grey-700">
                     (拍照后 AI 自动估算热量与宏量)
@@ -553,6 +557,7 @@ export function MealLogDialog({
                 </Label>
                 <input
                   ref={fileRef}
+                  id="meal-photo"
                   type="file"
                   accept="image/*"
                   className="hidden"

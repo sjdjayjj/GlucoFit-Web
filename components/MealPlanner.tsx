@@ -218,6 +218,8 @@ export function MealPlanner({
         {/* AI 生成区 */}
         <div className="space-y-2">
           <Textarea
+            id="meal-planner-preferences"
+            aria-label="忌口、现有食材与偏好（选填）"
             placeholder="忌口 / 现有食材 / 偏好（选填）：如 家里有鸡胸肉、西兰花、藜麦；不吃海鲜"
             value={preferences}
             onChange={(e) => setPreferences(e.target.value)}

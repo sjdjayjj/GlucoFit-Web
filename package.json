@@ -12,6 +12,12 @@
   "engines": {
     "node": ">=18.17.0"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ],
   "dependencies": {
     "@pavlonekrasov/liquid-glass-web": "^2.1.0",
     "@phosphor-icons/react": "^2.1.10",
