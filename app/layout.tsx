@@ -4,13 +4,22 @@ import path from "node:path";
 import "./globals.css";
 import "@pavlonekrasov/liquid-glass-web/styles.css";
 import { CHROMIUM_REFRACT_INIT_SCRIPT } from "@pavlonekrasov/liquid-glass-web/core";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 export const metadata: Metadata = {
   title: "GlucoFit 代谢自动驾驶 · Metabolic Autopilot v3.0",
   description:
     "面向胰岛素抵抗与超重人群的代谢数字孪生系统：虚拟血糖/胰岛素潮汐推演、吃前排雷、水合解耦降噪与周期双模断食引擎",
   // 第三轮：之前 public/ 下没有 favicon，浏览器每次请求 /favicon.ico 都是 404
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg", apple: "/pwa-icon/apple-180" },
+  // PWA：可添加到主屏幕、全屏 standalone 启动
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "GlucoFit",
+  },
+  other: { "mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
@@ -49,6 +58,7 @@ export default function RootLayout({
       <body className="s-page min-h-dvh overflow-x-clip font-sans">
         <div aria-hidden dangerouslySetInnerHTML={{ __html: iconSprite }} />
         {children}
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
