@@ -49,6 +49,127 @@ function ChartSkeleton({ className }: { className?: string }) {
   );
 }
 
+/**
+ * 首屏骨架（mounted 门控期间，服务端直出）：与真实布局同容器、同间距、
+ * 同卡片高度（高度为本地实测：桌面 1440 / 移动 390，种档案态），
+ * 骨架块在 FCP 即绘制成为 LCP，切换真实内容时不产生 CLS。
+ * 纯静态 JSX，不读 store / 浏览器 API；灰块用 s-grey token 适配明暗。
+ */
+function HomeSkeleton() {
+  return (
+    <div className="s-page relative min-h-dvh">
+      <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-0" />
+      <p role="status" className="sr-only">
+        加载中
+      </p>
+      <div aria-hidden="true">
+        {/* 顶栏占位：与玻璃顶栏同高 48px，logo + 字样保留品牌识别 */}
+        <div
+          className="fixed inset-x-0 top-0 z-50"
+          style={{ paddingTop: "env(safe-area-inset-top)" }}
+        >
+          <div className="flex h-12 items-center gap-2.5 px-3 md:px-6">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[12px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
+              <SIcon name="activity" size={18} />
+            </div>
+            <span className="text-base font-semibold text-s-grey-900">
+              GlucoFit
+            </span>
+            <div className="ml-auto flex items-center gap-2">
+              <div className="h-[38px] w-[38px] animate-pulse rounded-full bg-s-grey-300" />
+              <div className="h-[38px] w-[38px] animate-pulse rounded-full bg-s-grey-300" />
+              <div className="h-[38px] w-20 animate-pulse rounded-s-pill bg-s-grey-300" />
+            </div>
+          </div>
+        </div>
+
+        <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.375rem)]">
+          {/* 里程碑条占位（真实高度：移动 116 / 桌面 70） */}
+          <div className="mb-2">
+            <Card className="h-[116px] md:h-[70px]">
+              <div className="animate-pulse p-4">
+                <div className="animate-pulse h-4 w-48 rounded bg-s-grey-300" />
+                <div className="animate-pulse mt-3 h-2.5 w-full rounded-s-pill bg-s-grey-300" />
+                <div className="animate-pulse mt-3 h-3 w-64 rounded bg-s-grey-300 md:hidden" />
+              </div>
+            </Card>
+          </div>
+
+          {/* 潮汐卡占位（真实高度：移动 371 / 桌面 316） */}
+          <div className="mb-2">
+            <Card className="h-[371px] md:h-[316px]">
+              <div className="p-5 sm:p-6">
+                <CardTitle>代谢数字孪生 · 血糖/胰岛素潮汐</CardTitle>
+                <CardDescription>
+                  虚拟 CGM 实时推演 · 未来 3 小时预测（虚线）
+                </CardDescription>
+                <div className="mt-5 h-44 animate-pulse rounded-s-md bg-s-grey-300 md:h-40" />
+                <div className="mt-4 flex gap-2">
+                  <div className="animate-pulse h-6 w-28 rounded-s-pill bg-s-grey-300" />
+                  <div className="animate-pulse h-6 w-28 rounded-s-pill bg-s-grey-300" />
+                  <div className="animate-pulse hidden h-6 w-24 rounded-s-pill bg-s-grey-300 sm:block" />
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="flex flex-col gap-3.5">
+              {/* 断食卡占位（真实高度：移动 370 / 桌面 362） */}
+              <Card className="h-[370px] md:h-[362px]">
+                <div className="p-5 sm:p-6">
+                  <CardTitle>断食进度</CardTitle>
+                  <CardDescription>间歇断食</CardDescription>
+                  <div className="mx-auto mt-6 h-32 w-32 animate-pulse rounded-full bg-s-grey-300" />
+                  <div className="animate-pulse mx-auto mt-6 h-4 w-48 rounded bg-s-grey-300" />
+                  <div className="animate-pulse mt-5 h-10 w-full rounded-s-pill bg-s-grey-300" />
+                </div>
+              </Card>
+              {/* 能量卡占位（真实高度：移动 327 / 桌面 335） */}
+              <Card className="h-[327px] md:h-[335px]">
+                <div className="p-5 sm:p-6">
+                  <CardTitle>今日热量收支</CardTitle>
+                  <CardDescription>
+                    净热量 = 摄入 − (静态 TDEE + 运动消耗)
+                  </CardDescription>
+                  <div className="mx-auto mt-6 h-32 w-32 animate-pulse rounded-full bg-s-grey-300" />
+                  <div className="mt-6 grid grid-cols-3 gap-2">
+                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
+                  </div>
+                </div>
+              </Card>
+            </div>
+            {/* 右列首卡占位（桌面 376，移动端在首屏以下不做） */}
+            <div className="hidden flex-col gap-3.5 md:flex">
+              <Card className="h-[376px]">
+                <div className="p-5 sm:p-6">
+                  <CardTitle>体脂秤最新状态</CardTitle>
+                  <CardDescription>身体成分与代谢评估</CardDescription>
+                  <div className="mt-5 grid grid-cols-4 gap-2">
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                  </div>
+                  <div className="mt-3 grid grid-cols-4 gap-2">
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                  </div>
+                  <div className="animate-pulse mt-5 h-16 rounded-s-md bg-s-grey-300" />
+                </div>
+              </Card>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
 const VirtualMetabolicWave = dynamic(
   () =>
     import("@/components/VirtualMetabolicWave").then((m) => m.VirtualMetabolicWave),
@@ -207,14 +328,9 @@ export default function Home() {
     : null;
 
   if (!mounted) {
-    // 避免 Zustand persist 在 SSR 水合时产生不匹配
-    return (
-      <div className="s-page flex min-h-dvh items-center justify-center">
-        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[20px] s-grad-primary text-white shadow-[0_12px_32px_rgba(53,99,232,0.35)]">
-          <SIcon name="activity" size={28} className="text-white" />
-        </div>
-      </div>
-    );
+    // 避免 Zustand persist 在 SSR 水合时产生不匹配；门控期间渲染与真实
+    // 首屏对齐的静态骨架屏（服务端直出），骨架块 FCP 即绘制成为 LCP
+    return <HomeSkeleton />;
   }
 
   const todayLabel = new Date().toLocaleDateString("zh-CN", {
