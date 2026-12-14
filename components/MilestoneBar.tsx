@@ -19,7 +19,7 @@ export function MilestoneBar() {
 
   return (
     <Card>
-      <CardContent className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4">
+      <CardContent className="flex flex-col gap-2.5 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
         <div className="flex items-center gap-2">
           <div
             aria-hidden
@@ -37,7 +37,7 @@ export function MilestoneBar() {
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-1.5">
+        <div className="flex flex-1 flex-col justify-center gap-2">
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-xs">
             <span
               className={cn(
