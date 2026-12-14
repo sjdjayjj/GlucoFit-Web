@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // PWA 图标运行时生成（仓库只存文本文件，PNG 由此路由输出）
 // /pwa-icon/192 | /pwa-icon/512 | /pwa-icon/maskable-512 | /pwa-icon/apple-180
-export const runtime = "edge";
+// Next 16 已弃用 Edge Runtime，默认 Node.js runtime 即可
 
 const VARIANTS: Record<string, { size: number; maskable: boolean }> = {
   "192": { size: 192, maskable: false },
@@ -11,11 +11,12 @@ const VARIANTS: Record<string, { size: number; maskable: boolean }> = {
   "apple-180": { size: 180, maskable: true },
 };
 
-export function GET(
+export async function GET(
   _req: Request,
-  { params }: { params: { variant: string } }
+  { params }: { params: Promise<{ variant: string }> }
 ) {
-  const v = VARIANTS[params.variant] ?? VARIANTS["512"];
+  const { variant } = await params;
+  const v = VARIANTS[variant] ?? VARIANTS["512"];
   const s = v.size;
   // maskable 全幅底、脉冲缩进安全区；普通版圆角
   const radius = v.maskable ? 0 : Math.round(s * 0.22);
