@@ -585,6 +585,12 @@
 /* ── 触控目标命中区（M2）──
    仅在触屏设备生效：用伪元素把命中区扩到 ≥44×44，视觉尺寸完全不变。 */
 @media (pointer: coarse) {
+  /* 伪元素 absolute 必须以按钮自身为定位基准：缺了 relative 时它会以最近的
+     已定位祖先（顶栏 header）为基准铺满整条，后写的按钮命中区盖住先写的，
+     移动端点主题按钮会误触设置（2026-12-14 实测）。absolute 的关闭按钮除外。 */
+  .hit-target:not(.absolute) {
+    position: relative;
+  }
   .hit-target::after {
     content: "";
     position: absolute;
