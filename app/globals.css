@@ -1259,3 +1259,84 @@ body {
   .s-mat-card { background-color: rgba(255, 255, 255, 0.94); }
   .dark .s-mat-card { background-color: rgba(26, 34, 56, 0.96); }
 }
+
+/* ============================================================
+   Liquid Glass 修复第三轮（2026-12-15）
+   线上复验：提示卡仍纯白截断（alpha .38 叠卡面 .50 复合近白 +
+   blur 18 把 1.5px 虚线抹没）；中央卡/小指标砖偏白扁平；
+   关闭态开关、未选中 chip 近白低对比；顶栏/Dock 相对扁平。
+   办法：表面层再降一档、镜面渐变减弱、瓷砖/控件改蓝调透光，
+   提示卡 alpha .22 + blur 9 让背后线条真实透过。
+   ============================================================ */
+:root {
+  --s-mat-surface: rgba(255, 255, 255, 0.42);
+  --s-chart-tooltip-bg: rgba(178, 205, 250, 0.3);
+  --s-chart-tooltip-border: rgba(53, 99, 232, 0.35);
+}
+.dark {
+  --s-mat-surface: rgba(23, 31, 53, 0.42);
+  --s-chart-tooltip-bg: rgba(44, 64, 108, 0.45);
+  --s-chart-tooltip-border: rgba(255, 255, 255, 0.28);
+}
+/* 卡面镜面渐变减弱：顶部高光保留，不再整卡刷白 */
+.s-mat-card {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0) 70%);
+}
+/* 内层瓷砖/指标砖：蓝调透光 + 镜面边，不再纯白描边扁平块 */
+.s-tile, .s-panel-white, .s-panel-grey {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(214, 226, 250, 0.16));
+  border: 1px solid rgba(53, 99, 232, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(53, 99, 232, 0.08),
+    0 2px 8px rgba(31, 41, 66, 0.05);
+}
+.dark .s-tile, .dark .s-panel-white, .dark .s-panel-grey {
+  background: linear-gradient(180deg, rgba(91, 135, 235, 0.16), rgba(46, 62, 98, 0.28));
+  border-color: rgba(255, 255, 255, 0.14);
+}
+/* 未选中 chip：磨砂蓝调 + 描边 + 高光，对比度达标 */
+.s-chip-btn:not([data-selected="true"]):not(.s-chip-btn-selected) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(214, 226, 250, 0.24));
+  border-color: rgba(53, 99, 232, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 6px rgba(31, 41, 66, 0.07);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-chip-btn:not([data-selected="true"]):not(.s-chip-btn-selected) {
+  background: linear-gradient(180deg, rgba(91, 135, 235, 0.2), rgba(46, 62, 98, 0.34));
+  border-color: rgba(255, 255, 255, 0.2);
+}
+/* 分段容器同族透光 */
+.s-seg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(214, 226, 250, 0.2));
+  border-color: rgba(53, 99, 232, 0.2);
+}
+.dark .s-seg {
+  background: linear-gradient(180deg, rgba(91, 135, 235, 0.16), rgba(46, 62, 98, 0.32));
+  border-color: rgba(255, 255, 255, 0.16);
+}
+/* 顶栏图标钮/胶囊：透光镜面，与卡片同族（尺寸间距不变） */
+.glass-topbar .s-icon-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(214, 226, 250, 0.26));
+  border: 1px solid rgba(53, 99, 232, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(31, 41, 66, 0.08);
+}
+.dark .glass-topbar .s-icon-btn {
+  background: linear-gradient(180deg, rgba(91, 135, 235, 0.24), rgba(46, 62, 98, 0.36));
+  border-color: rgba(255, 255, 255, 0.2);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .s-tile, .s-panel-white, .s-panel-grey, .s-chip-btn, .s-seg,
+  .glass-topbar .s-icon-btn {
+    background: var(--s-white);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .dark .s-tile, .dark .s-panel-white, .dark .s-panel-grey,
+  .dark .s-chip-btn, .dark .s-seg, .dark .glass-topbar .s-icon-btn {
+    background: rgba(26, 34, 56, 0.96);
+  }
+}

@@ -28,12 +28,19 @@ const DialogOverlay = React.forwardRef<
   // 滚动才恢复。遮罩卸载（退场动画结束）后派发一次 resize，
   // 触发引擎 invalidateAll 重拍；页面自身的 resize 监听只重算弹窗视口，
   // 无副作用。
-  React.useEffect(
-    () => () => {
-      window.setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
-    },
-    []
-  );
+  React.useEffect(() => {
+    // 关弹窗滚动跳动修复：Radix 锁滚动/恢复焦点会把页面滚到别处，
+    // 打开时记下 scrollY，卸载后若被改动则瞬时恢复（不触发平滑滚动）。
+    const savedY = window.scrollY;
+    return () => {
+      window.setTimeout(() => {
+        if (Math.abs(window.scrollY - savedY) > 2) {
+          window.scrollTo({ top: savedY, behavior: "instant" as ScrollBehavior });
+        }
+        window.dispatchEvent(new Event("resize"));
+      }, 60);
+    };
+  }, []);
   return (
   <DialogPrimitive.Overlay
     ref={ref}

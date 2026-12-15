@@ -106,11 +106,14 @@ export function useChartTheme(): ChartTheme {
 export function chartTooltipStyle(theme: ChartTheme): CSSProperties {
   return {
     background: theme.tooltipBg,
-    backdropFilter: "blur(18px) saturate(1.8)",
-    WebkitBackdropFilter: "blur(18px) saturate(1.8)",
+    // blur 9（原 18）：强模糊会把背后 1.5px 虚线整条抹没、看起来像纯白截断；
+    // 9px 下线条真实透过且被柔化，alpha .22 叠卡面复合后仍透光。
+    backdropFilter: "blur(7px) saturate(1.9)",
+    WebkitBackdropFilter: "blur(7px) saturate(1.9)",
     border: `1px solid ${theme.tooltipBorder}`,
     borderRadius: 12,
-    boxShadow: "var(--s-shadow-card)",
+    boxShadow:
+      "inset 0 1px 0 rgba(255,255,255,0.65), 0 10px 28px rgba(31,41,66,0.18)",
     color: theme.tooltipText,
     fontSize: 12,
     padding: "8px 10px",

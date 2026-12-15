@@ -630,7 +630,7 @@ export default function Home() {
               radius={2}
               refraction={1.25}
               frost={16}
-              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.66, edgeRingAlpha: 0.35, specular: 0.9, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.5, edgeRingAlpha: 0.45, specular: 1, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
             >
               <div className="glass-topbar">
               <AppBar
