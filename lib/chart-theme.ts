@@ -102,12 +102,14 @@ export function useChartTheme(): ChartTheme {
   return theme;
 }
 
-/** 白底 / 0.8px 描边 / 圆角 6 的统一 tooltip。 */
+/** 玻璃材质 tooltip：半透底 + backdrop-blur / 细描边 / 圆角 12，与全站同族。 */
 export function chartTooltipStyle(theme: ChartTheme): CSSProperties {
   return {
     background: theme.tooltipBg,
-    border: `0.8px solid ${theme.tooltipBorder}`,
-    borderRadius: 6,
+    backdropFilter: "blur(14px) saturate(1.7)",
+    WebkitBackdropFilter: "blur(14px) saturate(1.7)",
+    border: `1px solid ${theme.tooltipBorder}`,
+    borderRadius: 12,
     boxShadow: "var(--s-shadow-card)",
     color: theme.tooltipText,
     fontSize: 12,

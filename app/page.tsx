@@ -62,27 +62,27 @@ function HomeSkeleton() {
         加载中
       </p>
       <div aria-hidden="true">
-        {/* 顶栏占位：与玻璃顶栏同高 48px，logo + 字样保留品牌识别 */}
+        {/* 顶栏占位：与玻璃顶栏同高 52px，logo + 字样保留品牌识别 */}
         <div
           className="fixed inset-x-0 top-0 z-50"
           style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
-          <div className="flex h-12 items-center gap-2.5 px-3 md:px-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[12px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
-              <SIcon name="activity" size={18} />
+          <div className="flex h-[52px] items-center gap-2.5 px-3 md:px-6">
+            <div className="flex h-8 w-8 items-center justify-center rounded-[10px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
+              <SIcon name="activity" size={16} />
             </div>
             <span className="text-base font-semibold text-s-grey-900">
               GlucoFit
             </span>
             <div className="ml-auto flex items-center gap-2">
-              <div className="h-[38px] w-[38px] animate-pulse rounded-full bg-s-grey-300" />
-              <div className="h-[38px] w-[38px] animate-pulse rounded-full bg-s-grey-300" />
-              <div className="h-[38px] w-20 animate-pulse rounded-s-pill bg-s-grey-300" />
+              <div className="h-[34px] w-[34px] animate-pulse rounded-full bg-s-grey-300" />
+              <div className="h-[34px] w-[34px] animate-pulse rounded-full bg-s-grey-300" />
+              <div className="h-[34px] w-20 animate-pulse rounded-s-pill bg-s-grey-300" />
             </div>
           </div>
         </div>
 
-        <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.375rem)]">
+        <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3.25rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3.25rem+env(safe-area-inset-top)+0.375rem)]">
           {/* 里程碑条占位（真实高度：移动 116 / 桌面 70） */}
           <div className="mb-2">
             <Card className="h-[116px] md:h-[70px]">
@@ -478,7 +478,7 @@ export default function Home() {
       <div aria-hidden className="s-page-aurora pointer-events-none absolute inset-0" />
       {/* 顶栏已移入下方的 <GlassStage.Chrome>（液态玻璃），不再是 sticky 白条 */}
       {/* 仪表盘：Bento Grid —— 移动端单列，md+ 双列便当盒 */}
-      <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3rem+env(safe-area-inset-top)+0.375rem)]">
+      <main className="mx-auto w-full max-w-[1120px] px-3 pb-40 pt-[calc(3.25rem+env(safe-area-inset-top)+0.625rem)] md:px-6 md:pb-36 md:pt-[calc(3.25rem+env(safe-area-inset-top)+0.375rem)]">
         {/* 减重里程碑条（建档后常驻顶部） */}
         {profile && (
           <div className="mb-2 animate-fade-up">
@@ -637,14 +637,14 @@ export default function Home() {
                 className="bg-transparent"
                 title="GlucoFit"
                 leading={
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[12px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
-                    <SIcon name="activity" size={18} />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-[10px] s-grad-primary text-white shadow-[0_6px_16px_rgba(53,99,232,0.35)]">
+                    <SIcon name="activity" size={16} />
                   </div>
                 }
                 actions={
                   <>
-                    <div className="hidden h-[38px] items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-control)] px-3.5 text-xs tabular text-s-grey-800 shadow-[var(--s-mat-highlight)] backdrop-blur-[16px] backdrop-saturate-[1.6] lg:flex">
-                      <SIcon name="calendar" size={16} className="text-s-icon" />
+                    <div className="hidden h-[34px] items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-control)] px-3.5 text-xs tabular text-s-grey-800 shadow-[var(--s-mat-highlight)] backdrop-blur-[16px] backdrop-saturate-[1.6] lg:flex">
+                      <SIcon name="calendar" size={14} className="text-s-icon" />
                       <span className="whitespace-nowrap">{todayLabel}</span>
                     </div>
 
@@ -663,9 +663,9 @@ export default function Home() {
                         className="s-icon-btn hit-target hidden disabled:opacity-40 sm:inline-flex"
                       >
                         {syncing ? (
-                          <SIcon name="loader" size={18} className="animate-spin" />
+                          <SIcon name="loader" size={16} className="animate-spin" />
                         ) : (
-                          <SIcon name="upload-cloud" size={18} />
+                          <SIcon name="upload-cloud" size={16} />
                         )}
                       </button>
                     )}
@@ -679,14 +679,14 @@ export default function Home() {
                       onClick={() => setSettingsOpen(true)}
                       className="s-icon-btn hit-target"
                     >
-                      <SIcon name="gear" size={18} />
+                      <SIcon name="gear" size={16} />
                     </button>
 
                     {/* 账户状态：桌面保留邮箱 pill；移动端收成首字母头像 + 下拉菜单 */}
                     {user ? (
                       <>
                         <span
-                          className="hidden h-[38px] max-w-[170px] items-center truncate rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-panel-strong)] px-3.5 text-xs font-medium text-s-grey-800 shadow-[var(--s-mat-highlight)] sm:flex"
+                          className="hidden h-[34px] max-w-[170px] items-center truncate rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-panel-strong)] px-3.5 text-xs font-medium text-s-grey-800 shadow-[var(--s-mat-highlight)] sm:flex"
                           title={user.email}
                         >
                           {user.email}
@@ -698,7 +698,7 @@ export default function Home() {
                           onClick={handleSignOut}
                           className="s-icon-btn hit-target hidden hover:!bg-[var(--s-red-soft)] hover:!text-s-danger-text sm:inline-flex"
                         >
-                          <SIcon name="sign-in" size={18} className="rotate-180" />
+                          <SIcon name="sign-in" size={16} className="rotate-180" />
                         </button>
                         <div className="relative sm:hidden">
                           <button
@@ -741,7 +741,7 @@ export default function Home() {
                     ) : (
                       <Button
                         size="sm"
-                        className="h-[38px] px-4"
+                        className="h-[34px] px-4"
                         onClick={() => setAuthOpen(true)}
                         disabled={checking}
                       >

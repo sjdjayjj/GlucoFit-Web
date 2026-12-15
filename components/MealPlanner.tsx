@@ -7,7 +7,7 @@ import { useAISettingsStore, useGlucoFitStore, useSortedBodyRecords } from "@/li
 import { generateMealPlan, isAIConfigured } from "@/lib/ai-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { GlassTabs } from "@/components/GlassTabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/smartisan/empty-state";

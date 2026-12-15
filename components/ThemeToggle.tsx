@@ -80,7 +80,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      <SIcon name={iconName} size={18} />
+      <SIcon name={iconName} size={16} />
     </button>
   );
 }

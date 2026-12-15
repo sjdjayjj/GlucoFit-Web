@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { GlassTabs } from "@/components/GlassTabs";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useSortedBodyRecords } from "@/lib/storage";
 import { EmptyState } from "@/components/ui/smartisan/empty-state";

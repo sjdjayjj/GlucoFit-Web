@@ -111,11 +111,11 @@
   --s-toast-border: #d2b89c;
   --s-toast-text: #ad8a67;
 
-  /* ── Chart tooltip（规范恒白，暗色也保持白底） ── */
-  --s-chart-tooltip-bg: #ffffff;
-  --s-chart-tooltip-border: #e2e2e2;
-  --s-chart-tooltip-text: #333333;
-  --s-chart-tooltip-label: #797979;
+  /* ── Chart tooltip（玻璃材质：半透 + backdrop-blur，与全站同族） ── */
+  --s-chart-tooltip-bg: rgba(255, 255, 255, 0.78);
+  --s-chart-tooltip-border: rgba(31, 41, 66, 0.12);
+  --s-chart-tooltip-text: #1f2942;
+  --s-chart-tooltip-label: #667085;
 
   /* ── 图标 ── */
   --s-icon: #929292;
@@ -1106,6 +1106,11 @@ body {
   --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 26%, #232f4d) 52%, transparent);
   --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 26%, #232f4d) 52%, transparent);
   --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 40%, #232f4d) 62%, transparent);
+  /* 图表提示深色玻璃（不再恒白，与深色卡片同族） */
+  --s-chart-tooltip-bg: rgba(26, 34, 56, 0.82);
+  --s-chart-tooltip-border: rgba(255, 255, 255, 0.18);
+  --s-chart-tooltip-text: #eef2fb;
+  --s-chart-tooltip-label: #a7b0c2;
 }
 @layer utilities {
   .s-empty {
@@ -1224,6 +1229,24 @@ body {
 .lg-tabs-stretch > label {
   flex: 1 1 0%;
   min-width: 0;
+}
+/* 分段选中透镜为 accent 蓝玻璃（components/GlassTabs.tsx），选中文字转白；
+   上游选中文字默认深色，只改颜色不改上游文件。 */
+.lg-tabs-accent [role="radio"][aria-checked="true"],
+.lg-tabs-accent [aria-selected="true"],
+.lg-tabs-accent [data-state="checked"],
+.lg-tabs-accent [data-state="active"] {
+  color: #fff;
+}
+/* 顶栏收敛：栏高 52（AppBar h-12 在 page 侧覆盖为 h-[52px]），
+   图标钮视觉 38→34、胶囊同高，上下各留 9px 呼吸间距；
+   hit-target 伪元素仍扩到 ≥44，触控命中区不缩水。 */
+.glass-topbar .s-icon-btn {
+  width: 34px;
+  height: 34px;
+}
+.glass-topbar header > div {
+  height: 52px;
 }
 /* 降低透明度偏好：磨砂层变实底，保证可读（真折射层由引擎自身处理） */
 @media (prefers-reduced-transparency: reduce) {

@@ -134,8 +134,10 @@ export function EnergyBalanceCard() {
               >
                 {centerLabel}
               </div>
-              <div className="whitespace-nowrap text-[10px] font-medium tabular-nums text-s-grey-700">
-                目标赤字 {TARGET_DEFICIT} kcal
+              {/* 环内弦宽有限：两行排布，避免「目标赤字 400 kcal」单行两端被环压住 */}
+              <div className="text-center text-[10px] font-medium leading-tight tabular-nums text-s-grey-700">
+                <div>目标赤字</div>
+                <div>{TARGET_DEFICIT} kcal</div>
               </div>
             </div>
           </div>
