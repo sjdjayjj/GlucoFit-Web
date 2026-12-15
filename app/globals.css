@@ -1175,3 +1175,64 @@ body {
     backdrop-filter: none; -webkit-backdrop-filter: none;
   }
 }
+
+/* ============================================================
+   Liquid Glass 升级层（2026-12-15，参考 liquidglass.onemorethink.dev）
+   真折射层：关键卡片/按钮/分段/输入框走 components/liquid-glass 的
+   WebGL2 组件；其余内容卡走下面的镜面磨砂材质，与真折射同族：
+   顶部镜面高光 + 边缘内发光 + 更强 saturate，空间层次靠阴影分层。
+   ============================================================ */
+.s-mat-card {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0) 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    inset 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.35),
+    var(--s-mat-shadow);
+  backdrop-filter: blur(18px) saturate(1.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+}
+.dark .s-mat-card {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0) 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1),
+    var(--s-mat-shadow);
+}
+/* 内层瓷砖同步镜面边，与真折射卡同族 */
+.s-tile, .s-panel-white, .s-panel-grey, .s-panel-blue, .s-panel-yellow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-tile, .dark .s-panel-white, .dark .s-panel-grey,
+.dark .s-panel-blue, .dark .s-panel-yellow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+/* GlassTabs 等宽拉伸（全宽分段时选项均分，透镜照常滑动） */
+.lg-tabs-stretch > [role="radio"],
+.lg-tabs-stretch > button,
+.lg-tabs-stretch > label {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+/* 降低透明度偏好：磨砂层变实底，保证可读（真折射层由引擎自身处理） */
+@media (prefers-reduced-transparency: reduce) {
+  .s-mat-card, .s-tile, .s-panel-white, .s-panel-grey,
+  .s-panel-blue, .s-panel-yellow {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-image: none;
+  }
+  .s-mat-card { background-color: rgba(255, 255, 255, 0.94); }
+  .dark .s-mat-card { background-color: rgba(26, 34, 56, 0.96); }
+}

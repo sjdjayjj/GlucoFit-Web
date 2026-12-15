@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { useSortedBodyRecords } from "@/lib/storage";
 import { EmptyState } from "@/components/ui/smartisan/empty-state";
@@ -81,21 +82,14 @@ export function CompositionCharts() {
             <CardDescription>关注脂肪量下降与蛋白质量维持，判断减重是否掉肌</CardDescription>
           </div>
         </div>
-        <div className="s-seg w-full sm:w-auto" role="tablist" aria-label="趋势时间范围">
-          {RANGE_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              role="tab"
-              aria-selected={range === opt.value}
-              data-selected={range === opt.value}
-              onClick={() => setRange(opt.value)}
-              className="s-seg-item !min-h-11 flex-1 whitespace-nowrap sm:flex-none"
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <GlassTabs
+          aria-label="趋势时间范围"
+          size="lg"
+          className="lg-tabs-stretch w-full sm:w-auto"
+          value={String(range)}
+          onValueChange={(v) => setRange(Number(v) as RangeDays)}
+          options={RANGE_OPTIONS.map((opt) => ({ value: String(opt.value), label: opt.label }))}
+        />
       </CardHeader>
 
       <CardContent className="space-y-6">

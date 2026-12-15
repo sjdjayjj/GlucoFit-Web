@@ -7,6 +7,7 @@ import { useAISettingsStore, useGlucoFitStore, useSortedBodyRecords } from "@/li
 import { generateMealPlan, isAIConfigured } from "@/lib/ai-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/smartisan/empty-state";
@@ -163,21 +164,14 @@ export function MealPlanner({
             </CardDescription>
           </div>
         </div>
-        <div className="s-seg w-full sm:w-auto" role="tablist" aria-label="活动量">
-          {ACTIVITY_LEVELS.map((a) => (
-            <button
-              key={a.value}
-              type="button"
-              role="tab"
-              aria-selected={activityFactor === a.value}
-              data-selected={activityFactor === a.value}
-              onClick={() => setActivityFactor(a.value)}
-              className="s-seg-item !min-h-11 flex-1 whitespace-nowrap px-2 sm:flex-none sm:px-3"
-            >
-              {a.label}
-            </button>
-          ))}
-        </div>
+        <GlassTabs
+          aria-label="活动量"
+          size="lg"
+          className="lg-tabs-stretch w-full sm:w-auto"
+          value={String(activityFactor)}
+          onValueChange={(v) => setActivityFactor(Number(v))}
+          options={ACTIVITY_LEVELS.map((a) => ({ value: String(a.value), label: a.label }))}
+        />
       </CardHeader>
 
       <CardContent className="space-y-5">

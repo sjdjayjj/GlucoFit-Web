@@ -1,13 +1,16 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { cn } from "@/lib/utils";
 
 /**
- * Smartisan 按钮（Elevated 18:7 / Small 147:413 / Outlined 26:13）：
- * 主按钮 = 纵向蓝渐变 + 0.8px 深蓝描边 + 短投影；按下瞬时变纯色 #4772e6。
- * 白色/描边按钮按下渐变上下反转（像被按进去）。无涟漪、无 hover 缩放。
- *
- * 尺寸约定：default 40（Web 过渡）/ sm 30（规范小按钮）/ lg 60（规范大按钮）。
+ * Liquid Glass 按钮（liquidglass.onemorethink.dev GlassButton）：
+ * 主按钮 = 蓝色染色玻璃（tinted，色取宿主 bg），次按钮 = 清玻璃折射背景，
+ * 按下膨胀、拖拽拉伸回弹。link 变体是纯文字链接，不上玻璃。
+ * 尺寸约定不变：default 44 / sm 36 / lg 48 / icon 44 方。
+ * buttonVariants 保留给 error.tsx 等需要纯 class 的场合（CSS 兜底外观）。
  */
 const buttonVariants = cva(
   "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-s-pill font-semibold transition-[background-color,transform,opacity] duration-150 hover:brightness-[1.04] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-blue-200 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -46,12 +49,49 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}
 
+const GLASS_SIZE = {
+  default: "lg",
+  sm: "md",
+  lg: "lg",
+  icon: "lg",
+} as const;
+
+const GLASS_CLASS: Record<string, string> = {
+  default: "h-11 px-5 text-sm",
+  sm: "hit-target h-9 px-4 text-[13px]",
+  lg: "hit-target h-12 px-6 text-base",
+  icon: "hit-target h-11 w-11 px-0",
+};
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => {
+  ({ className, variant = "default", size = "default", type, onClick, ...props }, ref) => {
+    if (variant === "link") {
+      return (
+        <button
+          type={type}
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          onClick={onClick}
+          {...props}
+        />
+      );
+    }
+    const tinted = variant === "default" || variant === "dialog" || variant === "destructive";
     return (
-      <button
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
+      <GlassButton
+        // React 19: ref 以 prop 形式透传给 UI SDK Button
+        ref={ref as never}
+        type={type}
+        material={tinted ? "tinted" : "clear"}
+        tint={variant === "ghost" ? 0.35 : 0.55}
+        size={GLASS_SIZE[size ?? "default"]}
+        className={cn(
+          GLASS_CLASS[size ?? "default"],
+          variant === "destructive" && "bg-[#cd3f3a] text-white",
+          (variant === "default" || variant === "dialog") && "bg-[#3563e8] text-white",
+          className
+        )}
+        onClick={onClick as never}
         {...props}
       />
     );

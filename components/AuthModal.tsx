@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuthStore } from "@/lib/auth-store";
@@ -147,25 +148,17 @@ export function AuthModal({
 
             <DialogBody>
             <div className="min-w-0 space-y-4">
-              <div className="s-seg flex w-full">
-                {(
-                  [
-                    { key: "login", label: "登录" },
-                    { key: "register", label: "注册" },
-                  ] as const
-                ).map((t) => (
-                  <button
-                    key={t.key}
-                    type="button"
-                    onClick={() => setMode(t.key)}
-                    data-selected={mode === t.key}
-                    aria-pressed={mode === t.key}
-                    className="s-seg-item min-h-11 min-w-0 flex-1 px-2 text-sm"
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
+              <GlassTabs
+                aria-label="登录或注册"
+                size="lg"
+                className="lg-tabs-stretch flex w-full"
+                value={mode}
+                onValueChange={(v) => setMode(v as typeof mode)}
+                options={[
+                  { value: "login", label: "登录" },
+                  { value: "register", label: "注册" },
+                ]}
+              />
 
               <div className="min-w-0 space-y-1.5">
                 <Label htmlFor="auth-email">邮箱</Label>

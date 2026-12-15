@@ -1,21 +1,31 @@
+"use client";
+
 import * as React from "react";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { cn } from "@/lib/utils";
 
 /**
- * Smartisan Text Field（172:455）：
- * 白底 + 0.8px #e2e2e2 描边 + 6px 圆角 + 内凹阴影；
- * 聚焦只把描边变 #93b2f7，无外发光。
+ * Liquid Glass 输入框（liquidglass.onemorethink.dev GlassInput）：
+ * 磨砂玻璃字段，按压处亮起；文本类字段带液滴清除钮（从字段末端捏出、
+ * 清空后融回）。数字/密码字段关掉清除钮，避免误清录入数据。
+ * 高度 44（lg 48 档下调），与原 s-field 一致，布局不跳。
+ * className 同时给宿主（宽度）和内层 input（对齐/字重等）。
  */
+const CLEARABLE_TYPES = new Set(["text", "email", "search", "url", "tel", undefined]);
+
 const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
-  ({ className, type, ...props }, ref) => {
+  ({ className, type, size: _size, value, defaultValue, ...props }, ref) => {
     return (
-      <input
+      <GlassInput
+        ref={ref as never}
         type={type}
-        className={cn(
-          "s-field flex h-11 disabled:cursor-not-allowed disabled:opacity-40",
-          className
-        )}
-        ref={ref}
+        size="lg"
+        clearable={CLEARABLE_TYPES.has(type)}
+        clearLabel="清除"
+        className={cn("h-11 w-full", className)}
+        inputClassName={cn("tabular-nums", className)}
+        value={value === undefined ? undefined : String(value)}
+        defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
         {...props}
       />
     );

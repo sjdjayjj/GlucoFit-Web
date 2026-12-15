@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -331,25 +332,17 @@ export function MealLogDialog({
 
         <DialogBody>
         {/* v3.0 模式切换：灰底轨道 + 规范蓝选中 */}
-        <div className="s-seg flex w-full" role="tablist">
-          {(
-            [
-              { key: "plan", label: "吃前规划 · 排雷" },
-              { key: "log", label: "餐后打卡" },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setMode(t.key)}
-              data-selected={mode === t.key}
-              aria-pressed={mode === t.key}
-              className="s-seg-item min-h-11 min-w-0 flex-1 px-2"
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <GlassTabs
+          aria-label="打卡模式"
+          size="lg"
+          className="lg-tabs-stretch flex w-full"
+          value={mode}
+          onValueChange={(v) => setMode(v as typeof mode)}
+          options={[
+            { value: "plan", label: "吃前规划 · 排雷" },
+            { value: "log", label: "餐后打卡" },
+          ]}
+        />
 
         {mode === "plan" ? (
           <PreMealRadar />

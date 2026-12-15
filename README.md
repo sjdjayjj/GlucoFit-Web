@@ -51,14 +51,14 @@ v1.0 / v2.x 是「记录过去」的账本；**v3.0 进化为「预测未来、�
 - **体脂秤水合解耦诊断**：对比最近两次称重的体重/体水分/脂肪量，自动判别涨跌来自储水、肌糖原充盈、脱水还是真实脂肪变化，趋势图上方渲染定性解读胶囊，消除体重焦虑
 - **嘴馋急救 SOS**：悬浮胶囊新增闪电按钮，3 分钟多巴胺阻断交互——生理饥饿鉴别（水煮鸡胸测试）→ 替代处方（气泡水 + 巴旦木 / 60 秒呼吸动画）→ 10 分钟冲动延迟倒计时，结束后允许无罪恶感进食一小份并一键放宽明日断食窗口
 - **工作日/周末双模引擎**：设置中开启后，工作日自动执行严格断食协议（16:8 / 18:6），周末/社交日切换为防御与平衡模式（14:10 / 12:12 / 弹性），断食计时器随星期几自动调整阈值
-- **Liquid Glass 液态玻璃视觉体系**：全站统一磨砂玻璃材质（表面层 / 控件层两档，`backdrop-blur 16px + saturate`），顶栏、底部 Dock、回顶钮与对话框为真玻璃面（基于 `@pavlonekrasov/liquid-glass-web`，折射 + 高光边缘）；单一强调蓝 `#3563e8`，语义色仅用于语义（达标绿 / 警告橙 / 危险红）；圆角阶梯 卡片 24 / 内层 16 / 控件 12 / 胶囊；Phosphor 线性图标全站统一；浅 / 深双主题配全页氛围渐变背景（深色为深海军蓝渐变而非纯黑），对话框遮罩带背景模糊，并尊重 `prefers-reduced-transparency` 回退为不透明材质
+- **Liquid Glass 液态玻璃视觉体系**：全站统一磨砂玻璃材质（表面层 / 控件层两档，`backdrop-blur 16px + saturate`），顶栏、底部 Dock、回顶钮与对话框为真玻璃面（基于 `@pavlonekrasov/liquid-glass-web`）；关键卡片（潮汐/里程碑/断食/能量/体成分）、按钮、分段控件与输入框升级为 WebGL2 真折射液态玻璃（基于 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs)，MIT，源码逐字复制于 `components/liquid-glass/`，边缘折射 + 动态高光 + 液滴/透镜动效，静止时渲染循环停止，无 WebGL2 时 CSS 磨砂兜底）；单一强调蓝 `#3563e8`，语义色仅用于语义（达标绿 / 警告橙 / 危险红）；圆角阶梯 卡片 24 / 内层 16 / 控件 12 / 胶囊；Phosphor 线性图标全站统一；浅 / 深双主题配全页氛围渐变背景（深色为深海军蓝渐变而非纯黑），对话框遮罩带背景模糊，并尊重 `prefers-reduced-transparency` 回退为不透明材质
 
 ## 技术栈
 
 | 类别 | 选型 |
 |---|---|
 | 框架 | Next.js 14（App Router）+ TypeScript |
-| 样式 | Tailwind CSS + shadcn/ui 风格组件 + Phosphor 图标；Liquid Glass 液态玻璃材质（`@pavlonekrasov/liquid-glass-web` + CSS 两档磨砂玻璃令牌） |
+| 样式 | Tailwind CSS + shadcn/ui 风格组件 + Phosphor 图标；Liquid Glass 液态玻璃材质（`@pavlonekrasov/liquid-glass-web` 顶栏/Dock + Liquid Glass UI WebGL2 真折射组件 + CSS 两档磨砂玻璃令牌） |
 | 状态与缓存 | Zustand + localStorage 持久化（本地模式开箱即用） |
 | 认证与存储 | PBKDF2-SHA256 + JWT（HttpOnly Cookie）；业务数据 Cloudflare D1（REST API 直连，多租户隔离） |
 | 图表 | Recharts |

@@ -1,7 +1,8 @@
 "use client";
 
 import { SIcon } from "@/components/ui/smartisan/s-icon";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
+import { GlassCard } from "@/components/GlassCard";
 import { useProfileStore } from "@/lib/profile";
 import { useSortedBodyRecords } from "@/lib/storage";
 import { calcMilestone } from "@/lib/profile";
@@ -18,7 +19,7 @@ export function MilestoneBar() {
   const lost = m.lostKg >= 0;
 
   return (
-    <Card>
+    <GlassCard>
       <CardContent className="flex flex-col gap-2.5 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
         <div className="flex items-center gap-2">
           <div
@@ -68,6 +69,6 @@ export function MilestoneBar() {
           </div>
         </div>
       </CardContent>
-    </Card>
+    </GlassCard>
   );
 }
