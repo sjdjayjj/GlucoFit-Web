@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { GlassTabs } from "@/components/GlassTabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useGlucoFitStore } from "@/lib/storage";
@@ -246,20 +247,17 @@ export function OnboardingModal({
           {/* 性别 */}
           <div className="space-y-1.5">
             <div className="text-[13px] font-medium leading-none text-s-grey-700">性别 *</div>
-            <div className="s-seg flex w-full">
-              {(Object.keys(GENDER_LABEL) as Gender[]).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => set({ gender: g })}
-                  data-selected={form.gender === g}
-                  aria-pressed={form.gender === g}
-                  className="s-seg-item min-h-11 min-w-0 flex-1 px-2 text-sm"
-                >
-                  {GENDER_LABEL[g]}
-                </button>
-              ))}
-            </div>
+            <GlassTabs
+              aria-label="性别"
+              size="lg"
+              className="lg-tabs-stretch w-full"
+              value={form.gender}
+              onValueChange={(v) => set({ gender: v })}
+              options={(Object.keys(GENDER_LABEL) as Gender[]).map((g) => ({
+                value: g,
+                label: GENDER_LABEL[g],
+              }))}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -389,20 +387,17 @@ export function OnboardingModal({
           {/* 活动等级 */}
           <div className="space-y-1.5">
             <div className="text-[13px] font-medium leading-none text-s-grey-700">日常静息活动等级</div>
-            <div className="s-seg flex w-full">
-              {ACTIVITY_LEVEL_OPTIONS.map((a) => (
-                <button
-                  key={a.value}
-                  type="button"
-                  onClick={() => set({ activityLevel: a.value })}
-                  data-selected={form.activityLevel === a.value}
-                  aria-pressed={form.activityLevel === a.value}
-                  className="s-seg-item min-h-11 min-w-0 flex-1 px-1 text-xs"
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
+            <GlassTabs
+              aria-label="日常静息活动等级"
+              size="lg"
+              className="lg-tabs-stretch w-full"
+              value={String(form.activityLevel)}
+              onValueChange={(v) => set({ activityLevel: Number(v) as typeof form.activityLevel })}
+              options={ACTIVITY_LEVEL_OPTIONS.map((a) => ({
+                value: String(a.value),
+                label: a.label,
+              }))}
+            />
           </div>
 
           {/* 实时衍生指标 */}

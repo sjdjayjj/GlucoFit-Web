@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SIcon } from "@/components/ui/smartisan/s-icon";
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlassCard } from "@/components/GlassCard";
+import { GlassTabs } from "@/components/GlassTabs";
 import { useGlucoFitStore } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import {
@@ -190,43 +191,23 @@ export function FastingTracker() {
               <span className="font-semibold text-s-accent-text">{PROTOCOL_LABEL[protocol]}</span>
             </div>
           ) : (
-            <div className="s-seg w-full" role="group" aria-label="断食方案">
-              {PROTOCOL_OPTIONS.map((p) => {
-                const selected = goal.fastingProtocol === p;
-                return (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-pressed={selected}
-                    data-selected={selected ? "true" : undefined}
-                    onClick={() => updateGoal({ fastingProtocol: p })}
-                    className="s-seg-item min-w-0 flex-1 tabular-nums"
-                    style={{ paddingInline: 4 }}
-                  >
-                    {p}
-                  </button>
-                );
-              })}
-            </div>
+            <GlassTabs
+              aria-label="断食方案"
+              size="lg"
+              className="lg-tabs-stretch w-full tabular-nums"
+              value={goal.fastingProtocol}
+              onValueChange={(v) => updateGoal({ fastingProtocol: v })}
+              options={PROTOCOL_OPTIONS.map((p) => ({ value: p, label: p }))}
+            />
           )}
-          <div className="s-seg w-full" role="group" aria-label="进食窗口开始时间">
-            {START_HOUR_OPTIONS.map((h) => {
-              const selected = startHour === h;
-              return (
-                <button
-                  key={h}
-                  type="button"
-                  aria-pressed={selected}
-                  data-selected={selected ? "true" : undefined}
-                  onClick={() => setStartHour(h)}
-                  className="s-seg-item min-w-0 flex-1 tabular-nums"
-                  style={{ paddingInline: 4 }}
-                >
-                  {fmtClock(h)}
-                </button>
-              );
-            })}
-          </div>
+          <GlassTabs
+            aria-label="进食窗口开始时间"
+            size="lg"
+            className="lg-tabs-stretch w-full tabular-nums"
+            value={String(startHour)}
+            onValueChange={(v) => setStartHour(Number(v))}
+            options={START_HOUR_OPTIONS.map((h) => ({ value: String(h), label: fmtClock(h) }))}
+          />
         </div>
       </CardContent>
     </GlassCard>

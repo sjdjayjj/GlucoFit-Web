@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { GlassTabs } from "@/components/GlassTabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -249,37 +250,28 @@ export function SettingsDialog({
                 <>
                   <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                     <div className="text-[13px] font-medium leading-none text-s-grey-700">工作日协议（严格）</div>
-                    <div className="s-seg flex w-full">
-                      {(["16:8", "18:6"] as const).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          aria-pressed={scheduleForm.weekdayProtocol === p}
-                          data-selected={scheduleForm.weekdayProtocol === p}
-                          onClick={() => setScheduleForm((s) => ({ ...s, weekdayProtocol: p }))}
-                          className="s-seg-item min-h-11 min-w-0 flex-1 px-2 tabular-nums"
-                        >
-                          {p}
-                        </button>
-                      ))}
-                    </div>
+                    <GlassTabs
+                      aria-label="工作日协议"
+                      size="lg"
+                      className="lg-tabs-stretch w-full tabular-nums"
+                      value={scheduleForm.weekdayProtocol}
+                      onValueChange={(v) => setScheduleForm((s) => ({ ...s, weekdayProtocol: v as typeof scheduleForm.weekdayProtocol }))}
+                      options={["16:8", "18:6"].map((p) => ({ value: p, label: p }))}
+                    />
                   </div>
                   <div className="space-y-1.5 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                     <div className="text-[13px] font-medium leading-none text-s-grey-700">周末协议（弹性）</div>
-                    <div className="s-seg flex w-full">
-                      {(["14:10", "12:12", "flexible"] as const).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          aria-pressed={scheduleForm.weekendProtocol === p}
-                          data-selected={scheduleForm.weekendProtocol === p}
-                          onClick={() => setScheduleForm((s) => ({ ...s, weekendProtocol: p }))}
-                          className="s-seg-item min-h-11 min-w-0 flex-1 px-2 tabular-nums"
-                        >
-                          {p === "flexible" ? "弹性" : p}
-                        </button>
-                      ))}
-                    </div>
+                    <GlassTabs
+                      aria-label="周末协议"
+                      size="lg"
+                      className="lg-tabs-stretch w-full tabular-nums"
+                      value={scheduleForm.weekendProtocol}
+                      onValueChange={(v) => setScheduleForm((s) => ({ ...s, weekendProtocol: v as typeof scheduleForm.weekendProtocol }))}
+                      options={["14:10", "12:12", "flexible"].map((p) => ({
+                        value: p,
+                        label: p === "flexible" ? "弹性" : p,
+                      }))}
+                    />
                   </div>
                 </>
               )}
