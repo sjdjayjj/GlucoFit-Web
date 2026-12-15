@@ -246,7 +246,14 @@ const DialogBody = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "s-dialog-scroll -my-3.5 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain py-3.5",
+      // 玻璃引擎的 canvas 按设计比宿主宽（阴影/膨胀/拉伸出血室，实测全宽
+      // 输入框 +60px/侧、分段 +16px/侧），祖先无裁剪时撑大横向可滚动区；
+      // overflow-y-auto 会让 overflow-x 的 visible 计算成 auto，于是弹窗
+      // 底部出现横向滚动条。出血本就被滚动容器 padding box 裁掉、从不
+      // 可见：overflow-x-clip 去掉滚动机制（不用 hidden，避免 focus
+      // scrollIntoView 把内容横向滚偏），直接子元素 contain:paint 再让
+      // 出血不计入 scrollWidth（实测 530→470=clientWidth），视觉零变化。
+      "s-dialog-scroll -my-3.5 flex min-h-0 flex-1 flex-col gap-4 overflow-x-clip overflow-y-auto overscroll-contain py-3.5 [&>*]:[contain:paint]",
       className
     )}
     {...props}

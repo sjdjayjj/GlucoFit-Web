@@ -202,17 +202,22 @@ export function ExerciseLogDialog({
           <div className="space-y-1.5">
             <Label htmlFor="ex-kcal">消耗热量 (kcal)</Label>
             <div className="flex gap-2">
-              <Input
-                id="ex-kcal"
-                type="number"
-                inputMode="decimal"
-                min={0}
-                max={5000}
-                className="min-w-0 tabular-nums"
-                placeholder={estimated ? `估算 ${estimated.kcal} kcal` : "手动输入"}
-                value={form.caloriesBurned}
-                onChange={(e) => set({ caloriesBurned: e.target.value })}
-              />
+              {/* GlassInput 宿主自带 shrink-0 + w-full，直接放 flex 行会占满
+                  整行把「填入估算」顶出容器（实测 +130px）；包一层
+                  min-w-0 flex-1 让输入框吃剩余宽度。 */}
+              <div className="min-w-0 flex-1">
+                <Input
+                  id="ex-kcal"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={5000}
+                  className="min-w-0 tabular-nums"
+                  placeholder={estimated ? `估算 ${estimated.kcal} kcal` : "手动输入"}
+                  value={form.caloriesBurned}
+                  onChange={(e) => set({ caloriesBurned: e.target.value })}
+                />
+              </div>
               {estimated && (
                 <Button
                   type="button"
