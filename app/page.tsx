@@ -39,10 +39,10 @@ import type { MealLog, MealLogPrefill, MealRecommendation } from "@/types";
 function ChartSkeleton({ className }: { className?: string }) {
   return (
     <Card className={className}>
-      <div className="animate-pulse p-5 sm:p-6">
+      <div className="animate-shimmer p-5 sm:p-6">
         <div className="h-4 w-40 rounded bg-s-grey-100" />
         <div className="mt-2 h-3 w-64 rounded bg-s-grey-100" />
-        <div className="mt-5 h-40 rounded-s-md bg-s-grey-200" />
+        <div className="animate-shimmer mt-5 h-40 rounded-s-md skeleton-sheen" />
       </div>
     </Card>
   );
@@ -75,9 +75,9 @@ function HomeSkeleton() {
               GlucoFit
             </span>
             <div className="ml-auto flex items-center gap-2">
-              <div className="h-[34px] w-[34px] animate-pulse rounded-full bg-s-grey-300" />
-              <div className="h-[34px] w-[34px] animate-pulse rounded-full bg-s-grey-300" />
-              <div className="h-[34px] w-20 animate-pulse rounded-s-pill bg-s-grey-300" />
+              <div className="h-[34px] w-[34px] animate-shimmer rounded-full skeleton-sheen" />
+              <div className="h-[34px] w-[34px] animate-shimmer rounded-full skeleton-sheen" />
+              <div className="h-[34px] w-20 animate-shimmer rounded-s-pill skeleton-sheen" />
             </div>
           </div>
         </div>
@@ -86,10 +86,10 @@ function HomeSkeleton() {
           {/* 里程碑条占位（真实高度：移动 116 / 桌面 70） */}
           <div className="mb-2">
             <Card className="h-[116px] md:h-[70px]">
-              <div className="animate-pulse p-4">
-                <div className="animate-pulse h-4 w-48 rounded bg-s-grey-300" />
-                <div className="animate-pulse mt-3 h-2.5 w-full rounded-s-pill bg-s-grey-300" />
-                <div className="animate-pulse mt-3 h-3 w-64 rounded bg-s-grey-300 md:hidden" />
+              <div className="animate-shimmer p-4">
+                <div className="animate-shimmer h-4 w-48 rounded skeleton-sheen" />
+                <div className="animate-shimmer mt-3 h-2.5 w-full rounded-s-pill skeleton-sheen" />
+                <div className="animate-shimmer mt-3 h-3 w-64 rounded skeleton-sheen md:hidden" />
               </div>
             </Card>
           </div>
@@ -102,11 +102,11 @@ function HomeSkeleton() {
                 <CardDescription>
                   虚拟 CGM 实时推演 · 未来 3 小时预测（虚线）
                 </CardDescription>
-                <div className="mt-5 h-44 animate-pulse rounded-s-md bg-s-grey-300 md:h-40" />
+                <div className="mt-5 h-44 animate-shimmer rounded-s-md skeleton-sheen md:h-40" />
                 <div className="mt-4 flex gap-2">
-                  <div className="animate-pulse h-6 w-28 rounded-s-pill bg-s-grey-300" />
-                  <div className="animate-pulse h-6 w-28 rounded-s-pill bg-s-grey-300" />
-                  <div className="animate-pulse hidden h-6 w-24 rounded-s-pill bg-s-grey-300 sm:block" />
+                  <div className="animate-shimmer h-6 w-28 rounded-s-pill skeleton-sheen" />
+                  <div className="animate-shimmer h-6 w-28 rounded-s-pill skeleton-sheen" />
+                  <div className="animate-shimmer hidden h-6 w-24 rounded-s-pill skeleton-sheen sm:block" />
                 </div>
               </div>
             </Card>
@@ -119,9 +119,9 @@ function HomeSkeleton() {
                 <div className="p-5 sm:p-6">
                   <CardTitle>断食进度</CardTitle>
                   <CardDescription>间歇断食</CardDescription>
-                  <div className="mx-auto mt-6 h-32 w-32 animate-pulse rounded-full bg-s-grey-300" />
-                  <div className="animate-pulse mx-auto mt-6 h-4 w-48 rounded bg-s-grey-300" />
-                  <div className="animate-pulse mt-5 h-10 w-full rounded-s-pill bg-s-grey-300" />
+                  <div className="mx-auto mt-6 h-32 w-32 animate-shimmer rounded-full skeleton-sheen" />
+                  <div className="animate-shimmer mx-auto mt-6 h-4 w-48 rounded skeleton-sheen" />
+                  <div className="animate-shimmer mt-5 h-10 w-full rounded-s-pill skeleton-sheen" />
                 </div>
               </Card>
               {/* 能量卡占位（真实高度：移动 327 / 桌面 335） */}
@@ -131,11 +131,11 @@ function HomeSkeleton() {
                   <CardDescription>
                     净热量 = 摄入 − (静态 TDEE + 运动消耗)
                   </CardDescription>
-                  <div className="mx-auto mt-6 h-32 w-32 animate-pulse rounded-full bg-s-grey-300" />
+                  <div className="mx-auto mt-6 h-32 w-32 animate-shimmer rounded-full skeleton-sheen" />
                   <div className="mt-6 grid grid-cols-3 gap-2">
-                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-12 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-shimmer h-12 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-12 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-12 rounded-s-md skeleton-sheen" />
                   </div>
                 </div>
               </Card>
@@ -147,18 +147,18 @@ function HomeSkeleton() {
                   <CardTitle>体脂秤最新状态</CardTitle>
                   <CardDescription>身体成分与代谢评估</CardDescription>
                   <div className="mt-5 grid grid-cols-4 gap-2">
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
                   </div>
                   <div className="mt-3 grid grid-cols-4 gap-2">
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-                    <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+                    <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
                   </div>
-                  <div className="animate-pulse mt-5 h-16 rounded-s-md bg-s-grey-300" />
+                  <div className="animate-shimmer mt-5 h-16 rounded-s-md skeleton-sheen" />
                 </div>
               </Card>
             </div>
@@ -245,12 +245,12 @@ function AIDiagnosisPlaceholder() {
       <div className="p-5 sm:p-6">
         <CardTitle>AI 代谢诊断</CardTitle>
         <div className="mt-5 grid grid-cols-2 gap-2">
-          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
-          <div className="animate-pulse h-16 rounded-s-md bg-s-grey-300" />
+          <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+          <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+          <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
+          <div className="animate-shimmer h-16 rounded-s-md skeleton-sheen" />
         </div>
-        <div className="animate-pulse mt-4 h-24 rounded-s-md bg-s-grey-300" />
+        <div className="animate-shimmer mt-4 h-24 rounded-s-md skeleton-sheen" />
       </div>
     </Card>
   );

@@ -106,8 +106,8 @@ export function useChartTheme(): ChartTheme {
 export function chartTooltipStyle(theme: ChartTheme): CSSProperties {
   return {
     background: theme.tooltipBg,
-    backdropFilter: "blur(14px) saturate(1.7)",
-    WebkitBackdropFilter: "blur(14px) saturate(1.7)",
+    backdropFilter: "blur(18px) saturate(1.8)",
+    WebkitBackdropFilter: "blur(18px) saturate(1.8)",
     border: `1px solid ${theme.tooltipBorder}`,
     borderRadius: 12,
     boxShadow: "var(--s-shadow-card)",

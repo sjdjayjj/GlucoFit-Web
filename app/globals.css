@@ -111,9 +111,9 @@
   --s-toast-border: #d2b89c;
   --s-toast-text: #ad8a67;
 
-  /* ── Chart tooltip（玻璃材质：半透 + backdrop-blur，与全站同族） ── */
-  --s-chart-tooltip-bg: rgba(255, 255, 255, 0.78);
-  --s-chart-tooltip-border: rgba(31, 41, 66, 0.12);
+  /* ── Chart tooltip（玻璃材质：真半透 0.38 + backdrop-blur；0.78 线上复验近纯白不透、背后虚线被截断） ── */
+  --s-chart-tooltip-bg: rgba(255, 255, 255, 0.38);
+  --s-chart-tooltip-border: rgba(31, 41, 66, 0.18);
   --s-chart-tooltip-text: #1f2942;
   --s-chart-tooltip-label: #667085;
 
@@ -809,9 +809,9 @@ body {
   }
   .s-btn:active { transform: scale(0.97); }
   .s-btn:disabled { opacity: 0.45; pointer-events: none; }
-  .s-btn-primary { background: var(--s-accent); color: #fff; box-shadow: 0 6px 16px rgba(53,99,232,.32), var(--s-mat-highlight); }
-  .s-btn-primary:hover { background: var(--s-accent-strong); }
-  .dark .s-btn-primary { background: #4a72c9; }
+  .s-btn-primary { background-image: var(--s-grad-primary); color: #fff; box-shadow: 0 6px 16px rgba(53,99,232,.32), var(--s-mat-highlight); }
+  .s-btn-primary:hover { filter: brightness(1.06); }
+  .dark .s-btn-primary { background-image: var(--s-grad-primary); }
   .s-btn-secondary {
     background: var(--s-mat-panel-strong); color: var(--s-grey-900);
     border: 1px solid var(--s-mat-hairline); box-shadow: var(--s-mat-highlight);
@@ -819,8 +819,8 @@ body {
   .s-btn-secondary:hover { background: var(--s-accent-soft); }
   .s-btn-text { color: var(--s-accent-text); padding: 0 12px; }
   .s-btn-text:hover { background: var(--s-accent-soft); }
-  .s-btn-danger { background: var(--s-red); color: #fff; }
-  .dark .s-btn-danger { background: #b3261e; }
+  .s-btn-danger { background-image: linear-gradient(180deg, #d84a41 0%, var(--s-red) 100%); color: #fff; box-shadow: 0 6px 16px rgba(198,47,39,.3), var(--s-mat-highlight); }
+  .dark .s-btn-danger { background-image: linear-gradient(180deg, #c23a32 0%, #b3261e 100%); }
   /* 分段控件：一套容器 + 一套选中态 */
   .s-seg {
     display: inline-flex; align-items: stretch; gap: 2px; padding: 3px;
@@ -836,10 +836,10 @@ body {
   .s-seg-item:hover { color: var(--s-grey-900); }
   .s-seg-item:active { transform: scale(0.97); }
   .s-seg-item[data-selected="true"], .s-seg-item-selected {
-    background: var(--s-accent); color: #fff;
+    background-image: var(--s-grad-primary); color: #fff;
     box-shadow: 0 4px 12px rgba(53,99,232,.3), var(--s-mat-highlight);
   }
-  .dark .s-seg-item[data-selected="true"], .dark .s-seg-item-selected { background: #4a72c9; }
+  .dark .s-seg-item[data-selected="true"], .dark .s-seg-item-selected { background-image: var(--s-grad-primary); }
   /* chips：一套未选/选中 */
   .s-chip-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -852,10 +852,10 @@ body {
   .s-chip-btn:hover { background: var(--s-accent-soft); }
   .s-chip-btn:active { transform: scale(0.97); }
   .s-chip-btn[data-selected="true"], .s-chip-btn-selected {
-    background: var(--s-accent); color: #fff; border-color: transparent;
+    background-image: var(--s-grad-primary); color: #fff; border-color: transparent;
     box-shadow: 0 4px 12px rgba(53,99,232,.3), var(--s-mat-highlight);
   }
-  .dark .s-chip-btn[data-selected="true"], .dark .s-chip-btn-selected { background: #4a72c9; }
+  .dark .s-chip-btn[data-selected="true"], .dark .s-chip-btn-selected { background-image: var(--s-grad-primary); }
   /* 输入材质（裸 input/select/textarea 用） */
   .s-field {
     width: 100%; min-height: 44px; padding: 10px 14px;
@@ -965,7 +965,7 @@ select.s-field, select.s-select {
    ============================================================ */
 :root {
   --s-mat-surface: rgba(255, 255, 255, 0.64);
-  --s-mat-control: rgba(255, 255, 255, 0.4);
+  --s-mat-control: rgba(255, 255, 255, 0.28);
   --s-mat-blur: blur(16px) saturate(1.6);
   /* 旧 token 全部指向两档，不再各行其是 */
   --s-mat-card: var(--s-mat-surface);
@@ -985,7 +985,7 @@ select.s-field, select.s-select {
 }
 .dark {
   --s-mat-surface: rgba(23, 31, 53, 0.64);
-  --s-mat-control: rgba(46, 62, 98, 0.52);
+  --s-mat-control: rgba(46, 62, 98, 0.42);
   --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 34%, #232f4d) 52%, transparent);
   --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 34%, #232f4d) 52%, transparent);
   --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 34%, #232f4d) 52%, transparent);
@@ -1092,7 +1092,7 @@ body {
    内容在页眉/页脚横条边缘干净淡出，不再半行硬切。
    ============================================================ */
 :root {
-  --s-mat-surface: rgba(255, 255, 255, 0.6);
+  --s-mat-surface: rgba(255, 255, 255, 0.5);
   --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #3563e8 18%, #ffffff) 40%, transparent);
   --s-tint-green: color-mix(in srgb, color-mix(in srgb, #3d8b1e 18%, #ffffff) 40%, transparent);
   --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #d97706 18%, #ffffff) 40%, transparent);
@@ -1100,14 +1100,14 @@ body {
   --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #3563e8 34%, #ffffff) 52%, transparent);
 }
 .dark {
-  --s-mat-surface: rgba(23, 31, 53, 0.6);
+  --s-mat-surface: rgba(23, 31, 53, 0.5);
   --s-tint-accent: color-mix(in srgb, color-mix(in srgb, #5b87eb 26%, #232f4d) 52%, transparent);
   --s-tint-green: color-mix(in srgb, color-mix(in srgb, #8fce62 26%, #232f4d) 52%, transparent);
   --s-tint-orange: color-mix(in srgb, color-mix(in srgb, #f0b269 26%, #232f4d) 52%, transparent);
   --s-tint-red: color-mix(in srgb, color-mix(in srgb, #ff8a7a 26%, #232f4d) 52%, transparent);
   --s-accent-soft-strong: color-mix(in srgb, color-mix(in srgb, #5b87eb 40%, #232f4d) 62%, transparent);
   /* 图表提示深色玻璃（不再恒白，与深色卡片同族） */
-  --s-chart-tooltip-bg: rgba(26, 34, 56, 0.82);
+  --s-chart-tooltip-bg: rgba(26, 34, 56, 0.62);
   --s-chart-tooltip-border: rgba(255, 255, 255, 0.18);
   --s-chart-tooltip-text: #eef2fb;
   --s-chart-tooltip-label: #a7b0c2;

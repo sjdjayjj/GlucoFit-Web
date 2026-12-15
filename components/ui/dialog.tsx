@@ -21,7 +21,20 @@ const DialogClose = DialogPrimitive.Close;
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
->(({ className, ...props }, ref) => (
+>(({ className, ...props }, ref) => {
+  // 关弹窗残影修复：新玻璃引擎（liquid-glass）按宿主背后的 DOM 快照折射，
+  // 只在主题切换 / 窗口 resize 时重拍快照。弹窗打开期间卡片快照拍进了
+  // 压暗遮罩 + 弹窗按钮，关闭后不重拍，主页卡片整体变灰、残留按钮虚影，
+  // 滚动才恢复。遮罩卸载（退场动画结束）后派发一次 resize，
+  // 触发引擎 invalidateAll 重拍；页面自身的 resize 监听只重算弹窗视口，
+  // 无副作用。
+  React.useEffect(
+    () => () => {
+      window.setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+    },
+    []
+  );
+  return (
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
@@ -32,7 +45,8 @@ const DialogOverlay = React.forwardRef<
     )}
     {...props}
   />
-));
+  );
+});
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 /**

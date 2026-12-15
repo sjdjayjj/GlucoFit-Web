@@ -22,7 +22,7 @@ export function GlassTabs<T extends string>({
       {...props}
       highlightClassName={
         highlightClassName ??
-        "bg-[#3563e8] shadow-[0_4px_12px_rgba(53,99,232,0.3)] dark:bg-[#4a72c9]"
+        "bg-[linear-gradient(180deg,#3d6ef0,#3563e8)] shadow-[0_4px_12px_rgba(53,99,232,0.3),inset_0_1px_0_rgba(255,255,255,0.35)] dark:bg-[linear-gradient(180deg,#527bd6,#4a72c9)]"
       }
       className={cn("lg-tabs-accent", className)}
     />
