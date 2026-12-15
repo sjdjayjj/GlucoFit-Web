@@ -1340,3 +1340,136 @@ body {
     background: rgba(26, 34, 56, 0.96);
   }
 }
+
+/* ============================================================
+   Liquid Glass 全面漏检审计（2026-12-15 第四轮）
+   逐空间审计发现仍偏扁平的表面：原生字段（Textarea/日期/选择）、
+   进度条、卡片头图标块、圆形图标钮、次按钮、洞察块、空状态、
+   滚动条、滑杆。统一补蓝调透光渐变 + 镜面高光 + 内凹/投影，
+   与瓷砖/chip 同族；浅色靠蓝调与高光区分，深色同步。
+   ============================================================ */
+.s-field {
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(214,226,250,0.30));
+  border-color: rgba(53,99,232,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(53,99,232,0.08), inset 0 2px 6px rgba(31,41,66,0.05), 0 2px 8px rgba(31,41,66,0.05);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-field {
+  background: linear-gradient(180deg, rgba(91,135,235,0.20), rgba(46,62,98,0.36));
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 2px 6px rgba(0,0,0,0.25);
+}
+.s-field:focus {
+  border-color: rgba(53,99,232,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 3px var(--s-accent-soft-strong), 0 4px 14px rgba(53,99,232,0.14);
+}
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.85); opacity: 0.8; }
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+
+.s-progress {
+  background: linear-gradient(180deg, rgba(53,99,232,0.10), rgba(53,99,232,0.20));
+  box-shadow: inset 0 1px 3px rgba(31,41,66,0.14), inset 0 -1px 0 rgba(255,255,255,0.7);
+  border: 1px solid rgba(53,99,232,0.14);
+}
+.dark .s-progress {
+  background: linear-gradient(180deg, rgba(91,135,235,0.14), rgba(91,135,235,0.26));
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.4), inset 0 -1px 0 rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.12);
+}
+.s-progress > * {
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 55%), linear-gradient(90deg, var(--s-accent), var(--s-teal));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 1px 6px rgba(53,99,232,0.35);
+}
+
+.s-icon-tile, .s-empty-icon {
+  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(214,226,250,0.30));
+  border-color: rgba(53,99,232,0.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(53,99,232,0.10), 0 3px 10px rgba(53,99,232,0.12);
+  backdrop-filter: blur(10px) saturate(1.6);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6);
+}
+.dark .s-icon-tile, .dark .s-empty-icon {
+  background: linear-gradient(180deg, rgba(91,135,235,0.26), rgba(46,62,98,0.38));
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.s-icon-btn {
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(214,226,250,0.28));
+  border-color: rgba(53,99,232,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(53,99,232,0.08), 0 3px 10px rgba(31,41,66,0.08);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-icon-btn {
+  background: linear-gradient(180deg, rgba(91,135,235,0.24), rgba(46,62,98,0.38));
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.s-btn-secondary {
+  background: linear-gradient(180deg, rgba(255,255,255,0.68), rgba(214,226,250,0.32));
+  border-color: rgba(53,99,232,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(53,99,232,0.08), 0 3px 10px rgba(31,41,66,0.08);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-btn-secondary {
+  background: linear-gradient(180deg, rgba(91,135,235,0.24), rgba(46,62,98,0.40));
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.s-insight, .s-insight-green, .s-insight-orange, .s-insight-red {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.05) 60%);
+  border-color: rgba(53,99,232,0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(53,99,232,0.06), 0 2px 8px rgba(31,41,66,0.05);
+}
+.dark .s-insight, .dark .s-insight-green, .dark .s-insight-orange, .dark .s-insight-red {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02) 60%);
+  border-color: rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
+.s-empty {
+  background: linear-gradient(180deg, rgba(255,255,255,0.44), rgba(214,226,250,0.20));
+  border-color: rgba(53,99,232,0.26);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+.dark .s-empty {
+  background: linear-gradient(180deg, rgba(91,135,235,0.16), rgba(46,62,98,0.30));
+  border-color: rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+* { scrollbar-color: rgba(91,135,235,0.42) transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(91,135,235,0.42), rgba(53,99,232,0.30));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(91,135,235,0.62), rgba(53,99,232,0.48)); background-clip: padding-box; }
+
+.s-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 55%), linear-gradient(90deg, #668ff7 0%, #7ca3fb var(--p,0%), rgba(53,99,232,0.16) var(--p,0%), rgba(53,99,232,0.16) 100%);
+  box-shadow: inset 0 1px 3px rgba(31,41,66,0.18);
+}
+.s-slider::-webkit-slider-thumb, .s-slider::-moz-range-thumb {
+  border: 1px solid rgba(53,99,232,0.28);
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,226,250,0.75));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 3px 10px rgba(31,41,66,0.18);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .s-field, .s-icon-tile, .s-empty-icon, .s-icon-btn, .s-btn-secondary, .s-empty {
+    background: var(--s-white); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .dark .s-field, .dark .s-icon-tile, .dark .s-empty-icon, .dark .s-icon-btn, .dark .s-btn-secondary, .dark .s-empty {
+    background: rgba(26,34,56,0.96);
+  }
+}

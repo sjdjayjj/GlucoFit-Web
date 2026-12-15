@@ -40,8 +40,8 @@ function ChartSkeleton({ className }: { className?: string }) {
   return (
     <Card className={className}>
       <div className="animate-shimmer p-5 sm:p-6">
-        <div className="h-4 w-40 rounded bg-s-grey-100" />
-        <div className="mt-2 h-3 w-64 rounded bg-s-grey-100" />
+        <div className="h-4 w-40 rounded skeleton-sheen" />
+        <div className="mt-2 h-3 w-64 rounded skeleton-sheen" />
         <div className="animate-shimmer mt-5 h-40 rounded-s-md skeleton-sheen" />
       </div>
     </Card>
@@ -526,7 +526,7 @@ export default function Home() {
                     </p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-s-grey-200">
+                  <div className="divide-y divide-[var(--s-mat-hairline)]">
                     {todayMeals.map((log) => (
                       <MealLogCard
                         key={log.id}

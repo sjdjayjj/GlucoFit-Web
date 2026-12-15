@@ -31,14 +31,14 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
         size="lg"
         clearable={CLEARABLE_TYPES.has(type)}
         clearLabel="清除"
-        tint={isDark ? 0.38 : 0.82}
+        tint={isDark ? 0.55 : 0.82}
         blur={8}
         optics={{
-          tintColor: isDark ? "#2a3a5f" : "#ffffff",
-          dark: { tintColor: "#2a3a5f", tint: 0.38 },
+          tintColor: isDark ? "#35508c" : "#ffffff",
+          dark: { tintColor: "#35508c", tint: 0.55 },
         }}
         className={cn(
-          "h-11 w-full bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.7] dark:bg-[#2a3a5f]/45",
+          "h-11 w-full bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.7] dark:bg-[#35508c]/60 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]",
           className
         )}
         inputClassName={cn(
