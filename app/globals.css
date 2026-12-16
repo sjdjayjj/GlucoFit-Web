@@ -1685,3 +1685,60 @@ body, .dark body { background-image: none; }
   .s-glass-pop { background: rgba(248,250,253,1); }
   .dark .s-glass-pop { background: rgba(23,32,54,1); }
 }
+
+/* ── 官方 Liquid Glass 新组件（2026-12-16）：Switch / Toast / DropdownMenu ──
+   上游文件逐字复制零修改；本站 Tailwind 3.4 不识别上游（Tailwind v4 语法）
+   的少数类名，在此逐条等价垫片。Switch 行布局同理：官方组件无 className
+   入口，整行撑满与字号对齐靠结构选择器。 */
+
+/* Switch 整行：文字左、开关右，行高 ≥44（label 可点，触控达标） */
+.glass-switch-row > div {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.glass-switch-row label {
+  min-width: 0;
+  flex: 1;
+}
+.glass-switch-row label > span:first-child {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--s-grey-900);
+}
+.glass-switch-row label > span:nth-child(2) {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--s-grey-700);
+  overflow-wrap: break-word;
+}
+
+/* Tailwind v4 类名垫片（glass-toast.tsx 的 FALLBACK / PLACE / MOTION 等） */
+.h-\(--toast-front-height\) { height: var(--toast-front-height); }
+.data-\[front\]\:h-\(--toast-height\)[data-front] { height: var(--toast-height); }
+.bg-white\/\(--glass-toast-tint\) { background-color: rgb(255 255 255 / var(--glass-toast-tint)); }
+.dark .dark\:bg-black\/\(--glass-toast-tint\) { background-color: rgb(0 0 0 / var(--glass-toast-tint)); }
+.backdrop-blur-\(--glass-toast-blur\) {
+  -webkit-backdrop-filter: blur(var(--glass-toast-blur));
+  backdrop-filter: blur(var(--glass-toast-blur));
+}
+.border-black\/8 { border-color: rgb(0 0 0 / 0.08); }
+.dark .dark\:border-white\/8 { border-color: rgb(255 255 255 / 0.08); }
+.size-5\.5 { width: 1.375rem; height: 1.375rem; }
+.group\/toast[data-ending-style] .group-data-\[ending-style\]\/toast\:invisible\! { visibility: hidden !important; }
+.group\/toast:not([data-front]) .group-\[\:not\(\[data-front\]\)\]\/toast\:opacity-\(--glass-toast-open\) { opacity: var(--glass-toast-open); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce\:\[transition-property\:opacity\]\! { transition-property: opacity !important; }
+  .motion-reduce\:\[transition-delay\:0s\]\! { transition-delay: 0s !important; }
+}
+/* Tailwind 3.4 不生成 bg-current/<alpha>（菜单高亮项 / 分隔线） */
+.data-\[highlighted\]\:bg-current\/10[data-highlighted] {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+.bg-current\/15 {
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
+}

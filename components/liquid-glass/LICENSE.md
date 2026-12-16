@@ -2,7 +2,9 @@
 
 The component and engine files in this directory (engine.ts, dom-snapshot.ts,
 glass-layer.tsx, glass-card.tsx, glass-badge.tsx, glass-button.tsx,
-glass-tabs.tsx, glass-lens.tsx, glass-input.tsx) are copied verbatim from
+glass-tabs.tsx, glass-lens.tsx, glass-input.tsx, glass-toast.tsx,
+glass-gather.ts, glass-dropdown-menu.tsx, glass-popup.tsx, and controls/
+including controls/glass/) are copied verbatim from
 Liquid Glass UI by Bilal Abdullah Gürşen:
 https://liquidglass.onemorethink.dev/docs
 (source: https://github.com/bilalgursen/liquid-glass)

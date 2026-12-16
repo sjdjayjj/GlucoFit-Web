@@ -235,16 +235,12 @@ export function SettingsDialog({
               周期双模引擎
             </h3>
             <List className="rounded-2xl border-[color:var(--s-mat-hairline)] bg-[var(--s-mat-panel)] shadow-none">
-              <div className="flex min-h-[56px] items-center gap-3 px-4 py-3">
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-sm font-medium text-s-grey-900">工作日/周末双模</p>
-                  <p className="break-words text-xs leading-relaxed text-s-grey-700">
-                    开启后工作日（周一至五）执行严格断食自动驾驶，周末/社交日自动切换为防御与平衡模式。
-                  </p>
-                </div>
+              <div className="flex min-h-[56px] items-center px-4 py-3">
                 <Switch
                   checked={scheduleForm.enabled}
                   onCheckedChange={(v) => setScheduleForm((s) => ({ ...s, enabled: v }))}
+                  label="工作日/周末双模"
+                  description="开启后工作日（周一至五）执行严格断食自动驾驶，周末/社交日自动切换为防御与平衡模式。"
                 />
               </div>
               {scheduleForm.enabled && (
@@ -380,18 +376,12 @@ export function SettingsDialog({
                 </div>
               </div>
 
-              <div className="flex min-h-[56px] items-center gap-3 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <Label htmlFor="ai-deep-thinking">深度思考模式</Label>
-                  <p className="break-words text-xs leading-relaxed text-s-grey-700">
-                    开启后请求携带 enable_thinking 参数（Qwen3 / SiliconFlow
-                    等支持的推理模型生效），响应更慢但推理更深，默认关闭
-                  </p>
-                </div>
+              <div className="flex min-h-[56px] items-center border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <Switch
-                  id="ai-deep-thinking"
                   checked={form.deepThinking === true}
                   onCheckedChange={(v) => set({ deepThinking: v })}
+                  label="深度思考模式"
+                  description="开启后请求携带 enable_thinking 参数（Qwen3 / SiliconFlow 等支持的推理模型生效），响应更慢但推理更深，默认关闭"
                 />
               </div>
 

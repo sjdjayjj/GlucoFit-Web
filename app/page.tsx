@@ -21,7 +21,7 @@ import { MilestoneBar } from "@/components/MilestoneBar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AppBar } from "@/components/ui/smartisan/appbar";
-import { Toast, ToastHost } from "@/components/ui/smartisan/toast";
+import { toast } from "@ui-sdk/react/toast";
 import { useGlucoFitStore } from "@/lib/storage";
 import { useProfileStore } from "@/lib/profile";
 import { useAuthStore } from "@/lib/auth-store";
@@ -231,6 +231,25 @@ const SettingsDialog = dynamic(
 );
 
 /**
+ * 官方 Liquid Glass Toast / 账户菜单：glass-toast + glass-popup 体积不小，
+ * 且首屏不出现，dynamic 懒加载不进首屏 chunk。toast() 本身从
+ * @ui-sdk/react/toast 直引（官方 glass-toast 转出的同一队列），
+ * GlassToaster 挂载前发出的提示会排队等它挂载后显示。
+ */
+const GlassToaster = dynamic(
+  () =>
+    import("@/components/liquid-glass/glass-toast").then(
+      (m) => m.GlassToaster
+    ),
+  { ssr: false }
+);
+
+const AccountMenu = dynamic(
+  () => import("@/components/AccountMenu").then((m) => m.AccountMenu),
+  { ssr: false }
+);
+
+/**
  * AI 洞察卡延后挂载：它的文本块是首屏最大 contentful 元素（实测面积
  * 16779px²），随真实内容约 2 秒绘制并成为 LCP。改为 dynamic 懒加载 +
  * requestIdleCallback 空闲时挂载，让它退出首屏关键渲染批次；延后期间
@@ -313,9 +332,6 @@ export default function Home() {
   const [authOpen, setAuthOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [sosOpen, setSosOpen] = useState(false);
-  const [toast, setToast] = useState<{ ok: boolean; message: string } | null>(null);
-  /** 移动端账户菜单（邮箱 + 退出登录收进头像里） */
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   /** 当前液态玻璃渲染 tier（决定 Chrome 浮层用 fixed 还是 absolute） */
   const [glassTier, setGlassTier] = useState<ResolvedGlassTier | null>(null);
 
@@ -355,22 +371,15 @@ export default function Home() {
     }
   }, [mounted, checking, user, profile, onboardingDismissed]);
 
-  // 轻提示自动消失
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 4000);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
   // 本地存储配额耗尽（localStorage 写入失败）：明确提示，不静默丢数据
   // 必须在 mounted 提前 return 之前注册，保证 hooks 调用顺序恒定
   useEffect(
     () =>
       onStorageQuotaExceeded(() => {
-        setToast({
-          ok: false,
-          message: "本地存储空间已满：本次修改可能未保存，请删除旧记录或清理浏览器存储",
-        });
+        toast.error(
+          "本地存储空间已满：本次修改可能未保存，请删除旧记录或清理浏览器存储",
+          { duration: 8000 }
+        );
       }),
     []
   );
@@ -442,7 +451,10 @@ export default function Home() {
     });
   };
 
-  const showToast = (ok: boolean, message: string) => setToast({ ok, message });
+  const showToast = (ok: boolean, message: string) => {
+    if (ok) toast.success(message, { duration: 4000 });
+    else toast.error(message, { duration: 4000 });
+  };
 
   const handleSync = async () => {
     try {
@@ -561,25 +573,17 @@ export default function Home() {
       </main>
 
 
-      {/* 同步结果轻提示 */}
-      {toast && (
-        <ToastHost>
-          <Toast
-            tone={toast.ok ? "default" : "danger"}
-            className="pointer-events-auto max-w-[92vw] gap-2 whitespace-normal px-4 py-2.5 text-left text-[13px]"
-          >
-            <span className="truncate">{toast.message}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="关闭提示"
-              className="shrink-0 opacity-70"
-            >
-              <SIcon name="close" size={16} />
-            </button>
-          </Toast>
-        </ToastHost>
-      )}
+      {/* 同步结果轻提示：官方 GlassToaster，底部居中（与旧 ToastHost 同位，
+          offset 96 避开 Dock + safe-area）；gather 关，页面不做靠拢动画守性能红线 */}
+      <GlassToaster
+        side="bottom"
+        align="center"
+        offset={96}
+        gather={false}
+        labels={{ less: "收起", clear: "清除" }}
+        pendingAnnouncement="处理中"
+        aria-label="通知"
+      />
 
       {/* 全局弹窗 */}
       <BodyCompositionDialog open={bodyDialogOpen} onOpenChange={setBodyDialogOpen} />
@@ -666,7 +670,7 @@ export default function Home() {
                             ? `上次同步 ${new Date(lastSyncAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
                             : "同步数据至云端"
                         }
-                        className="s-icon-btn hit-target hidden disabled:opacity-40 sm:inline-flex"
+                        className="s-icon-btn hit-target disabled:opacity-40 max-sm:!hidden"
                       >
                         {syncing ? (
                           <SIcon name="loader" size={16} className="animate-spin" />
@@ -702,46 +706,15 @@ export default function Home() {
                           aria-label="退出登录"
                           title="退出登录"
                           onClick={handleSignOut}
-                          className="s-icon-btn hit-target hidden hover:!bg-[var(--s-red-soft)] hover:!text-s-danger-text sm:inline-flex"
+                          className="s-icon-btn hit-target hover:!bg-[var(--s-red-soft)] hover:!text-s-danger-text max-sm:!hidden"
                         >
                           <SIcon name="sign-in" size={16} className="rotate-180" />
                         </button>
-                        <div className="relative sm:hidden">
-                          <button
-                            type="button"
-                            aria-label={`账户 ${user.email}`}
-                            aria-expanded={accountMenuOpen}
-                            onClick={() => setAccountMenuOpen((v) => !v)}
-                            className="s-icon-btn hit-target text-xs font-bold uppercase"
-                          >
-                            {user.email.trim().charAt(0) || "U"}
-                          </button>
-                          {accountMenuOpen && (
-                            <>
-                              <button
-                                type="button"
-                                aria-label="关闭账户菜单"
-                                className="fixed inset-0 z-40 cursor-default"
-                                onClick={() => setAccountMenuOpen(false)}
-                              />
-                              <div className="s-mat-card absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-[16px] p-1.5">
-                                <div className="truncate px-2 py-1 text-xs text-s-grey-700" title={user.email}>
-                                  {user.email}
-                                </div>
-                                <button
-                                  type="button"
-                                  className="flex min-h-11 w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-[13px] font-medium text-s-danger-text hover:bg-[var(--s-red-soft)]"
-                                  onClick={() => {
-                                    setAccountMenuOpen(false);
-                                    void handleSignOut();
-                                  }}
-                                >
-                                  <SIcon name="sign-in" size={16} className="rotate-180" />
-                                  退出登录
-                                </button>
-                              </div>
-                            </>
-                          )}
+                        <div className="sm:hidden">
+                          <AccountMenu
+                            email={user.email}
+                            onSignOut={() => void handleSignOut()}
+                          />
                         </div>
                       </>
                     ) : (

@@ -239,19 +239,12 @@ export function ExerciseLogDialog({
           </div>
 
           {/* 是否餐后 */}
-          <div className="s-tile flex min-h-[56px] items-center justify-between gap-3 p-3">
-            <div className="min-w-0">
-              <Label htmlFor="ex-post-meal" className="text-sm text-s-grey-900">
-                紧邻餐后（30-45 分钟内）
-              </Label>
-              <p className="mt-0.5 text-[11px] text-s-grey-700">
-                餐后肌肉泵计 入稳糖行为闭环
-              </p>
-            </div>
+          <div className="s-tile flex min-h-[56px] items-center p-3">
             <Switch
-              id="ex-post-meal"
               checked={form.isPostMeal}
               onCheckedChange={(v) => set({ isPostMeal: v })}
+              label="紧邻餐后（30-45 分钟内）"
+              description="餐后肌肉泵计入稳糖行为闭环"
             />
           </div>
 

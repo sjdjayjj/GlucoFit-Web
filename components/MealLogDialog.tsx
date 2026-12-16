@@ -469,15 +469,14 @@ export function MealLogDialog({
                 ].map((row) => (
                   <div
                     key={row.title}
-                    className="s-tile flex min-h-[56px] items-center justify-between gap-3 px-3 py-2.5"
+                    className="s-tile flex min-h-[56px] items-center px-3 py-2.5"
                   >
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium text-s-grey-900">{row.title}</div>
-                      <div className="mt-0.5 break-words text-xs leading-snug text-s-grey-700">
-                        {row.desc}
-                      </div>
-                    </div>
-                    <Switch checked={row.checked} onCheckedChange={row.onChange} />
+                    <Switch
+                      checked={row.checked}
+                      onCheckedChange={row.onChange}
+                      label={row.title}
+                      description={row.desc}
+                    />
                   </div>
                 ))}
               </div>
