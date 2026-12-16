@@ -102,14 +102,12 @@ export function useChartTheme(): ChartTheme {
   return theme;
 }
 
-/** 玻璃材质 tooltip：半透底 + backdrop-blur / 细描边 / 圆角 12，与全站同族。 */
+/** 玻璃材质 tooltip：蓝调半透底 + 细描边 / 圆角 12，与全站同族。
+ * 2026-12-16 实时 backdrop-filter 全站清零：tooltip 也不例外，
+ * 红虚线透出靠底色 alpha（浅 .30 / 深 .45），不再靠模糊。 */
 export function chartTooltipStyle(theme: ChartTheme): CSSProperties {
   return {
     background: theme.tooltipBg,
-    // blur 9（原 18）：强模糊会把背后 1.5px 虚线整条抹没、看起来像纯白截断；
-    // 9px 下线条真实透过且被柔化，alpha .22 叠卡面复合后仍透光。
-    backdropFilter: "blur(7px) saturate(1.9)",
-    WebkitBackdropFilter: "blur(7px) saturate(1.9)",
     border: `1px solid ${theme.tooltipBorder}`,
     borderRadius: 12,
     boxShadow:
