@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Chip } from "@/components/ui/smartisan/chip";
+import { GlassComboField } from "@/components/glass-controls";
 import { List } from "@/components/ui/smartisan/list";
 import { useAISettingsStore, useGlucoFitStore } from "@/lib/storage";
 import { useProfileStore } from "@/lib/profile";
@@ -32,7 +33,7 @@ const PROVIDER_PRESETS: Array<{
   baseUrl: string;
   model: string;
   visionModel: string;
-  textModels?: string[]; // 可选的文本模型候选（渲染为 datalist 供下拉选择）
+  textModels?: string[]; // 可选的文本模型候选（玻璃下拉候选，字段仍可自由键入）
 }> = [
   { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", visionModel: "gpt-4o-mini" },
   { label: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat", visionModel: "" },
@@ -346,38 +347,38 @@ export function SettingsDialog({
                 <div className="grid grid-cols-1 gap-3">
                   <div className="min-w-0 space-y-1.5">
                     <Label htmlFor="ai-model">文本模型 *</Label>
-                    <Input
+                    <GlassComboField
                       id="ai-model"
-                      className="text-[13px]"
+                      ariaLabel="文本模型"
+                      caretLabel="选择文本模型候选"
                       title={form.model}
                       placeholder="gpt-4o-mini / deepseek-chat"
-                      list="ai-model-options"
+                      options={
+                        PROVIDER_PRESETS.find((p) => p.baseUrl === form.baseUrl)
+                          ?.textModels ?? []
+                      }
                       value={form.model}
-                      onChange={(e) => set({ model: e.target.value })}
+                      onChange={(v) => set({ model: v })}
                     />
                   </div>
                   <div className="min-w-0 space-y-1.5">
                     <Label htmlFor="ai-vision-model">视觉模型</Label>
-                    <Input
+                    <GlassComboField
                       id="ai-vision-model"
-                      className="text-[13px]"
+                      ariaLabel="视觉模型"
+                      caretLabel="选择视觉模型候选"
                       title={form.visionModel}
                       placeholder="gpt-4o / qwen-vl-max"
-                      list="ai-model-options"
+                      options={
+                        PROVIDER_PRESETS.find((p) => p.baseUrl === form.baseUrl)
+                          ?.textModels ?? []
+                      }
                       value={form.visionModel}
-                      onChange={(e) => set({ visionModel: e.target.value })}
+                      onChange={(v) => set({ visionModel: v })}
                     />
                   </div>
                 </div>
               </div>
-
-              <datalist id="ai-model-options">
-                {PROVIDER_PRESETS.find((p) => p.baseUrl === form.baseUrl)?.textModels?.map(
-                  (m) => (
-                    <option key={m} value={m} />
-                  )
-                )}
-              </datalist>
 
               <div className="flex min-h-[56px] items-center gap-3 border-t border-[color:var(--s-mat-hairline)] px-4 py-3">
                 <div className="min-w-0 flex-1 space-y-0.5">

@@ -630,7 +630,13 @@ export default function Home() {
               radius={2}
               refraction={1.25}
               frost={16}
-              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.5, edgeRingAlpha: 0.45, specular: 1, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
+              // 2026-12-16 用户截图：深色顶栏上下沿一条亮白硬边框线与深蓝磨砂不搭
+              // （edgeRing 0.45 + specular 1 在全宽条上读成硬描边）。深色 edgeRing
+              // 降到 0.08、specular 0.3，改低对比蓝调描边渐隐（像素实测上沿
+              // 204→126 仍偏亮，再降一档）；浅色白边与浅底
+              // 本就融入，同步微降到 0.34/0.8 去掉下沿白线。radius 2 保持点亮，
+              // adaptiveContrast 保持关（既往坑），只动宿主 optics 不动引擎。
+              optics={{ tintColor: isDark ? "#171f35" : "#ffffff", bodyOpacity: 0.5, edgeRingAlpha: isDark ? 0.08 : 0.34, specular: isDark ? 0.3 : 0.8, foreground: isDark ? "light" : "dark", shadeAlpha: 0.06 }}
             >
               <div className="glass-topbar">
               <AppBar

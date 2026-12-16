@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { BodyImageUploader } from "@/components/BodyImageUploader";
+import { GlassDateField } from "@/components/glass-controls";
 import { useGlucoFitStore } from "@/lib/storage";
 import { downscaleDataUrl } from "@/lib/image";
 import { putFullImage } from "@/lib/image-idb";
@@ -189,13 +190,12 @@ export function BodyCompositionDialog({
           <div className="s-tile overflow-hidden">
             <div className="space-y-1.5 px-4 py-3">
               <Label htmlFor="body-date">记录日期</Label>
-              <Input
+              <GlassDateField
                 id="body-date"
-                type="date"
+                ariaLabel="记录日期"
                 value={date}
                 max={todayDateStr()}
-                onChange={(e) => setDate(e.target.value)}
-                className="min-w-0 px-3 text-[13px] tabular-nums"
+                onChange={setDate}
               />
             </div>
 

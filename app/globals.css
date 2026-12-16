@@ -1342,11 +1342,6 @@ body {
   border-color: rgba(53,99,232,0.55);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 3px var(--s-accent-soft-strong), 0 4px 14px rgba(53,99,232,0.14);
 }
-.dark input[type="date"]::-webkit-calendar-picker-indicator,
-.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.85); opacity: 0.8; }
-input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="datetime-local"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-
 .s-progress {
   background: linear-gradient(180deg, rgba(53,99,232,0.10), rgba(53,99,232,0.20));
   box-shadow: inset 0 1px 3px rgba(31,41,66,0.14), inset 0 -1px 0 rgba(255,255,255,0.7);
@@ -1494,4 +1489,199 @@ body, .dark body { background-image: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .s-aurora { background-image: none; }
+}
+
+/* ============================================================
+   玻璃日期/下拉控件（2026-12-16，components/glass-controls.tsx）
+   替代原生 date/datetime-local/datalist 弹出层，与设计语言一致：
+   字段静态磨砂（浅白调/深蓝调，与 GlassInput 同族：浅 white/85、
+   深 #35508c/60 一类）+ 镜面高光；浮层静态磨砂近实色（浅
+   rgba(248,250,253,.97)/深同族）防透字。一律不用 backdrop-filter
+   （性能静态化口径）；选中态 accent 渐变透镜（--s-grad-primary）。
+   ============================================================ */
+.s-glass-field {
+  display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 4px 0 12px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(226,235,252,0.72));
+  border: 1px solid rgba(53,99,232,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(53,99,232,0.08), 0 2px 8px rgba(31,41,66,0.05);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.dark .s-glass-field {
+  background: linear-gradient(180deg, rgba(53,80,140,0.62), rgba(38,56,98,0.58));
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.25);
+}
+.s-glass-field:focus-within, .s-glass-field-open {
+  border-color: rgba(53,99,232,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 3px var(--s-accent-soft-strong), 0 4px 14px rgba(53,99,232,0.14);
+}
+.dark .s-glass-field:focus-within, .dark .s-glass-field-open {
+  border-color: rgba(157,185,245,0.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 3px var(--s-accent-soft-strong), 0 4px 14px rgba(0,0,0,0.35);
+}
+.s-glass-field-invalid {
+  border-color: rgba(198,47,39,0.65);
+  box-shadow: 0 0 0 3px var(--s-red-soft);
+}
+.s-glass-field input {
+  flex: 1; min-width: 0; height: 100%;
+  background: transparent; border: 0; outline: none;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+  color: var(--s-grey-900);
+}
+.dark .s-glass-field input { color: #fff; }
+.s-glass-field input::placeholder { color: #5b6577; }
+.dark .s-glass-field input::placeholder { color: rgba(255,255,255,0.6); }
+.s-glass-field-icon { flex: none; color: var(--s-accent-text); }
+.s-glass-caret {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; flex: none; border-radius: 999px;
+  color: var(--s-grey-700);
+  transition: background-color 150ms, color 150ms, transform 100ms;
+}
+.s-glass-caret:hover { background: var(--s-accent-soft); color: var(--s-accent-text); }
+.s-glass-caret:active { transform: scale(0.94); }
+
+.s-glass-pop {
+  /* Radix 模态弹窗把 body 设为 pointer-events:none（只有弹窗层 auto），
+     portal 到 body 的浮层必须显式恢复，否则点击穿透到弹窗内容 */
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0) 46%), rgba(248,250,253,0.97);
+  border: 1px solid rgba(53,99,232,0.18);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 24px 56px rgba(31,52,110,0.22), 0 4px 16px rgba(31,52,110,0.12);
+  color: var(--s-grey-900);
+  overflow-y: auto; overscroll-behavior: contain;
+  animation: s-glass-pop-in 160ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+.dark .s-glass-pop {
+  background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0) 46%), rgba(23,32,54,0.97);
+  border-color: rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 24px 56px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.4);
+  color: #eef2fb;
+}
+@keyframes s-glass-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.s-glass-menu { border-radius: 16px; padding: 6px; }
+
+.s-glass-nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex: none; border-radius: 999px;
+  color: var(--s-grey-700);
+  transition: background-color 150ms, color 150ms, transform 100ms;
+}
+.s-glass-nav-btn:hover:not(:disabled) { background: var(--s-accent-soft); color: var(--s-accent-text); }
+.s-glass-nav-btn:active:not(:disabled) { transform: scale(0.94); }
+.s-glass-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.s-glass-mini {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 32px; padding: 0 8px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--s-grey-900);
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(214,226,250,0.35));
+  border: 1px solid rgba(53,99,232,0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: background-color 150ms, transform 100ms;
+}
+.dark .s-glass-mini {
+  color: #eef2fb;
+  background: linear-gradient(180deg, rgba(91,135,235,0.20), rgba(46,62,98,0.40));
+  border-color: rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.s-glass-mini:hover { background: var(--s-accent-soft); }
+.s-glass-mini:active { transform: scale(0.97); }
+.s-glass-pop-btn {
+  flex: none; height: 32px; padding: 0 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: var(--s-accent-text);
+  transition: background-color 150ms, transform 100ms;
+}
+.s-glass-pop-btn:hover:not(:disabled) { background: var(--s-accent-soft); }
+.s-glass-pop-btn:active:not(:disabled) { transform: scale(0.97); }
+.s-glass-pop-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.s-glass-done-btn {
+  flex: none; height: 36px; padding: 0 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #fff;
+  background-image: var(--s-grad-primary);
+  box-shadow: 0 6px 16px rgba(53,99,232,0.32), inset 0 1px 0 rgba(255,255,255,0.45);
+  transition: filter 150ms, transform 100ms;
+}
+.s-glass-done-btn:hover { filter: brightness(1.06); }
+.s-glass-done-btn:active { transform: scale(0.97); }
+
+.s-glass-cell {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  height: 40px; border-radius: 12px;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+  color: var(--s-grey-900);
+  transition: background-color 120ms, color 120ms, transform 100ms;
+}
+.dark .s-glass-cell { color: #eef2fb; }
+.s-glass-cell:hover:not(:disabled):not(.s-glass-cell-selected) { background: var(--s-accent-soft); }
+.s-glass-cell:active:not(:disabled) { transform: scale(0.94); }
+.s-glass-cell-compact { height: 36px; }
+.s-glass-cell-out { color: var(--s-placeholder); opacity: 0.65; }
+.dark .s-glass-cell-compact { height: 36px; }
+.s-glass-cell-out { color: #8b94a7; }
+.s-glass-cell-today { box-shadow: inset 0 0 0 1.5px var(--s-accent); }
+.s-glass-cell-focused { box-shadow: inset 0 0 0 2px var(--s-accent); }
+.s-glass-cell-selected {
+  background-image: var(--s-grad-primary);
+  color: #fff; font-weight: 600;
+  box-shadow: 0 4px 12px rgba(53,99,232,0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+.dark .s-glass-cell-selected { color: #fff; }
+.s-glass-cell:disabled { opacity: 0.32; cursor: not-allowed; }
+.s-glass-today-dot {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 999px;
+  background: var(--s-accent);
+}
+.s-glass-cell-selected .s-glass-today-dot { background: #fff; }
+
+.s-glass-option {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 12px;
+  font-size: 13px; font-variant-numeric: tabular-nums; text-align: left;
+  color: inherit;
+  transition: background-color 120ms, transform 100ms;
+}
+.s-glass-option:active { transform: scale(0.99); }
+.s-glass-option-compact { min-height: 40px; }
+.s-glass-option-highlight { background: var(--s-accent-soft); }
+.s-glass-option-selected {
+  background-image: var(--s-grad-primary);
+  color: #fff; font-weight: 600;
+  box-shadow: 0 4px 12px rgba(53,99,232,0.3), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.s-glass-time-col {
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.s-glass-time-col::-webkit-scrollbar { display: none; }
+.s-glass-time-item {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 36px; border-radius: 10px;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+  color: inherit;
+  transition: background-color 120ms, transform 100ms;
+}
+.s-glass-time-item:hover:not(.s-glass-time-item-selected) { background: var(--s-accent-soft); }
+.s-glass-time-item:active { transform: scale(0.96); }
+.s-glass-time-item-selected {
+  background-image: var(--s-grad-primary);
+  color: #fff; font-weight: 600;
+  box-shadow: 0 4px 12px rgba(53,99,232,0.3), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .s-glass-field { background: var(--s-white); }
+  .dark .s-glass-field { background: rgba(38,56,98,0.96); }
+  .s-glass-pop { background: rgba(248,250,253,1); }
+  .dark .s-glass-pop { background: rgba(23,32,54,1); }
 }

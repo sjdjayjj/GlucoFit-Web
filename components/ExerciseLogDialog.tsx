@@ -17,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Chip } from "@/components/ui/smartisan/chip";
+import { GlassDateTimeField } from "@/components/glass-controls";
 import { useGlucoFitStore, useSortedBodyRecords } from "@/lib/storage";
 import {
   EXERCISE_METS,
@@ -175,12 +176,11 @@ export function ExerciseLogDialog({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1.45fr_1fr]">
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="ex-start">开始时间 *</Label>
-              <Input
+              <GlassDateTimeField
                 id="ex-start"
-                type="datetime-local"
-                className="min-w-0 px-3 text-[13px] tabular-nums"
+                ariaLabel="开始时间"
                 value={form.startAt}
-                onChange={(e) => set({ startAt: e.target.value })}
+                onChange={(v) => set({ startAt: v })}
               />
             </div>
             <div className="min-w-0 space-y-1.5">
