@@ -838,15 +838,20 @@ body {
     box-shadow: 0 4px 12px rgba(53,99,232,.3), var(--s-mat-highlight);
   }
   .dark .s-seg-item[data-selected="true"], .dark .s-seg-item-selected { background-image: var(--s-grad-primary); }
-  /* chips：一套未选/选中 */
+  /* chips：一套未选/选中。min-height/padding 在此定死（同层后写覆盖
+     Tailwind 的 min-h-11/px-2 工具类，调用方写了也不生效），故直接给
+     触控达标值；nowrap 防窄屏等分 chip 里「早餐/明显嗜睡脑雾」被挤成
+     两行（2026-12-16 移动端排查，360 宽实测）。disabled 的状态 pill
+     保持 38，不随可选 chip 一起长高。 */
   .s-chip-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    min-height: 38px; padding: 0 14px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 38px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
     font-size: 13px; font-weight: 600; color: var(--s-grey-800);
     background: var(--s-mat-panel); border: 1px solid var(--s-mat-hairline);
     box-shadow: var(--s-mat-highlight);
     transition: background-color 150ms, color 150ms, transform 100ms;
   }
+  .s-chip-btn:not(:disabled) { min-height: 44px; }
   .s-chip-btn:hover { background: var(--s-accent-soft); }
   .s-chip-btn:active { transform: scale(0.97); }
   .s-chip-btn[data-selected="true"], .s-chip-btn-selected {
@@ -1214,6 +1219,10 @@ body {
 }
 /* 分段选中透镜为 accent 蓝玻璃（components/GlassTabs.tsx），选中文字转白；
    上游选中文字默认深色，只改颜色不改上游文件。 */
+/* 分段选项触控高度：上游 lg 档 h-10=40，wrapper 层补到 44（上游零修改） */
+.lg-tabs-accent [role="radio"] {
+  min-height: 44px;
+}
 .lg-tabs-accent [role="radio"][aria-checked="true"],
 .lg-tabs-accent [aria-selected="true"],
 .lg-tabs-accent [data-state="checked"],
@@ -1569,7 +1578,7 @@ body, .dark body { background-image: none; }
 
 .s-glass-nav-btn {
   display: flex; align-items: center; justify-content: center;
-  width: 32px; height: 32px; flex: none; border-radius: 999px;
+  width: 36px; height: 36px; flex: none; border-radius: 999px;
   color: var(--s-grey-700);
   transition: background-color 150ms, color 150ms, transform 100ms;
 }
@@ -1578,7 +1587,7 @@ body, .dark body { background-image: none; }
 .s-glass-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .s-glass-mini {
   display: inline-flex; align-items: center; gap: 2px;
-  height: 32px; padding: 0 8px; border-radius: 10px;
+  height: 36px; padding: 0 8px; border-radius: 10px;
   font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
   color: var(--s-grey-900);
   background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(214,226,250,0.35));
@@ -1595,7 +1604,7 @@ body, .dark body { background-image: none; }
 .s-glass-mini:hover { background: var(--s-accent-soft); }
 .s-glass-mini:active { transform: scale(0.97); }
 .s-glass-pop-btn {
-  flex: none; height: 32px; padding: 0 10px; border-radius: 999px;
+  flex: none; height: 36px; padding: 0 10px; border-radius: 999px;
   font-size: 13px; font-weight: 600; color: var(--s-accent-text);
   transition: background-color 150ms, transform 100ms;
 }
@@ -1603,7 +1612,7 @@ body, .dark body { background-image: none; }
 .s-glass-pop-btn:active:not(:disabled) { transform: scale(0.97); }
 .s-glass-pop-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .s-glass-done-btn {
-  flex: none; height: 36px; padding: 0 18px; border-radius: 999px;
+  flex: none; height: 40px; padding: 0 18px; border-radius: 999px;
   font-size: 13px; font-weight: 600; color: #fff;
   background-image: var(--s-grad-primary);
   box-shadow: 0 6px 16px rgba(53,99,232,0.32), inset 0 1px 0 rgba(255,255,255,0.45);
@@ -1615,7 +1624,7 @@ body, .dark body { background-image: none; }
 .s-glass-cell {
   position: relative;
   display: flex; align-items: center; justify-content: center;
-  height: 40px; border-radius: 12px;
+  height: 44px; border-radius: 12px;
   font-size: 13px; font-variant-numeric: tabular-nums;
   color: var(--s-grey-900);
   transition: background-color 120ms, color 120ms, transform 100ms;
@@ -1623,9 +1632,9 @@ body, .dark body { background-image: none; }
 .dark .s-glass-cell { color: #eef2fb; }
 .s-glass-cell:hover:not(:disabled):not(.s-glass-cell-selected) { background: var(--s-accent-soft); }
 .s-glass-cell:active:not(:disabled) { transform: scale(0.94); }
-.s-glass-cell-compact { height: 36px; }
+.s-glass-cell-compact { height: 40px; }
 .s-glass-cell-out { color: var(--s-placeholder); opacity: 0.65; }
-.dark .s-glass-cell-compact { height: 36px; }
+.dark .s-glass-cell-compact { height: 40px; }
 .s-glass-cell-out { color: #8b94a7; }
 .s-glass-cell-today { box-shadow: inset 0 0 0 1.5px var(--s-accent); }
 .s-glass-cell-focused { box-shadow: inset 0 0 0 2px var(--s-accent); }
@@ -1666,7 +1675,7 @@ body, .dark body { background-image: none; }
 .s-glass-time-col::-webkit-scrollbar { display: none; }
 .s-glass-time-item {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; height: 36px; border-radius: 10px;
+  width: 100%; height: 40px; border-radius: 10px;
   font-size: 13px; font-variant-numeric: tabular-nums;
   color: inherit;
   transition: background-color 120ms, transform 100ms;

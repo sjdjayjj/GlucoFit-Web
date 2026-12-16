@@ -144,7 +144,7 @@ export function CompositionCharts() {
               <ResponsiveContainer width="100%" height={240}>
                 <ComposedChart
                   data={data}
-                  margin={{ top: 8, right: narrow ? 0 : 8, bottom: 0, left: narrow ? 0 : -8 }}
+                  margin={{ top: 8, right: narrow ? 2 : 8, bottom: 0, left: narrow ? 0 : -8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--s-mat-hairline)" vertical={false} />
                   <XAxis
@@ -169,7 +169,9 @@ export function CompositionCharts() {
                     yAxisId="fatRate"
                     orientation="right"
                     domain={["dataMin - 0.5", "dataMax + 0.5"]}
-                    width={narrow ? 28 : 60}
+                    /* 窄屏 28 装不下「24.4」+tickMargin，末位被卡片边缘截断
+                       （2026-12-16 移动端排查 360/390 实测），给到 36 */
+                    width={narrow ? 36 : 60}
                     tick={{ fontSize: 11, fill: chartTheme.axis }}
                     tickFormatter={(value: number) => (narrow ? value.toFixed(1) : String(value))}
                     tickLine={false}

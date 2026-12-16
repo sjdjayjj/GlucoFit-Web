@@ -258,7 +258,8 @@ function FieldShell({
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={onCaret}
-          className="s-glass-caret"
+          /* 视觉 36，hit-target 伪元素把触控命中区扩到 ≥44（触屏靠它开浮层） */
+          className="s-glass-caret hit-target"
         >
           <CaretDown
             size={16}
@@ -519,14 +520,19 @@ function CalendarGrid({
         >
           <CaretRight size={16} weight="regular" aria-hidden />
         </button>
-        <button
-          type="button"
-          disabled={!!max && today > max}
-          onClick={() => onPick(today)}
-          className="s-glass-pop-btn ml-auto"
-        >
-          今天
-        </button>
+        {/* compact（日期时间浮层，右侧还有时/分列）：窄屏头部放不下
+            「今天」，会与时列标签重叠挤压（360 实测），隐藏之；
+            页脚「现在」可达同样效果。日期浮层非 compact 保留。 */}
+        {!compact && (
+          <button
+            type="button"
+            disabled={!!max && today > max}
+            onClick={() => onPick(today)}
+            className="s-glass-pop-btn ml-auto"
+          >
+            今天
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-7" aria-hidden>
