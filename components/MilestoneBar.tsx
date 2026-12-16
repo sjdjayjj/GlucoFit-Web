@@ -20,8 +20,8 @@ export function MilestoneBar() {
 
   return (
     <GlassCard>
-      <CardContent className="flex flex-col gap-2.5 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-        <div className="flex items-center gap-2">
+      <CardContent className="flex flex-col gap-2.5 px-5 py-4 sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-5">
+        <div className="flex items-center gap-3">
           <div
             aria-hidden
             className="s-icon-tile"

@@ -86,7 +86,7 @@ function HomeSkeleton() {
           {/* 里程碑条占位（真实高度：移动 116 / 桌面 70） */}
           <div className="mb-2">
             <Card className="h-[116px] md:h-[70px]">
-              <div className="animate-shimmer p-4">
+              <div className="animate-shimmer px-5 py-4 sm:px-6">
                 <div className="animate-shimmer h-4 w-48 rounded skeleton-sheen" />
                 <div className="animate-shimmer mt-3 h-2.5 w-full rounded-s-pill skeleton-sheen" />
                 <div className="animate-shimmer mt-3 h-3 w-64 rounded skeleton-sheen md:hidden" />
@@ -512,23 +512,24 @@ export default function Home() {
             {/* 今日饮食记录卡片流 */}
             <Card className="flex flex-col">
               <CardHeader className="flex-row items-start justify-between space-y-0">
-                <div className="space-y-1.5">
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="s-icon-tile">
-                      <SIcon name="utensils" size={18} />
-                    </span>
-                    今日餐食稳糖追踪
-                  </CardTitle>
-                  <CardDescription>
-                    {todayMeals.length > 0
-                      ? `${todayMeals.length} 次进食 · 平均稳糖分 ${avgScore} 分`
-                      : "今日尚无打卡记录"}
-                  </CardDescription>
+                <div className="flex min-w-0 items-start gap-3">
+                  <div aria-hidden className="s-icon-tile mt-0.5">
+                    <SIcon name="utensils" size={18} />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <CardTitle>今日餐食稳糖追踪</CardTitle>
+                    <CardDescription>
+                      {todayMeals.length > 0
+                        ? `${todayMeals.length} 次进食 · 平均稳糖分 ${avgScore} 分`
+                        : "今日尚无打卡记录"}
+                    </CardDescription>
+                  </div>
                 </div>
               </CardHeader>
-              <CardContent className="flex flex-1 flex-col p-0">
+              {/* p-0 须带 sm:p-0，否则 CardContent 基础 sm:p-6 在桌面端仍生效，餐食行被双重内边距顶右 24px */}
+              <CardContent className="flex flex-1 flex-col p-0 sm:p-0">
                 {todayMeals.length === 0 ? (
-                  <div className="s-empty m-5 flex-1">
+                  <div className="s-empty m-5 flex-1 sm:mx-6">
                     <span className="s-empty-icon">
                       <SIcon name="utensils" size={22} />
                     </span>

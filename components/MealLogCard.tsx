@@ -71,7 +71,7 @@ export function MealLogCard({
   };
 
   return (
-    <div className="min-w-0 px-5 py-4">
+    <div className="min-w-0 px-5 py-4 sm:px-6">
       <div className="flex items-start gap-3">
         {log.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
