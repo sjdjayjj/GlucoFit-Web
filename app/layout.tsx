@@ -56,6 +56,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: CHROMIUM_REFRACT_INIT_SCRIPT }} />
       </head>
       <body className="s-page min-h-dvh overflow-x-clip font-sans">
+        <div aria-hidden className="s-aurora" />
         <div aria-hidden dangerouslySetInnerHTML={{ __html: iconSprite }} />
         {children}
         <ServiceWorkerRegister />

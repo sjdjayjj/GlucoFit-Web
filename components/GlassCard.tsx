@@ -36,7 +36,7 @@ export function GlassCard({
         dark: { tintColor: "#171f35", tint: 0.3 },
       }}
       className={cn(
-        "rounded-[24px] bg-white/40 text-s-grey-900 backdrop-blur-[14px] backdrop-saturate-[1.9] dark:bg-[#1a2238]/35",
+        "rounded-[24px] bg-white/55 text-s-grey-900 dark:bg-[#1a2238]/50",
         className
       )}
     >

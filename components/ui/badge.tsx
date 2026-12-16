@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * 五色来自 Kit；success/warning/danger/info 映射到框架语义色的低饱和版本。
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-s-pill border px-2.5 py-1 text-xs font-semibold leading-none shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_4px_rgba(31,41,66,0.06)] backdrop-blur-[16px] backdrop-saturate-[1.6]",
+  "inline-flex items-center gap-1 rounded-s-pill border px-2.5 py-1 text-xs font-semibold leading-none shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_4px_rgba(31,41,66,0.06)]",
   {
     variants: {
       variant: {

@@ -643,7 +643,7 @@ export default function Home() {
                 }
                 actions={
                   <>
-                    <div className="hidden h-[34px] items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-control)] px-3.5 text-xs tabular text-s-grey-800 shadow-[var(--s-mat-highlight)] backdrop-blur-[16px] backdrop-saturate-[1.6] lg:flex">
+                    <div className="hidden h-[34px] items-center gap-1.5 rounded-s-pill border border-[var(--s-mat-hairline)] bg-[var(--s-mat-control)] px-3.5 text-xs tabular text-s-grey-800 shadow-[var(--s-mat-highlight)] lg:flex">
                       <SIcon name="calendar" size={14} className="text-s-icon" />
                       <span className="whitespace-nowrap">{todayLabel}</span>
                     </div>

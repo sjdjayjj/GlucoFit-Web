@@ -47,7 +47,7 @@ const DialogOverlay = React.forwardRef<
     className={cn(
       // 第十轮：入场起始透明度抬高（原 fade-in-0 从 0 淡入，动画瞬间
       // 遮罩太薄、背景文字透出）；0.55 起步 + 200ms 不变，不迟钝。
-      "s-dialog-overlay fixed inset-0 z-50 bg-black/65 backdrop-blur-[16px] backdrop-saturate-[1.6] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.65]",
+      "s-dialog-overlay fixed inset-0 z-50 bg-black/[0.72] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:[--tw-enter-opacity:0.72]",
       className
     )}
     {...props}

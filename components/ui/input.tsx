@@ -38,7 +38,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
           dark: { tintColor: "#35508c", tint: 0.55 },
         }}
         className={cn(
-          "h-11 w-full bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.7] dark:bg-[#35508c]/60 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]",
+          "h-11 w-full bg-white/85 dark:bg-[#35508c]/60 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]",
           className
         )}
         inputClassName={cn(
