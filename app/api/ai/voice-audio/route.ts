@@ -177,7 +177,7 @@ export async function POST(req: Request) {
           "当前 AI 服务商不支持语音转写（已试转写接口与多模态音频）。可换支持 Whisper/音频的服务商（如 OpenAI、硅基流动）或手动填写。详情：" +
           errors.join("；"),
       },
-      { status: 502 }
+      { status: 422 } // 422 而非 502：Cloudflare 会吞掉源站 502 的 JSON 详情
     );
   } catch (e) {
     const err = e as { name?: string; message?: string };
