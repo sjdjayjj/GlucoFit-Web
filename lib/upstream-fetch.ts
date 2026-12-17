@@ -239,3 +239,35 @@ export async function upstreamFetchJson(
   const data = await res.json().catch(() => null);
   return { ok: res.ok, status: res.status, data };
 }
+
+/** 发起上游 multipart/form-data 请求（音频转写等），返回解析后的 JSON */
+export async function upstreamFetchForm(
+  url: string,
+  init: { headers?: Record<string, string>; form: FormData; timeoutMs?: number }
+): Promise<UpstreamJsonResult> {
+  const signal = AbortSignal.timeout(init.timeoutMs ?? 120_000);
+  const proxy = detectUpstreamProxy();
+  let res: { ok: boolean; status: number; json: () => Promise<unknown> };
+  if (proxy) {
+    const { fetch: undiciFetch, ProxyAgent } = await import("undici");
+    const data = await undiciFetch(url, {
+      method: "POST",
+      headers: init.headers,
+      body: init.form as never,
+      signal,
+      dispatcher: new ProxyAgent(proxy),
+    });
+    res = { ok: data.ok, status: data.status, json: () => data.json() };
+  } else {
+    const data = await fetch(url, {
+      method: "POST",
+      headers: init.headers,
+      body: init.form,
+      signal,
+      cache: "no-store",
+    });
+    res = { ok: data.ok, status: data.status, json: () => data.json() };
+  }
+  const data = await res.json().catch(() => null);
+  return { ok: res.ok, status: res.status, data };
+}

@@ -7,7 +7,7 @@ import { extractJson } from "@/lib/ai-client";
  * AI 凭证仍由前端传入（BYOK），服务器不留存。
  */
 
-const VOICE_PARSE_PROMPT = `你是一位控糖饮食记录助手。用户会用口语描述一餐（可能包含进食内容、顺序、是否走动、餐后精神状态）。
+export const VOICE_PARSE_PROMPT = `你是一位控糖饮食记录助手。用户会用口语描述一餐（可能包含进食内容、顺序、是否走动、餐后精神状态）。
 请解析为纯 JSON（不得包含 Markdown 标记），字段规范：
 {"mealType": "breakfast" | "lunch" | "dinner" | "snack",
 "foodSummary": string,
