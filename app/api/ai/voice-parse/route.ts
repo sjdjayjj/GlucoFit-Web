@@ -1,6 +1,8 @@
 import { assertSafeUpstreamUrl, upstreamFetchJson } from "@/lib/upstream-fetch";
 import { extractJson } from "@/lib/ai-client";
 
+export const runtime = "nodejs";
+
 /**
  * 语音/口语餐食解析 (v2.2)：
  * 前端经 Web Speech API 转写出的口语描述 → BYOK LLM → 结构化饮食打卡 JSON。

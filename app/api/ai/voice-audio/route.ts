@@ -4,6 +4,8 @@ import {
   upstreamFetchJson,
 } from "@/lib/upstream-fetch";
 import { extractJson } from "@/lib/ai-client";
+
+export const runtime = "nodejs";
 import { VOICE_PARSE_PROMPT } from "../voice-parse/route";
 
 /**
